@@ -165,10 +165,10 @@
     </div>
   </div>
 </div>
-<style>html{background:#0b1220}#bar,#hero,#panel,#arrive,#intro,.chips,#bpass,.tipx,.yoke{display:none!important}html,body{cursor:default}</style>
+<style>html{background:#0b1220}#panel,#arrive,#intro,#bpass,.tipx,.yoke{display:none!important}html,body{cursor:default}</style>
 <script>
 /* website demo: the real Deskliner scene, flying its demo circuit on a loop. Nothing is saved, nothing is sent. */
-(function(){var q=new URLSearchParams(location.search),S={'deskliner-intro':'1','deskliner-panel':'0','deskliner-clock':'0',
+(function(){var q=new URLSearchParams(location.search),S={'deskliner-intro':'1','deskliner-panel':'0','deskliner-clock':'1',
  'deskliner-tod':q.get('tod')||'3','deskliner-wx':q.get('wx')||'clear','deskliner-xmas':q.get('snow')==='1'?'1':'0','deskliner-ultra':'0','deskliner-sound':'0','deskliner-cabin':'0','deskliner-pa':'0'};
  var no=function(){};window.hostApp={debug:1,info:{tb:0,ver:'web',lic:{ok:true,key:''},host:{}},store:S,set:function(k,v){S[k]=v},
   hit:no,panel:no,host:no,manual:no,notify:no,onCmd:no,license:function(){return{ok:true}}};

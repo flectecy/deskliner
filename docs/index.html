@@ -179,13 +179,94 @@
     .faq{grid-template-columns:1fr}
   }
   @media (max-width:520px){.pass .main{padding:14px 16px;gap:2px 12px}.pass .code{font-size:26px}.pass .stub{padding:12px 16px}.phases{grid-template-columns:1fr}.phase,.phase + .phase{padding-left:0;border-left:0}}
+
+  /* ---- navigation display under the board ---- */
+  :root{--ease-io:cubic-bezier(.77,0,.175,1)}
+  .route{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center;margin-top:34px}
+  .nd{width:340px;aspect-ratio:1;border-radius:24px;padding:8px;background:#03060b;border:1px solid rgba(255,255,255,.08);
+    box-shadow:inset 0 0 0 7px #0b111b,inset 0 0 50px rgba(0,0,0,.9),0 30px 80px rgba(0,0,0,.5)}
+  .nd svg{display:block;width:100%;height:100%;font-family:var(--display);overflow:visible}
+  .nd .rot,.nd .ap,.nd .lab{transition:transform 1.4s var(--ease-io)}
+  .nd .ap{transition:transform 1.4s var(--ease-io),opacity .6s}
+  .nd .rte{stroke-dasharray:1;stroke-dashoffset:1}
+  .nd .rte.draw{stroke-dashoffset:0;transition:stroke-dashoffset 1s .95s var(--ease)}
+  .rinfo h3{margin:0 0 10px;font:600 clamp(28px,3vw,38px)/1.05 var(--display)}
+  .rinfo p{margin:0 0 22px;color:#c3ccd8;max-width:30em}
+
+  /* ---- boarding pass maker ---- */
+  .bpgen{display:grid;grid-template-columns:minmax(250px,.75fr) 1.75fr;gap:48px;align-items:center}
+  #bpform{display:grid;gap:16px}
+  #bpform label{display:grid;gap:7px;font-size:14.5px;color:var(--muted)}
+  #bpform input,#bpform select{font:500 17px var(--body);color:var(--fg);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:11px 14px;outline:none;transition:border-color .2s,background .2s}
+  #bpform input::placeholder{color:#6f7a8c}
+  #bpform input:focus-visible,#bpform select:focus-visible{border-color:rgba(244,171,60,.7);background:rgba(255,255,255,.08)}
+  #bpform select option{background:#111a2b}
+  .bpbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .ghost{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);color:#dfe6ef;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer;transition:background .2s,transform .14s var(--ease)}
+  .ghost:hover{background:rgba(255,255,255,.11)}.ghost:active{transform:scale(.97)}
+  .ghost:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  #bp{width:100%;height:auto;filter:drop-shadow(0 26px 50px rgba(0,0,0,.5));transition:transform .35s var(--ease)}
+  #bp.pop{transform:scale(1.012)}
+
+  /* ---- cabin window before the footer ---- */
+  .depart{display:grid;grid-template-columns:auto 1fr;gap:72px;align-items:center}
+  .winbox{display:grid;justify-items:center;gap:14px}
+  .win{width:280px;height:392px;border-radius:124px/132px;padding:18px;background:linear-gradient(150deg,#eef0f4,#b7bec8 70%,#a7afba);
+    box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -4px 10px rgba(0,0,0,.25)}
+  .pane{position:relative;width:100%;height:100%;border-radius:106px/116px;overflow:hidden;touch-action:none;cursor:ns-resize;
+    background:var(--sky,linear-gradient(180deg,#8ec5ff,#3f7fd6));box-shadow:inset 0 0 0 4px rgba(0,0,0,.2),inset 0 10px 26px rgba(0,0,0,.4)}
+  .pane.t-dawn{--sky:linear-gradient(180deg,#7f9cd0,#f3b98f 75%,#f7cf9a)}
+  .pane.t-day{--sky:linear-gradient(180deg,#3f7fd6,#8ec5ff 80%,#c8e2ff)}
+  .pane.t-gold{--sky:linear-gradient(180deg,#6b86b8,#f0a866 70%,#ffcf7a)}
+  .pane.t-dusk{--sky:linear-gradient(180deg,#2c3366,#9b5b86 65%,#f08a6a)}
+  .pane.t-night{--sky:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 55%,#fff,transparent),radial-gradient(1px 1px at 82% 44%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#cfd8ff,transparent),linear-gradient(180deg,#070c1c,#17244a 85%,#24345f)}
+  .pane.t-night .cloud{opacity:.28}
+  .pane:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+  .cloud{position:absolute;left:0;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,.8) 45%,rgba(255,255,255,0));filter:blur(2px);animation:drift linear infinite;will-change:transform}
+  @keyframes drift{from{transform:translateX(300px)}to{transform:translateX(-320px)}}
+  .wing{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%}
+  .wing .strobe{animation:strobe 1.6s steps(1) infinite}
+  @keyframes strobe{0%,8%{opacity:1}9%,100%{opacity:0}}
+  .shade{position:absolute;left:0;right:0;top:0;height:calc(var(--s,.06)*100%);
+    background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 22px,rgba(0,0,0,.05) 22px 23px),linear-gradient(180deg,#ece7dd,#d7d0c2);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+  .shade::after{content:"";position:absolute;left:34%;right:34%;bottom:9px;height:9px;border-radius:5px;background:#b9b09f;box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.6)}
+  .shade.anim{transition:height 1.6s var(--ease-io)}
+  .winbox .hint{font-size:13.5px;color:var(--muted)}
+  .depact{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+  .sign{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:14px;cursor:pointer;font:600 15px var(--body);color:#aab4c3;
+    background:#0a0f18;border:1px solid var(--line);transition:color .2s,border-color .2s,transform .14s var(--ease)}
+  .sign:active{transform:scale(.97)}
+  .sign:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .sign .lamp{display:grid;place-items:center;width:42px;height:34px;border-radius:9px;background:#151b26;color:#4a5466;box-shadow:inset 0 1px 3px rgba(0,0,0,.6);transition:color .25s,background .25s,box-shadow .25s}
+  .sign .lamp svg{width:24px;height:24px}
+  .sign[aria-pressed="true"]{color:var(--fg);border-color:rgba(244,171,60,.45)}
+  .sign[aria-pressed="true"] .lamp{color:#ffd08a;background:#2a1d08;box-shadow:inset 0 0 12px rgba(244,171,60,.45),0 0 18px rgba(244,171,60,.35)}
+
+  /* ---- contrails in the hero, and the Ctrl+Alt+S takeoff ---- */
+  .hero canvas.trail{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .hero .wrap{z-index:2}
+  canvas.fly{position:fixed;inset:0;width:100vw;height:100vh;z-index:60;pointer-events:none}
+  .kbd{font:600 14px var(--body);color:var(--fg);background:linear-gradient(180deg,#26303f,#1a2230);border:1px solid rgba(255,255,255,.16);border-bottom-width:3px;border-radius:7px;padding:1px 8px;cursor:pointer;transition:transform .1s var(--ease)}
+  .kbd:active{transform:translateY(2px);border-bottom-width:1px}
+  .kbd:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .toast{position:fixed;left:50%;bottom:26px;z-index:70;transform:translate(-50%,14px);opacity:0;max-width:calc(100% - 32px);
+    background:rgba(12,18,30,.88);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-size:15px;color:var(--fg);
+    box-shadow:0 14px 40px rgba(0,0,0,.45);transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion:reduce){.cloud,.wing .strobe{animation:none}.nd .rot,.nd .ap,.nd .lab,.shade.anim{transition:none}.nd .rte.draw{transition:none}}
+  @media (max-width:860px){
+    .route{grid-template-columns:1fr;gap:28px}.nd{width:min(340px,100%);margin:0 auto}
+    .bpgen{grid-template-columns:1fr;gap:28px}
+    .depart{grid-template-columns:1fr;gap:40px;justify-items:center;text-align:center}.depact{justify-content:center}
+  }
 </style>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg>Deskliner</a>
   <span class="trk" aria-hidden="true"><b></b><svg viewBox="0 0 24 24"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg></span>
-  <nav><a href="#departures">Departures</a><a href="#sky">Try it</a><a href="#features">Features</a><a href="#questions">Questions</a><a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download</a></nav>
+  <nav><a href="#departures">Departures</a><a href="#sky">Try it</a><a href="#boarding">Your pass</a><a href="#features">Features</a><a href="#questions">Questions</a><a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download</a></nav>
 </header>
 
 <main>
@@ -216,6 +297,10 @@
         <div class="brow head"><span>TIME</span><span>FLIGHT</span><span>DESTINATION</span><span>FOCUS</span><span>STATUS</span></div>
         <div id="rows"></div>
       </div>
+      <div class="route">
+        <div class="nd"><svg id="ndsvg" viewBox="-180 -180 360 360" role="img" aria-label="Navigation display showing the route from Amsterdam"></svg></div>
+        <div class="rinfo" aria-live="polite"><h3 id="rtitle">KS 381 to Paris</h3><p id="rtext"></p><a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Board this flight</a></div>
+      </div>
     </div>
   </section>
 
@@ -225,7 +310,7 @@
       <p class="lead">Deskliner sits behind your windows like a wallpaper. You only notice it when you look at it, and that is the point.</p>
       <div class="phases">
         <div class="phase"><div class="ph">At the gate</div><h3>Pick your minutes</h3><p>Anything from 15 minutes to an hour. Deskliner picks a real route that fits your time.</p></div>
-        <div class="phase"><div class="ph">Takeoff</div><h3>Press Start</h3><p>Or Ctrl+Alt+S from any app. The aircraft pushes back and climbs out over the airport.</p></div>
+        <div class="phase"><div class="ph">Takeoff</div><h3>Press Start</h3><p>Or press <button type="button" class="kbd" id="tryKeys" title="Try it on this page">Ctrl+Alt+S</button> from any app. Try it on this page. The aircraft pushes back and climbs out over the airport.</p></div>
         <div class="phase"><div class="ph">Cruise</div><h3>Do your work</h3><p>A calm countdown in the corner, the cabin hums, the captain says a word now and then.</p></div>
         <div class="phase"><div class="ph">Landing</div><h3>Touch down, take a break</h3><p>The flight goes into your logbook with a landing grade, then a short break before the next one.</p></div>
       </div>
@@ -240,6 +325,22 @@
       <div class="skies" role="group" aria-label="Choose a sky">
         <button type="button" data-q="tod=1">Dawn</button><button type="button" data-q="tod=2">Day</button><button type="button" data-q="tod=3" aria-pressed="true">Golden hour</button>
         <button type="button" data-q="tod=4">Dusk</button><button type="button" data-q="tod=5">Night</button><button type="button" data-q="tod=2&amp;wx=rain">Rain</button><button type="button" data-q="tod=2&amp;snow=1">Snow</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="boarding" style="padding-top:20px">
+    <div class="wrap reveal">
+      <h2>Print your boarding pass.</h2>
+      <p class="lead">Write your name and what you will work on. You get a boarding pass for your next focus flight, to save or share.</p>
+      <div class="bpgen">
+        <form id="bpform" autocomplete="off" onsubmit="return false">
+          <label>Passenger name<input id="bpname" maxlength="22" placeholder="Your name"></label>
+          <label>What you will work on<input id="bptask" maxlength="32" placeholder="Finish my essay"></label>
+          <label>Focus flight<select id="bpfocus"><option value="0">25 min to Brussels</option><option value="1" selected>45 min to Paris</option><option value="2">1 hour to Copenhagen</option><option value="3">1.5 hours to Vienna</option><option value="4">2 hours to Madrid</option></select></label>
+          <div class="bpbtns"><button type="button" class="btn" id="bpsave">Save image</button><button type="button" class="ghost" id="bpshare" hidden>Share</button></div>
+        </form>
+        <canvas id="bp" width="1200" height="520" role="img" aria-label="Your boarding pass"></canvas>
       </div>
     </div>
   </section>
@@ -288,6 +389,25 @@
           <details><summary>How do I close it?</summary><p>Open the menu with Ctrl+Alt+D or the Menu button, and press Quit Deskliner at the bottom.</p></details>
           <details><summary>I have an idea, or something does not work.</summary><p>Open the menu, go to Help and press Send feedback. Every message is read.</p></details>
         </div>
+      </div>
+    </div>
+  </section>
+  <section id="depart">
+    <div class="wrap reveal depart">
+      <div class="winbox">
+        <div class="win"><div class="pane" id="pane" role="slider" tabindex="0" aria-label="Window shade" aria-valuemin="0" aria-valuemax="100">
+          <div id="clouds" aria-hidden="true"></div>
+          <svg class="wing" viewBox="0 0 100 145" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset=".6" stop-color="#c2c9d3"/><stop offset="1" stop-color="#8d97a5"/></linearGradient></defs>
+            <path d="M100 95 L20 104 L17 110 L100 146Z" fill="url(#wg)"/><path d="M100 126 L23 109 L17 110 L100 146Z" fill="#6f7a8a" opacity=".45"/><path d="M100 95 L20 104 L20.4 105.6 L100 98.5Z" fill="#fff" opacity=".9"/><path d="M20 104 L24.5 87 L28 87.6 L23.2 106Z" fill="#d3d9e1"/><path d="M20 104 L24.5 87 L25.6 87.2 L21.3 104.8Z" fill="#fff" opacity=".7"/><circle cx="26" cy="88.4" r="1.4" fill="#ff3b3b"/><circle cx="26" cy="88.4" r="4.5" fill="#ff3b3b" opacity=".25"/><circle class="strobe" cx="18.5" cy="108" r="3.6" fill="#fff"/></svg>
+          <div class="shade" id="shade"></div>
+        </div></div>
+        <div class="hint">Drag the window shade</div>
+      </div>
+      <div>
+        <h2>Ready for departure?</h2>
+        <p class="lead">Free for early pilots, on Windows 10 and 11. Install it, pick your minutes and press Start. Your first flight leaves in under a minute.</p>
+        <div class="depact"><a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download Deskliner</a>
+          <button type="button" class="sign" id="sign" aria-pressed="false"><span class="lamp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.4" fill="currentColor"/><path d="M8 22v-6.5a4 4 0 0 1 8 0V22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.5 16.5h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="10" y="14.8" width="4" height="3.4" rx="1" fill="currentColor"/></svg></span>Fasten seat belt</button></div>
       </div>
     </div>
   </section>
@@ -351,11 +471,163 @@ fetch('https://api.github.com/repos/flectecy/deskliner/releases/latest').then(r=
   function show(sel){const now=Date.now();
     F.forEach((f,j)=>{const r=R[j],dep=new Date(now+(2+(j-sel)*7)*60000);r.classList.toggle('sel',j===sel);
       const st=j===sel?'BOARDING':(j<sel?'DEPARTED':'ON TIME');
-      [hm(dep),f[0],f[1],f[2],st].forEach((v,k)=>setText(r.children[k],v,j*120))})}
+      [hm(dep),f[0],f[1],f[2],st].forEach((v,k)=>setText(r.children[k],v,j*120))});document.dispatchEvent(new CustomEvent('dsk:sel',{detail:sel}))}
   const bs=[...document.querySelectorAll('.focuspick button')];
   bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));show(+b.dataset.i)});
   let started=false;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;show(1);o.disconnect()}}),{threshold:.3}).observe(rows);
 })();
+
+/* ---- shared: the five routes of the board ---- */
+const DSK=[
+  {fl:'KS 214',city:'Brussels',code:'BRU',lat:50.901,lon:4.484,focus:'24 MIN',words:'24 minute'},
+  {fl:'KS 381',city:'Paris',code:'CDG',lat:49.0097,lon:2.5479,focus:'42 MIN',words:'42 minute'},
+  {fl:'KS 507',city:'Copenhagen',code:'CPH',lat:55.618,lon:12.656,focus:'59 MIN',words:'59 minute'},
+  {fl:'KS 662',city:'Vienna',code:'VIE',lat:48.110,lon:16.570,focus:'1H 22',words:'1 hour 22 minute'},
+  {fl:'KS 845',city:'Madrid',code:'MAD',lat:40.472,lon:-3.561,focus:'1H 58',words:'1 hour 58 minute'}];
+const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PLANE_D='M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z';
+function toast(msg){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.append(t)}
+  t.textContent=msg;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),4200)}
+
+/* ---- navigation display: the compass turns to your route ---- */
+(function(){const svg=document.getElementById('ndsvg');if(!svg)return;
+  const NS='http://www.w3.org/2000/svg',el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e};
+  const A=[52.3086,4.7639],rad=Math.PI/180,R=150,RANGES=[160,320,640,1280];
+  const flat=(la,lo)=>({x:(lo-A[1])*Math.cos(A[0]*rad)*60,y:(la-A[0])*60});
+  function gc(la,lo){const p1=A[0]*rad,p2=la*rad,dl=(lo-A[1])*rad;
+    const d=2*Math.asin(Math.sqrt(Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2))*3440.065;
+    const b=(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))/rad+360)%360;return{d,b}}
+  const W='#eef2f7',G='#3ee06b',C='#29d3f0',Y='#ffd23c';
+  el('circle',{r:R,fill:'none',stroke:W,'stroke-width':1.6,opacity:.9},svg);
+  el('circle',{r:R/2,fill:'none',stroke:W,'stroke-width':1,opacity:.35,'stroke-dasharray':'3 5'},svg);
+  const rot=el('g',{class:'rot'},svg);
+  for(let a=0;a<360;a+=5){const big=a%10===0,s=Math.sin(a*rad),c=-Math.cos(a*rad),r2=R-(big?11:6);
+    el('line',{x1:s*R,y1:c*R,x2:s*r2,y2:c*r2,stroke:W,'stroke-width':big?1.6:1},rot);
+    if(a%30===0){const t=el('text',{transform:'rotate('+a+') translate(0 -'+(R-25)+')','text-anchor':'middle','dominant-baseline':'middle',fill:W,'font-size':a%90===0?17:14,'font-weight':600},rot);t.textContent=a/10}}
+  const rte=el('line',{class:'rte',x1:0,y1:0,x2:0,y2:0,stroke:G,'stroke-width':2.6,'stroke-linecap':'round',pathLength:1},rot);
+  const aps=DSK.map(d=>{const g=el('g',{class:'ap'},rot);
+    el('path',{d:'M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z',fill:'none',stroke:C,'stroke-width':1.4},g);
+    const lab=el('g',{class:'lab'},g);const t=el('text',{x:9,y:-7,fill:C,'font-size':13,'font-weight':600},lab);t.textContent=d.code;return{g,lab,t,v:flat(d.lat,d.lon),gc:gc(d.lat,d.lon)}});
+  el('path',{d:'M0 -15V17M-15 0H15M-6 12H6',stroke:Y,'stroke-width':3.4,'stroke-linecap':'round',fill:'none'},svg);
+  el('line',{x1:0,y1:-R+1,x2:0,y2:-R-16,stroke:Y,'stroke-width':3.2,'stroke-linecap':'round'},svg);
+  const txt=(x,y,s,f,a)=>{const t=el('text',Object.assign({x,y,fill:f,'font-size':s,'font-weight':600},a||{}),svg);return t};
+  const trk=txt(-174,-158,15,G),gs=txt(-174,-140,13,W);gs.textContent='GS 448  TAS 462';
+  const dcode=txt(174,-158,16,W,{'text-anchor':'end'}),ddist=txt(174,-140,14,W,{'text-anchor':'end'});
+  txt(-174,170,14,W).textContent='FROM EHAM';
+  const rlab=txt(-R/2*.72,R/2*.72+4,12,C,{'text-anchor':'middle'});
+  const rangeTxt=txt(174,170,13,C,{'text-anchor':'end'});
+  let cur=null,first=true;
+  function show(i){const ap=aps[i],d=DSK[i];
+    let hd=(Math.atan2(ap.v.x,ap.v.y)/rad+360)%360;cur=cur===null?hd:cur+(((hd-cur)%360+540)%360-180);
+    const range=RANGES.find(r=>ap.gc.d*1.18<=r)||1280,k=R/range;
+    rot.style.transform='rotate('+(-cur)+'deg)';
+    aps.forEach(a=>{a.g.style.transform='translate('+(a.v.x*k).toFixed(1)+'px,'+(-a.v.y*k).toFixed(1)+'px)';a.g.style.opacity=a.gc.d<=range*1.02&&(a===ap||a.gc.d>range*.12)?1:0;
+      a.lab.style.transform='rotate('+cur+'deg)';a.t.setAttribute('fill',a===ap?W:C)});
+    rte.classList.remove('draw');rte.setAttribute('x2',(ap.v.x*k).toFixed(1));rte.setAttribute('y2',(-ap.v.y*k).toFixed(1));
+    if(first&&CALM){rte.style.strokeDashoffset=0}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>rte.classList.add('draw')));first=false;
+    const tr=Math.round(ap.gc.b),dn=Math.round(ap.gc.d);
+    trk.textContent='TRK '+String(tr).padStart(3,'0')+'°';dcode.textContent=d.code;ddist.textContent=dn+' NM';rlab.textContent=range/2;rangeTxt.textContent='RANGE '+range;
+    const h=document.getElementById('rtitle'),p=document.getElementById('rtext');
+    if(h)h.textContent=d.fl+' to '+d.city;
+    if(p)p.textContent=dn+' nautical miles from Amsterdam on a track of '+tr+' degrees. In Deskliner that is a '+d.words+' focus flight: you work, the aircraft flies it.'}
+  document.addEventListener('dsk:sel',e=>show(e.detail));show(1)})();
+
+/* ---- boarding pass maker ---- */
+(function(){const cv=document.getElementById('bp');if(!cv||!cv.getContext)return;const x=cv.getContext('2d');
+  const nameI=document.getElementById('bpname'),taskI=document.getElementById('bptask'),sel=document.getElementById('bpfocus');
+  const W=1200,H=520,X=870,D='"Barlow Condensed",Bahnschrift,sans-serif',B='Barlow,"Segoe UI",sans-serif',INK='#1b2333',MUT='#6b7383',GOLD='#e7962a',P=new Path2D(PLANE_D);
+  const hash=s=>[...s].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,2166136261);
+  const sp=v=>{if('letterSpacing' in x)x.letterSpacing=v};
+  function rr(px,py,w,h,r){x.beginPath();x.roundRect?x.roundRect(px,py,w,h,r):x.rect(px,py,w,h)}
+  function plane(px,py,s,col){x.save();x.translate(px,py);x.scale(s/24,s/24);x.translate(-12,-12);x.fillStyle=col;x.fill(P);x.restore()}
+  function t(s,px,py,font,col,al,ls,mw){x.font=font;x.fillStyle=col;x.textAlign=al||'left';sp(ls||'0px');mw?x.fillText(s,px,py,mw):x.fillText(s,px,py);sp('0px')}
+  function draw(){const j=+sel.value,f=DSK[j];
+    const name=(nameI.value.trim()||'Pilot').toUpperCase(),task=taskI.value.trim()||'Deep work';
+    const h=hash(name+'|'+task+'|'+j),seat=(1+h%28)+'ABCDEF'[(h>>>5)%6],gate='DEF'[(h>>>9)%3]+(1+(h>>>11)%9);
+    const bt=new Date(Date.now()+5*60000),btime=String(bt.getHours()).padStart(2,'0')+':'+String(bt.getMinutes()).padStart(2,'0');
+    x.clearRect(0,0,W,H);
+    rr(0,0,W,H,34);x.fillStyle='#f6f1e7';x.fill();
+    x.save();rr(0,0,W,H,34);x.clip();x.fillStyle='#ece4d3';x.fillRect(0,0,X,104);
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f9bd5c');g.addColorStop(1,'#ee9f2a');x.fillStyle=g;x.fillRect(X,0,W-X,H);x.restore();
+    x.save();x.globalCompositeOperation='destination-out';[0,H].forEach(y=>{x.beginPath();x.arc(X,y,20,0,7);x.fill()});x.restore();
+    x.save();x.setLineDash([10,9]);x.strokeStyle='rgba(70,52,20,.35)';x.lineWidth=3;x.beginPath();x.moveTo(X,30);x.lineTo(X,H-30);x.stroke();x.restore();
+    plane(70,52,38,GOLD);t('DESKLINER',100,64,'700 32px '+D,INK,'left','4px');t('BOARDING PASS',X-48,62,'600 17px '+B,MUT,'right','4px');
+    t('AMS',56,252,'700 132px '+D,INK);t('AMSTERDAM',60,288,'600 18px '+B,MUT,'left','3px');
+    t(f.code,X-56,252,'700 132px '+D,INK,'right');t(f.city.toUpperCase(),X-60,288,'600 18px '+B,MUT,'right','3px');
+    x.font='700 132px '+D;const l1=56+x.measureText('AMS').width+24,l2=X-56-x.measureText(f.code).width-24;x.save();x.setLineDash([3,9]);x.lineCap='round';x.strokeStyle='rgba(27,35,51,.35)';x.lineWidth=3;x.beginPath();x.moveTo(l1,205);x.lineTo(l2,205);x.stroke();x.restore();
+    x.fillStyle='#f6f1e7';x.fillRect(X/2-34,180,68,50);plane(X/2,205,58,GOLD);
+    [['PASSENGER',60,name,330],['FLIGHT',420,f.fl],['BOARDING',570,btime],['SEAT',730,seat]].forEach(([l,px,v,mw])=>{t(l,px,344,'600 15px '+B,MUT,'left','2.5px');t(v,px,384,'700 36px '+D,INK,'left','0px',mw)});
+    t('TODAY I WILL',60,432,'600 15px '+B,MUT,'left','2.5px');t(task,60,478,'600 40px '+D,INK,'left','0px',X-120);
+    const sx=X+42,dk='#1c1303',dm='rgba(28,19,3,.66)';
+    t('FOCUS FLIGHT',sx,78,'600 15px '+B,dm,'left','3px');t(f.focus,sx,160,'700 74px '+D,dk,'left','0px',W-sx-36);
+    x.font='700 32px '+D;const aw=x.measureText('AMS').width;t('AMS',sx,222,'700 32px '+D,dk);plane(sx+aw+22,211,26,dk);t(f.code,sx+aw+44,222,'700 32px '+D,dk);
+    t('GATE '+gate+'    SEAT '+seat,sx,264,'600 19px '+B,dk,'left','1.5px');
+    let r=h||1;x.fillStyle=dk;for(let bx=sx;bx<W-42;){r=(Math.imul(r,1103515245)+12345)>>>0;const w=2*(1+(r>>>16)%3);if((r>>>9)&1)x.fillRect(bx,298,Math.min(w,W-42-bx),120);bx+=w+3}
+    t('flectecy.github.io/deskliner',sx,468,'600 17px '+B,dm);
+    cv.setAttribute('aria-label','Boarding pass for '+name+', flight '+f.fl+' from Amsterdam to '+f.city+', '+f.focus.toLowerCase()+' of focus, mission: '+task);
+    if(!CALM){cv.classList.add('pop');clearTimeout(draw.k);draw.k=setTimeout(()=>cv.classList.remove('pop'),180)}}
+  const save=document.getElementById('bpsave'),share=document.getElementById('bpshare');
+  const blob=()=>new Promise(res=>cv.toBlob(res,'image/png'));
+  save.onclick=async()=>{const b=await blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='deskliner-boarding-pass.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Saved. Your boarding pass is in your downloads.')};
+  try{if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){share.hidden=false;
+    share.onclick=async()=>{const b=await blob();try{await navigator.share({files:[new File([b],'deskliner-boarding-pass.png',{type:'image/png'})],title:'My Deskliner boarding pass',text:'Cleared for focus. https://flectecy.github.io/deskliner/'})}catch(e){}}}}catch(e){}
+  [nameI,taskI].forEach(i=>i.addEventListener('input',draw));sel.addEventListener('change',draw);
+  document.addEventListener('dsk:sel',e=>{sel.value=e.detail;draw()});
+  draw();(document.fonts?Promise.all([document.fonts.load('700 40px "Barlow Condensed"'),document.fonts.load('600 18px Barlow')]):Promise.resolve()).then(draw,draw)})();
+
+/* ---- cabin window: clouds pass by, and the shade can be dragged ---- */
+(function(){const pane=document.getElementById('pane'),shade=document.getElementById('shade'),cl=document.getElementById('clouds');if(!pane)return;
+  const hr=new Date().getHours();pane.classList.add('t-'+(hr>=5&&hr<7?'dawn':hr>=7&&hr<16?'day':hr>=16&&hr<18?'gold':hr>=18&&hr<20?'dusk':'night'));
+  for(let i=0;i<8;i++){const c=document.createElement('i');c.className='cloud';const near=i%3===0,w=near?170+Math.random()*90:70+Math.random()*90,dur=near?5+Math.random()*3:9+Math.random()*8;
+    c.style.cssText='width:'+w+'px;height:'+(w*.42)+'px;top:'+(8+Math.random()*62)+'%;animation-duration:'+dur+'s;animation-delay:-'+(Math.random()*dur)+'s;opacity:'+(near?.95:.7);cl.append(c)}
+  let s=CALM?.06:.62;const set=v=>{s=Math.min(.97,Math.max(0,v));pane.style.setProperty('--s',s.toFixed(3));pane.setAttribute('aria-valuenow',Math.round(s*100));
+    pane.setAttribute('aria-valuetext',s<.08?'Shade open':s>.9?'Shade closed':Math.round(s*100)+' percent closed')};set(s);
+  const glide=v=>{shade.classList.add('anim');set(v);setTimeout(()=>shade.classList.remove('anim'),1700)};
+  let y0=null,s0=0;pane.addEventListener('pointerdown',e=>{y0=e.clientY;s0=s;pane.setPointerCapture(e.pointerId);shade.classList.remove('anim')});
+  pane.addEventListener('pointermove',e=>{if(y0===null)return;set(s0+(e.clientY-y0)/pane.clientHeight)});
+  const end=()=>{y0=null};pane.addEventListener('pointerup',end);pane.addEventListener('pointercancel',end);
+  pane.addEventListener('keydown',e=>{const m={ArrowUp:-.1,ArrowDown:.1,PageUp:-.3,PageDown:.3}[e.key];if(m!==undefined){e.preventDefault();set(s+m)}else if(e.key==='Home'){e.preventDefault();set(0)}else if(e.key==='End'){e.preventDefault();set(.97)}});
+  if(!CALM)new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){o.disconnect();setTimeout(()=>{if(s>.3)glide(.06)},500)}}),{threshold:.6}).observe(pane);
+  const sign=document.getElementById('sign');let ac=null;
+  function ding(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=ac||new AC();const t=ac.currentTime;
+    [[1318.5,.2],[2637,.035],[3956,.012]].forEach(([f,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+2.5)})}
+  sign.onclick=()=>{const on=sign.getAttribute('aria-pressed')!=='true';sign.setAttribute('aria-pressed',on);ding();
+    if(on){glide(0);toast('Cabin crew, prepare for departure. Window shades up, please.')}}})();
+
+/* ---- contrails follow the pointer across the hero sky ---- */
+(function(){const hero=document.querySelector('.hero');if(!hero||CALM||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const c=document.createElement('canvas');c.className='trail';c.setAttribute('aria-hidden','true');hero.insertBefore(c,hero.querySelector('.wrap'));
+  const x=c.getContext('2d'),LIFE=1300;let pts=[],run=false,d=1;
+  const size=()=>{d=Math.min(2,devicePixelRatio||1);c.width=hero.clientWidth*d;c.height=hero.clientHeight*d};size();addEventListener('resize',size);
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),p={x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()},q=pts[pts.length-1];
+    if(q&&Math.hypot(p.x-q.x,p.y-q.y)<3)return;if(q){const l=Math.hypot(p.x-q.x,p.y-q.y);p.nx=-(p.y-q.y)/l;p.ny=(p.x-q.x)/l}else{p.nx=0;p.ny=1}
+    pts.push(p);if(!run){run=true;requestAnimationFrame(frame)}});
+  function frame(now){x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,c.width,c.height);pts=pts.filter(p=>now-p.t<LIFE);x.lineCap='round';
+    for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],age=(now-b.t)/LIFE,sp=3+age*7;
+      x.strokeStyle='rgba(255,255,255,'+(.55*(1-age)*(1-age)).toFixed(3)+')';x.lineWidth=1.4+age*7;
+      for(const k of[-1,1]){x.beginPath();x.moveTo(a.x+(a.nx||b.nx)*sp*k,a.y+(a.ny||b.ny)*sp*k);x.lineTo(b.x+b.nx*sp*k,b.y+b.ny*sp*k);x.stroke()}}
+    if(pts.length)requestAnimationFrame(frame);else run=false}})();
+
+/* ---- Ctrl+Alt+S, the app's takeoff shortcut, works on this page too ---- */
+(function(){const P=new Path2D(PLANE_D);let busy=false;
+  function takeoff(){toast('Cleared for takeoff. In the app, Ctrl+Alt+S starts a focus flight from any window.');if(busy||CALM)return;busy=true;
+    const c=document.createElement('canvas');c.className='fly';c.setAttribute('aria-hidden','true');document.body.append(c);
+    const Wd=innerWidth,Hd=innerHeight,d=Math.min(2,devicePixelRatio||1);c.width=Wd*d;c.height=Hd*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);
+    const P0=[-80,Hd*.9],P1=[Wd*.55,Hd*.88],P2=[Wd+120,Hd*.04],T=3200,LIFE=1700,t0=performance.now(),tr=[],S=Math.max(3,Math.min(5,Wd/360));
+    const bz=(t,i)=>(1-t)*(1-t)*P0[i]+2*(1-t)*t*P1[i]+t*t*P2[i],dz=(t,i)=>2*(1-t)*(P1[i]-P0[i])+2*t*(P2[i]-P1[i]);
+    function f(now){const u=Math.min(1,(now-t0)/T),t=u*(.3+.7*u);x.clearRect(0,0,Wd,Hd);
+      if(u<1){const px=bz(t,0),py=bz(t,1),an=Math.atan2(dz(t,1),dz(t,0)),ca=Math.cos(an),sa=Math.sin(an);
+        if(t>.12)for(const k of[-1,1])tr.push({x:px-ca*10*S-sa*3.2*S*k,y:py-sa*10*S+ca*3.2*S*k,k,t:now});
+        x.save();x.translate(px,py);x.rotate(an);x.scale(S,S);x.translate(-12,-12);x.shadowColor='rgba(244,171,60,.7)';x.shadowBlur=14;x.fillStyle='#ffd08a';x.fill(P);x.restore()}
+      x.lineCap='round';for(const k of[-1,1]){const L=tr.filter(p=>p.k===k&&now-p.t<LIFE);for(let i=1;i<L.length;i++){const age=(now-L[i].t)/LIFE;
+        x.strokeStyle='rgba(255,255,255,'+(.7*(1-age)).toFixed(3)+')';x.lineWidth=2+age*10;x.beginPath();x.moveTo(L[i-1].x,L[i-1].y);x.lineTo(L[i].x,L[i].y);x.stroke()}}
+      if(u<1||tr.some(p=>now-p.t<LIFE))requestAnimationFrame(f);else{c.remove();busy=false}}
+    requestAnimationFrame(f)}
+  addEventListener('keydown',e=>{if(e.ctrlKey&&e.altKey&&(e.code==='KeyS'||String(e.key).toLowerCase()==='s')){e.preventDefault();takeoff()}});
+  const b=document.getElementById('tryKeys');if(b)b.onclick=takeoff})();
+
 /* one soft reveal per section */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));

@@ -643,7 +643,7 @@ function toast(msg){let t=document.getElementById('toast');if(!t){t=document.cre
   function glide(to,ms){stopGlide();if(CALM){set(to);return}const from=s,t0=performance.now(),d=ms||900;
     const step=now=>{const u=Math.min(1,(now-t0)/d),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;set(from+(to-from)*e);raf=u<1?requestAnimationFrame(step):0};raf=requestAnimationFrame(step)}
   let y0=null,s0=0,moved=false;
-  pane.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();stopGlide();touched=true;y0=e.clientY;s0=s;moved=false;try{pane.setPointerCapture(e.pointerId)}catch(_){};pane.focus({preventScroll:true})});
+  pane.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();stopGlide();touched=true;y0=e.clientY;s0=s;moved=false;try{pane.setPointerCapture(e.pointerId)}catch(_){}});
   pane.addEventListener('pointermove',e=>{if(y0===null)return;const dy=e.clientY-y0;if(Math.abs(dy)>3)moved=true;if(moved)set(s0+dy/pane.clientHeight)});
   const end=e=>{if(y0===null)return;y0=null;if(!moved&&e.type==='pointerup')glide(s>.5?MIN:MAX,700)};
   pane.addEventListener('pointerup',end);pane.addEventListener('pointercancel',end);pane.addEventListener('lostpointercapture',()=>{y0=null});

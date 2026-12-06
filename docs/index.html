@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deskliner: fly through your to-do list</title>
+<meta name="description" content="A living desktop background for Windows where an airliner flies your focus sessions. Pick your minutes, take off, and land when the work is done. Free for early pilots.">
+<meta property="og:title" content="Deskliner: fly through your to-do list">
+<meta property="og:description" content="A living desktop background where an airliner flies your focus sessions. For Windows.">
+<meta property="og:image" content="hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230e1522'/%3E%3Cpath fill='%23f4ab3c' d='M2.6 12 6.4 11h3.3L7.6 5.4h1.8l4.2 5.6h3.2c1.2 0 2.1.5 2.1 1s-.9 1-2.1 1h-3.2l-4.2 5.6H7.6L9.7 13H6.5l-1.5 1.9H3.9l.7-2.9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--night:#0b1220;--deep:#111a2b;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--fg:#eef2f7;--muted:#9aa7b9;
+    --gold:#f4ab3c;--gold2:#ffd08a;--ink:#1c1303;--sky:#5d8fd6;
+    --display:Bahnschrift,"Barlow Condensed","Segoe UI Variable Display",sans-serif;--body:"Segoe UI Variable Text","Segoe UI",Barlow,system-ui,sans-serif;
+    --ease:cubic-bezier(.23,1,.32,1)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--night);color:var(--fg);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+  a{color:var(--gold2)}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{width:min(1120px,100% - 48px);margin:0 auto}
+
+  /* top bar, like the bar in the app */
+  .top{position:fixed;inset:14px 14px auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 18px;border-radius:16px;
+    background:rgba(12,18,30,.72);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .brand{display:flex;align-items:center;gap:10px;font:600 20px var(--display);letter-spacing:.01em;color:var(--fg);text-decoration:none}
+  .brand svg{width:22px;height:22px;color:var(--gold)}
+  .top nav{display:flex;align-items:center;gap:22px;font-size:15px}
+  .top nav a{color:var(--muted);text-decoration:none;transition:color .2s}
+  .top nav a:hover{color:var(--fg)}
+  .top nav a.btn,.top nav a.btn:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:10px 16px;font:600 15px var(--body);text-decoration:none;cursor:pointer;border:1px solid rgba(255,224,170,.6);
+    background:linear-gradient(180deg,#f9bd5c,#ee9f2a);color:var(--ink);box-shadow:0 6px 22px rgba(244,171,60,.3),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .14s var(--ease),box-shadow .2s,filter .2s}
+  .btn:hover{filter:brightness(1.06);box-shadow:0 8px 28px rgba(244,171,60,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible,.top nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  /* hero: the real desktop */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#6e95cf url(hero.jpg) 0% 100%/cover no-repeat}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.78) 0%,rgba(8,13,24,.35) 42%,rgba(8,13,24,0) 70%),linear-gradient(0deg,var(--night) 0%,rgba(11,18,32,0) 28%)}
+  .hero .wrap{position:relative;z-index:1;padding:140px 0 15vh}
+  .hero h1{margin:0;font:600 clamp(54px,8.4vw,118px)/.92 var(--display);letter-spacing:-.01em;max-width:9.5ch;text-wrap:balance}
+  .hero p{margin:22px 0 30px;max-width:30em;font-size:clamp(17px,1.5vw,20px);color:#d7dfea}
+  .hero .meta{margin-top:16px;font-size:14px;color:#c3ccd8}
+
+  /* the boarding pass download */
+  .pass{display:inline-flex;align-items:stretch;border-radius:18px;background:#f6f1e7;color:#1b2333;box-shadow:0 24px 60px rgba(0,0,0,.45);text-decoration:none;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+  .pass:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .pass:active{transform:scale(.985)}
+  .pass:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+  .pass .main{padding:16px 22px 16px 22px;display:grid;grid-template-columns:auto auto auto;align-items:center;gap:4px 18px}
+  .pass .code{font:700 34px/1 var(--display);letter-spacing:.02em}
+  .pass .lbl{font:600 11px var(--body);letter-spacing:.12em;color:#6b7383;grid-row:2}
+  .pass .plane{color:var(--gold);width:26px;height:26px}
+  .pass .stub{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:14px 22px;border-left:2px dashed #cfc6b4;background:linear-gradient(180deg,#f9bd5c,#ee9f2a);color:var(--ink)}
+  .pass .stub::before,.pass .stub::after{content:"";position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--night)}
+  .pass .stub::before{top:-8px}.pass .stub::after{bottom:-8px}
+  .pass .stub b{font:700 20px/1.1 var(--display);letter-spacing:.02em}
+  .pass .stub span{font-size:13px;opacity:.8}
+
+  section{padding:110px 0}
+  h2{margin:0 0 14px;font:600 clamp(36px,4.6vw,58px)/1 var(--display);letter-spacing:-.005em;text-wrap:balance}
+  .lead{margin:0 0 48px;max-width:36em;color:#c3ccd8;font-size:18px}
+
+  /* how a focus flight goes: a real sequence */
+  .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);position:relative}
+  .phase{padding:26px 22px 8px 0;position:relative}
+  .phase + .phase{padding-left:22px;border-left:1px solid var(--line)}
+  .phase .ph{font:600 15px var(--display);letter-spacing:.08em;color:var(--gold2)}
+  .phase h3{margin:8px 0 6px;font:600 25px/1.15 var(--display)}
+  .phase p{margin:0;color:var(--muted);font-size:15.5px}
+
+  /* features with real screenshots */
+  .feat{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;margin-bottom:96px}
+  .feat.flip{grid-template-columns:1fr 1.25fr}.feat.flip .shot{order:2}
+  .shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45);background:var(--deep)}
+  .shot.tall{max-width:440px;justify-self:center}
+  .feat h3{margin:0 0 12px;font:600 clamp(28px,3vw,38px)/1.05 var(--display)}
+  .feat p{margin:0 0 14px;color:#c3ccd8}
+  .feat ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:15.5px}
+  .feat li{padding:7px 0;border-top:1px solid rgba(255,255,255,.07)}
+  .feat li b{color:var(--fg);font-weight:600}
+
+  /* early pilots */
+  .early{border-radius:24px;padding:54px clamp(24px,5vw,64px);background:linear-gradient(135deg,rgba(244,171,60,.16),rgba(244,171,60,.04) 60%),var(--deep);border:1px solid rgba(244,171,60,.35);
+    display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+  .early h2{font-size:clamp(34px,4vw,50px)}
+  .early p{margin:0;color:#d7dfea}
+  .early .rank{justify-self:end;text-align:right}
+  .early .rank b{display:block;font:700 clamp(56px,7vw,92px)/.9 var(--display);color:var(--gold2)}
+  .early .rank span{color:var(--muted);font-size:15px}
+
+  /* questions */
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  details{border-top:1px solid var(--line);padding:18px 0}
+  details summary{cursor:pointer;list-style:none;font:600 20px/1.3 var(--display);display:flex;justify-content:space-between;gap:16px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--gold);font-weight:500;transition:transform .25s var(--ease)}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:10px 0 0;color:#c3ccd8;font-size:16px}
+
+  footer{padding:56px 0 70px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer a{color:var(--muted)}footer a:hover{color:var(--fg)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.pass,.btn{transition:none}}
+  @media (max-width:860px){
+    .top nav a:not(.btn){display:none}
+    .hero{background-position:70% 100%}
+    .phases{grid-template-columns:1fr 1fr}.phase:nth-child(3){padding-left:0;border-left:0}.phase{border-top:1px solid var(--line)}
+    .feat,.feat.flip{grid-template-columns:1fr;gap:28px}.feat.flip .shot{order:0}
+    .early{grid-template-columns:1fr}.early .rank{justify-self:start;text-align:left}
+    .faq{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){.pass .main{padding:14px 16px;gap:2px 12px}.pass .code{font-size:26px}.pass .stub{padding:12px 16px}.phases{grid-template-columns:1fr}.phase,.phase + .phase{padding-left:0;border-left:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg>Deskliner</a>
+  <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#questions">Questions</a><a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download</a></nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="Deskliner">
+    <div class="wrap">
+      <h1>Fly through your to&#8209;do list.</h1>
+      <p>Deskliner turns your Windows desktop into a living sky. Pick how long you want to focus and press Start. Your airliner takes off, flies a real route while you work, and lands when your time is up.</p>
+      <a class="pass dl" href="https://github.com/flectecy/deskliner/releases/latest" aria-label="Download Deskliner for Windows">
+        <span class="main"><span class="code">DSK</span><svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg><span class="code">FCS</span>
+          <span class="lbl">YOUR DESK</span><span class="lbl"></span><span class="lbl">DEEP FOCUS</span></span>
+        <span class="stub"><b>Download free</b><span id="dlmeta">For Windows 10 and 11</span></span>
+      </a>
+      <div class="meta">Free for early pilots. No account needed.</div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap reveal">
+      <h2>One focus session, one flight.</h2>
+      <p class="lead">Deskliner sits behind your windows like a wallpaper. You only notice it when you look at it, and that is the point.</p>
+      <div class="phases">
+        <div class="phase"><div class="ph">At the gate</div><h3>Pick your minutes</h3><p>Anything from 15 minutes to an hour. Deskliner picks a real route that fits your time.</p></div>
+        <div class="phase"><div class="ph">Takeoff</div><h3>Press Start</h3><p>Or Ctrl+Alt+S from any app. The aircraft pushes back and climbs out over the airport.</p></div>
+        <div class="phase"><div class="ph">Cruise</div><h3>Do your work</h3><p>A calm countdown in the corner, the cabin hums, the captain says a word now and then.</p></div>
+        <div class="phase"><div class="ph">Landing</div><h3>Touch down, take a break</h3><p>The flight goes into your logbook with a landing grade, then a short break before the next one.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" style="padding-top:20px">
+    <div class="wrap">
+      <div class="feat reveal">
+        <div class="shot"><img src="night.jpg" width="1920" height="1080" alt="Deskliner at night: an airliner cruising above the clouds under the moon, with a focus timer showing 23 minutes left" loading="lazy"></div>
+        <div><h3>A sky that follows your clock.</h3><p>Dawn, golden hour, night, rain or snow. Turn on Ultra graphics for glowing cabin windows, sun rays and wet runways.</p>
+          <ul><li><b>Real airports</b>, from Amsterdam to Lisbon and New York</li><li><b>Your own airline</b>, with your name on the tail</li><li><b>Cabin sound</b> and captain's announcements</li></ul></div>
+      </div>
+      <div class="feat flip reveal">
+        <div class="shot tall"><img src="logbook.jpg" width="740" height="1000" alt="The Deskliner logbook: rank Second Officer, a 7 day streak, 7 flights and a weekly chart of focus minutes" loading="lazy"></div>
+        <div><h3>A logbook that keeps you going.</h3><p>Every flight counts toward your rank, from Second Officer to Captain. Keep a streak, earn badges and collect passport stamps from every airport you visit.</p>
+          <ul><li><b>Daily goal</b> with a small celebration when you reach it</li><li><b>Checklist</b>: write your tasks before departure, tick them off in flight</li><li><b>Backup</b>: take your logbook to a new PC</li></ul></div>
+      </div>
+      <div class="feat reveal">
+        <div class="shot"><img src="landing.jpg" width="800" height="420" alt="Flight completed card: Madrid to Amsterdam, 25 minutes of focus, 790 nautical miles, butter landing at minus 90 feet per minute" loading="lazy"></div>
+        <div><h3>Land it, or let it land.</h3><p>Every landing gets a grade, from firm to butter. Want more? Practice landings by hand, or switch on Simmer mode for procedures, ATC and flight data.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap reveal">
+      <div class="early">
+        <div><h2>Join as an early pilot.</h2><p>Deskliner is free right now. Everyone who installs it during this time gets an Early pilot license and keeps Deskliner free on that PC, with every update, for good.</p></div>
+        <div class="rank"><b>Free</b><span>for early pilots, forever</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap reveal">
+      <h2>Questions</h2>
+      <div class="faq">
+        <div>
+          <details><summary>Which computers does it run on?</summary><p>Windows 10 and 11. It works on one or more screens, and steps aside when you play a game or watch a video in full screen.</p></details>
+          <details><summary>Windows says it protected my PC. Is that safe?</summary><p>Windows shows this for new apps from small makers. Click More info, then Run anyway. The setup comes straight from the official Deskliner release page.</p></details>
+          <details><summary>Does it slow my PC down?</summary><p>It is built to stay light, and it steps aside for full-screen games and videos. Ultra graphics asks more from your graphics card, so it is off until you turn it on.</p></details>
+          <details><summary>How do I update?</summary><p>You don't have to look for updates. When a new version is out, Deskliner shows an Update now button, and updates itself in a few seconds. Your logbook stays.</p></details>
+        </div>
+        <div>
+          <details><summary>What does Deskliner send over the internet?</summary><p>Only what it needs. An anonymous code for your PC, so your license stays on that PC. If something breaks, a short technical report without names or files. And feedback, only when you send it yourself. No tracking and no ads.</p></details>
+          <details><summary>Is it really free?</summary><p>Yes, for everyone who installs it now. Later, new users may pay a small one-time price. If you already have it, you keep it free.</p></details>
+          <details><summary>How do I close it?</summary><p>Open the menu with Ctrl+Alt+D or the Menu button, and press Quit Deskliner at the bottom.</p></details>
+          <details><summary>I have an idea, or something does not work.</summary><p>Open the menu, go to Help and press Send feedback. Every message is read.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Deskliner, made by Ruben Martins Fijen. All airlines are fictional.</span>
+    <span><a href="https://github.com/flectecy/deskliner/releases">All versions</a> &nbsp;·&nbsp; <a href="https://github.com/flectecy/deskliner/blob/main/LICENSE">License</a></span>
+  </div>
+</footer>
+
+<script>
+/* point every Download link straight at the newest setup file */
+fetch('https://api.github.com/repos/flectecy/deskliner/releases/latest').then(r=>r.ok?r.json():null).then(r=>{
+  if(!r)return;const a=(r.assets||[]).find(x=>/^Deskliner-Setup-.*\.exe$/i.test(x.name));if(!a)return;
+  document.querySelectorAll('a.dl').forEach(l=>l.href=a.browser_download_url);
+  const m=document.getElementById('dlmeta');if(m)m.textContent='Version '+String(r.tag_name).replace(/^v/,'')+' for Windows, '+Math.round(a.size/1048576)+' MB';
+}).catch(()=>{});
+/* one soft reveal per section */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

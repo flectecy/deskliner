@@ -124,6 +124,49 @@
   footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   footer a{color:var(--muted)}footer a:hover{color:var(--fg)}
 
+
+  /* ---- the page is a flight: a plane crosses the top bar as you scroll ---- */
+  .top .trk{position:absolute;left:18px;right:18px;bottom:-1px;height:2px;pointer-events:none}
+  .top .trk::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px);border-radius:2px}
+  .top .trk b{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:linear-gradient(90deg,rgba(244,171,60,.35),var(--gold));box-shadow:0 0 10px rgba(244,171,60,.7);border-radius:2px}
+  .top .trk svg{position:absolute;top:-8px;left:calc(var(--p,0%) - 9px);width:18px;height:18px;color:var(--gold2);filter:drop-shadow(0 0 6px rgba(244,171,60,.8))}
+
+  /* ---- hero sky follows the visitor's clock ---- */
+  .hero{transition:background-image .01s}
+  .hero .skyfade{position:absolute;inset:0;background-size:cover;background-position:100% 100%;opacity:0;transition:opacity 1.2s var(--ease)}
+  .hero .skyfade.on{opacity:1}
+  .hero .when{margin-top:8px;font-size:13px;color:#aeb9c8}
+  @media (max-width:860px){.hero .skyfade{background-position:72% 100%}}
+
+  /* ---- boarding pass: tilts toward the pointer, with a holographic sheen ---- */
+  .pass{transform-style:preserve-3d;will-change:transform;position:relative}
+  .pass .holo{position:absolute;inset:0;pointer-events:none;border-radius:inherit;mix-blend-mode:soft-light;opacity:0;transition:opacity .3s;
+    background:radial-gradient(240px circle at var(--hx,50%) var(--hy,50%),rgba(255,255,255,.75),transparent 60%),
+      linear-gradient(115deg,transparent 20%,rgba(255,120,200,.35) 35%,rgba(120,200,255,.35) 50%,rgba(255,230,120,.35) 65%,transparent 80%);background-size:100% 100%,240% 100%;background-position:0 0,var(--hs,50%) 0}
+  .pass:hover .holo{opacity:1}
+
+  /* ---- departures board with split-flap letters ---- */
+  .board{background:#05080f;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px 18px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 80px rgba(0,0,0,.5);overflow-x:auto}
+  .board .bh{display:flex;justify-content:space-between;align-items:center;margin:0 4px 12px;font:600 15px var(--display);letter-spacing:.14em;color:#ffd08a}
+  .board .bh span{color:#8b96a8;letter-spacing:.06em}
+  .brow{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:18px;align-items:center;padding:7px 4px;border-top:1px solid rgba(255,255,255,.05);min-width:720px}
+  .brow.head>span:nth-child(1){width:calc(5*24px - 2px)}.brow.head>span:nth-child(2){width:calc(6*24px - 2px)}.brow.head>span:nth-child(4){width:calc(6*24px - 2px)}.brow.head>span:nth-child(5){width:calc(8*24px - 2px)}
+  .brow.head{border-top:0;font:600 11.5px var(--body);letter-spacing:.14em;color:#6f7a8c;padding-top:0}
+  .fl{display:flex;gap:2px}
+  .fl i{font:600 19px/1 var(--display);font-style:normal;color:#f2f4f7;background:linear-gradient(180deg,#1a2130 0 49%,#0e131d 51% 100%);border-radius:3px;width:22px;flex:none;height:30px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 -1px 0 rgba(0,0,0,.6)}
+  .fl i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75)}
+  .fl i.flip{animation:flap .16s linear}
+  @keyframes flap{0%{transform:rotateX(0)}50%{transform:rotateX(90deg);filter:brightness(.6)}100%{transform:rotateX(0)}}
+  .brow.sel .fl i{color:#ffd08a}
+  .brow.sel{background:linear-gradient(90deg,rgba(244,171,60,.12),transparent 70%);border-radius:8px}
+  .focuspick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+  .focuspick span{color:var(--muted);font-size:15px;margin-right:4px}
+  .focuspick button{font:600 15px var(--display);letter-spacing:.02em;color:#cfd7e2;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .12s var(--ease)}
+  .focuspick button:hover{background:rgba(255,255,255,.1)}
+  .focuspick button:active{transform:scale(.96)}
+  .focuspick button[aria-pressed="true"]{background:rgba(244,171,60,.16);border-color:rgba(244,171,60,.55);color:var(--gold2)}
+  .focuspick button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.fl i.flip{animation:none}.hero .skyfade{transition:none}}
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.pass,.btn{transition:none}}
@@ -141,21 +184,38 @@
 <body>
 <header class="top">
   <a class="brand" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg>Deskliner</a>
-  <nav><a href="#how">How it works</a><a href="#sky">Try it</a><a href="#features">Features</a><a href="#questions">Questions</a><a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download</a></nav>
+  <span class="trk" aria-hidden="true"><b></b><svg viewBox="0 0 24 24"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg></span>
+  <nav><a href="#departures">Departures</a><a href="#sky">Try it</a><a href="#features">Features</a><a href="#questions">Questions</a><a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download</a></nav>
 </header>
 
 <main>
   <section class="hero" aria-label="Deskliner">
+    <div class="skyfade" id="skyfade"></div>
     <div class="wrap">
       <h1>Fly through your to&#8209;do list.</h1>
       <p>Deskliner turns your Windows desktop into a living sky. Pick how long you want to focus and press Start. Your airliner takes off, flies a real route while you work, and lands when your time is up.</p>
       <a class="pass dl" href="https://github.com/flectecy/deskliner/releases/latest" aria-label="Download Deskliner for Windows">
         <span class="main"><span class="code">DSK</span><svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg><span class="code">FCS</span>
           <span class="lbl">YOUR DESK</span><span class="lbl"></span><span class="lbl">DEEP FOCUS</span></span>
-        <span class="stub"><b>Download free</b><span id="dlmeta">For Windows 10 and 11</span></span>
+        <span class="holo"></span><span class="stub"><b>Download free</b><span id="dlmeta">For Windows 10 and 11</span></span>
       </a>
       <div class="meta">Free for early pilots. No account needed.</div>
+      <div class="when" id="when" hidden></div>
       <div class="new" id="whatsnew" hidden></div>
+    </div>
+  </section>
+
+  <section id="departures">
+    <div class="wrap reveal">
+      <h2>Where will your focus take you?</h2>
+      <p class="lead">Every focus session is a real flight from Amsterdam. Pick how long you want to work, and see where you land.</p>
+      <div class="focuspick" role="group" aria-label="Focus time"><span>I want to focus for</span>
+        <button type="button" data-i="0">25 min</button><button type="button" data-i="1" aria-pressed="true">45 min</button><button type="button" data-i="2">1 hour</button><button type="button" data-i="3">1.5 hours</button><button type="button" data-i="4">2 hours</button></div>
+      <div class="board" aria-live="polite">
+        <div class="bh">DEPARTURES <span>SCHIPHOL &nbsp;EHAM</span></div>
+        <div class="brow head"><span>TIME</span><span>FLIGHT</span><span>DESTINATION</span><span>FOCUS</span><span>STATUS</span></div>
+        <div id="rows"></div>
+      </div>
     </div>
   </section>
 
@@ -258,6 +318,43 @@ fetch('https://api.github.com/repos/flectecy/deskliner/releases/latest').then(r=
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;vis?(!fr&&load()):stop()}),{threshold:.15}).observe(box);
   document.querySelectorAll('.skies button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.skies button').forEach(x=>x.setAttribute('aria-pressed',x===b));q=b.dataset.q;load()});
   if(calm){box.querySelector('.tag').textContent='Animation is off because your device asks for less motion.'}
+})();
+
+/* ---- the page is a flight ---- */
+(function(){const t=document.querySelector('.top .trk');if(!t)return;let q=0;
+  const up=()=>{q=0;const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);t.style.setProperty('--p',(Math.min(1,Math.max(0,p))*100).toFixed(2)+'%')};
+  addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(up)}},{passive:true});up()})();
+/* ---- the hero sky follows the visitor's clock, like the app ---- */
+(function(){const h=new Date().getHours(),m=new Date().getMinutes();
+  const k=h>=5&&h<7?'dawn':h>=7&&h<16?'day':h>=16&&h<18?'':h>=18&&h<20?'dusk':'night';
+  const names={dawn:'dawn',day:'daylight','':'golden hour',dusk:'dusk',night:'night'};
+  const w=document.getElementById('when');if(w){w.hidden=false;w.textContent='The sky shows '+names[k]+', because it is '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+' where you are. Deskliner does the same on your desktop.'}
+  if(!k)return;const img=new Image();img.onload=()=>{const f=document.getElementById('skyfade');f.style.backgroundImage='url(hero-'+k+'.jpg)';requestAnimationFrame(()=>f.classList.add('on'))};img.src='hero-'+k+'.jpg'})();
+/* ---- the boarding pass tilts toward the pointer ---- */
+(function(){const p=document.querySelector('.hero .pass');if(!p||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover)').matches)return;
+  p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    p.style.transform='perspective(700px) rotateY('+((x-.5)*10).toFixed(2)+'deg) rotateX('+((.5-y)*10).toFixed(2)+'deg) translateY(-3px)';
+    p.style.setProperty('--hx',(x*100)+'%');p.style.setProperty('--hy',(y*100)+'%');p.style.setProperty('--hs',(x*100)+'%')});
+  p.addEventListener('pointerleave',()=>{p.style.transform=''})})();
+/* ---- departures board with split-flap letters; the routes are the app's own ---- */
+(function(){const rows=document.getElementById('rows');if(!rows)return;
+  const F=[['KS 214','BRUSSELS','24 MIN'],['KS 381','PARIS','42 MIN'],['KS 507','COPENHAGEN','59 MIN'],['KS 662','VIENNA','1H 22'],['KS 845','MADRID','1H 58']];
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 :';
+  const W=[5,6,10,6,8];
+  function cells(n){const d=document.createElement('span');d.className='fl';for(let i=0;i<n;i++)d.append(document.createElement('i'));return d}
+  const R=F.map(()=>{const r=document.createElement('div');r.className='brow';W.forEach(n=>r.append(cells(n)));rows.append(r);return r});
+  function setText(fl,txt,delay){const cs=[...fl.children],t=txt.toUpperCase().padEnd(cs.length).slice(0,cs.length);
+    cs.forEach((c,i)=>{if(c.textContent===t[i])return;if(calm){c.textContent=t[i];return}
+      let n=3+Math.floor(Math.random()*5);const step=()=>{c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');
+        c.textContent=n>0?CH[Math.floor(Math.random()*CH.length)]:t[i];if(n-->0)setTimeout(step,70)};setTimeout(step,delay+i*28)})}
+  const hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  function show(sel){const now=Date.now();
+    F.forEach((f,j)=>{const r=R[j],dep=new Date(now+(2+(j-sel)*7)*60000);r.classList.toggle('sel',j===sel);
+      const st=j===sel?'BOARDING':(j<sel?'DEPARTED':'ON TIME');
+      [hm(dep),f[0],f[1],f[2],st].forEach((v,k)=>setText(r.children[k],v,j*120))})}
+  const bs=[...document.querySelectorAll('.focuspick button')];
+  bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));show(+b.dataset.i)});
+  let started=false;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;show(1);o.disconnect()}}),{threshold:.3}).observe(rows);
 })();
 /* one soft reveal per section */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});

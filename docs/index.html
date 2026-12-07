@@ -329,6 +329,22 @@
   h1,h2,h3{font-feature-settings:"kern","liga"}
   p,li{text-wrap:pretty}
   img{-webkit-user-drag:none}
+
+  /* ================= phones ================= */
+  @media (max-width:860px){section{padding:76px 0}.lead{margin-bottom:34px}}
+  @media (max-width:600px){
+    .board{padding:16px 12px 8px;overflow:hidden;--c:min(17px,calc((100vw - 88px)/16 - 2px))}
+    .board .bh{font-size:13px;letter-spacing:.1em;margin-bottom:10px}
+    .brow{grid-template-columns:1fr auto;gap:14px;min-width:0;padding:6px 2px}
+    .brow>:nth-child(1),.brow>:nth-child(2),.brow>:nth-child(5){display:none}
+    .brow.head>span:nth-child(4){width:calc(6*(var(--c) + 2px) - 2px)}
+    .fl i{width:var(--c);height:calc(var(--c)*1.42);font-size:calc(var(--c)*.84);border-radius:2.5px}
+    .focuspick span{width:100%;margin:0 0 2px}
+    .hero .wrap{padding:104px 0 9vh}
+    .hero h1{font-size:clamp(40px,12.4vw,50px);max-width:none}
+    html.phone .pass .stub b{font-size:clamp(15px,4.3vw,17px)}
+    .hero .meta,.hero .when{text-shadow:0 1px 8px rgba(5,8,15,.9)}
+  }
 </style>
 </head>
 <body>
@@ -743,6 +759,22 @@ window.Cabin=(function(){let ac=null,on=false,bus=null,hum=null,last=0,clickBuf=
 /* one soft reveal per section */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---- on a phone: Deskliner is for Windows, so send the link to the PC instead ---- */
+(function(){const ua=navigator.userAgent;
+  const phone=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua));if(!phone)return;
+  document.documentElement.classList.add('phone');
+  const url=location.origin+location.pathname;
+  const hb=document.querySelector('.hero .pass .stub b');if(hb)hb.textContent='Send to PC';
+  const db=document.querySelector('.depact a.dl');if(db&&db.lastChild&&db.lastChild.nodeType===3)db.lastChild.textContent='Send the link to my PC';
+  const nb=document.querySelector('header nav a.dl');if(nb)nb.textContent='Get it';
+  document.querySelectorAll('a.dl').forEach(a=>a.setAttribute('aria-label','Deskliner is for Windows. Send the download link to your PC'));
+  document.addEventListener('click',async e=>{const a=e.target.closest&&e.target.closest('a.dl');if(!a)return;
+    e.preventDefault();e.stopPropagation();
+    if(navigator.share){try{await navigator.share({title:'Deskliner',text:'Deskliner turns your Windows desktop into a living sky for focus sessions. Open this on your PC to download it.',url});return}catch(err){if(err&&err.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(url);toast('Deskliner runs on Windows. The link is copied, so open it on your PC to download.',7000)}
+    catch(_){toast('Deskliner runs on Windows. Open '+url.replace(/^https?:\/\//,'')+' on your PC to download.',8000)}},true);
+})();
 </script>
 </body>
 </html>

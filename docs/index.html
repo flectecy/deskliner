@@ -19,8 +19,8 @@
 <script>/* the sky follows the visitor's clock: decide before the first paint so only one picture loads */
 (function(){var h=new Date().getHours(),k=h>=5&&h<7?'dawn':h>=7&&h<16?'day':h>=16&&h<18?'gold':h>=18&&h<20?'dusk':'night';document.documentElement.dataset.sky=k;
  var l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/webp';l.href=(k==='gold'?'hero':'hero-'+k)+'.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="fonts/BarlowCondensed-SemiBold.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/Barlow-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{--night:#0b1220;--deep:#111a2b;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--fg:#eef2f7;--muted:#9aa7b9;
     --gold:#f4ab3c;--gold2:#ffd08a;--ink:#1c1303;--sky:#5d8fd6;
@@ -505,7 +505,7 @@
 <footer>
   <div class="wrap">
     <span>Deskliner, made by Ruben Martins Fijen. All airlines are fictional.</span>
-    <span><a href="https://github.com/flectecy/deskliner/releases">All versions</a> &nbsp;·&nbsp; <a href="https://github.com/flectecy/deskliner/blob/main/LICENSE">License</a></span>
+    <span><a href="https://github.com/flectecy/deskliner/releases">All versions</a> &nbsp;·&nbsp; <a href="https://github.com/flectecy/deskliner/blob/main/LICENSE">License</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></span>
   </div>
 </footer>
 

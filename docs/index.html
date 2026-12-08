@@ -50,11 +50,11 @@
 
   /* hero: the real desktop */
   .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#6e95cf var(--heroimg) 100% 100%/cover no-repeat}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.78) 0%,rgba(8,13,24,.35) 42%,rgba(8,13,24,0) 70%),linear-gradient(0deg,var(--night) 0%,rgba(11,18,32,0) 28%)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.78) 0%,rgba(8,13,24,.35) 42%,rgba(8,13,24,0) 70%),linear-gradient(0deg,var(--night) 0%,rgba(11,18,32,.6) 6%,rgba(11,18,32,0) 16%)}
   .hero .wrap{position:relative;z-index:1;padding:120px 0 12vh}
   .hero h1{margin:0;font:600 clamp(58px,8.2vw,122px)/.9 var(--display);letter-spacing:-.005em;max-width:7.2em;text-wrap:balance}
   .hero p{margin:22px 0 30px;max-width:30em;font-size:clamp(17px,1.5vw,20px);color:#d7dfea}
-  .hero .meta{margin-top:16px;font-size:14px;color:#c3ccd8}
+  .hero .meta{margin-top:16px;font-size:14px;color:#c3ccd8;text-shadow:0 1px 10px rgba(5,8,15,.65)}
 
   /* the boarding pass download */
   .pass{display:inline-flex;align-items:stretch;border-radius:18px;background:#f6f1e7;color:#1b2333;box-shadow:0 24px 60px rgba(0,0,0,.45);text-decoration:none;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
@@ -299,6 +299,7 @@
   .rail a.past i{border-color:rgba(244,171,60,.7);background:rgba(244,171,60,.7)}
   .rail a.on{color:var(--fg)}.rail a.on i{border-color:var(--gold);background:var(--night);box-shadow:0 0 10px rgba(244,171,60,.6)}
   .rail a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+  .rail{opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}.rail.show{opacity:1;visibility:visible}
   /* cabin sound switch in the top bar */
   .snd{display:inline-flex;align-items:center;gap:7px;font:500 15px var(--body);color:var(--muted);background:none;border:1px solid transparent;border-radius:10px;padding:6px 10px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
   .snd svg{width:19px;height:19px}.snd .w1,.snd .w2{opacity:.3;transition:opacity .3s}
@@ -356,10 +357,11 @@
     .brow.head>span:nth-child(4){width:calc(6*(var(--c) + 2px) - 2px)}
     .fl i{width:var(--c);height:calc(var(--c)*1.42);font-size:calc(var(--c)*.84);border-radius:2.5px}
     .focuspick span{width:100%;margin:0 0 2px}
-    .hero .wrap{padding:104px 0 9vh}
+    .hero .wrap{padding:96px 0 21vh}
     .hero h1{font-size:clamp(40px,12.4vw,50px);max-width:none}
     html.phone .pass .stub b{font-size:clamp(15px,4.3vw,17px)}
     .hero .meta,.hero .when{text-shadow:0 1px 8px rgba(5,8,15,.9)}
+    .hero::after{background:linear-gradient(180deg,rgba(8,13,24,.05) 0%,rgba(8,13,24,.5) 30%,rgba(8,13,24,.55) 62%,rgba(8,13,24,0) 80%),linear-gradient(0deg,var(--night) 0%,rgba(11,18,32,0) 28%)}
   }
 </style>
 </head>
@@ -386,14 +388,13 @@
   <section class="hero" id="start" aria-label="Deskliner">
     <div class="wrap">
       <h1>Fly through your to&#8209;do list.</h1>
-      <p>Deskliner turns your Windows desktop into a living sky. Pick how long you want to focus and press Start. Your airliner takes off, flies a real route while you work, and lands when your time is up.</p>
+      <p>Deskliner turns your Windows desktop into a living sky. Press Start, and your airliner flies a real route while you focus.</p>
       <a class="pass dl" href="https://github.com/flectecy/deskliner/releases/latest" aria-label="Download Deskliner for Windows">
         <span class="main"><span class="code">DSK</span><svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg><span class="code">FCS</span>
           <span class="lbl">YOUR DESK</span><span class="lbl"></span><span class="lbl">DEEP FOCUS</span></span>
         <span class="holo"></span><span class="stub"><b>Download free</b><span id="dlmeta">For Windows 10 and 11</span></span>
       </a>
       <div class="meta">Free for early pilots. No account and no ads. Works on Windows 10 and 11.<span id="onboard" hidden></span></div>
-      <div class="when" id="when" hidden></div>
     </div>
   </section>
 
@@ -806,6 +807,10 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 fetch('https://deskliner-license.rubenmartinsfijen.workers.dev/stats').then(r=>r.ok?r.json():null).then(j=>{
   const n=j&&+j.pilots,el=document.getElementById('onboard');if(!el||!(n>=50))return;
   el.textContent=' '+n.toLocaleString('en-US')+' pilots on board so far.';el.hidden=false}).catch(()=>{});
+
+/* the side route appears once you leave the first screen, so the first view stays calm */
+(function(){const r=document.getElementById('rail');if(!r)return;let on=null;
+  const f=()=>{const v=scrollY>innerHeight*.55;if(v!==on){on=v;r.classList.toggle('show',v)}};addEventListener('scroll',f,{passive:true});f()})();
 </script>
 </body>
 </html>

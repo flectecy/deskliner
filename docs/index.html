@@ -466,7 +466,7 @@ fetch('https://deskliner-license.rubenmartinsfijen.workers.dev/stats').then(r=>r
 
 /* the side route appears once you leave the first screen, so the first view stays calm */
 (function(){const r=document.getElementById('rail');if(!r)return;let on=null;
-  const f=()=>{const v=scrollY>innerHeight*.55;if(v!==on){on=v;r.classList.toggle('show',v)}};addEventListener('scroll',f,{passive:true});f()})();
+  const f=()=>{const v=scrollY>innerHeight*(document.documentElement.classList.contains('pin')?1.6:.55);if(v!==on){on=v;r.classList.toggle('show',v)}};addEventListener('scroll',f,{passive:true});f()})();
 </script>
 <script>/* the boarding scroll: pins the hero and flies into the desktop; off on small screens and with reduced motion */
 (()=>{const h=document.getElementById('start'),sh=h&&h.querySelector('.shot'),inn=h&&h.querySelector('.container'),R=document.documentElement;if(!sh)return;

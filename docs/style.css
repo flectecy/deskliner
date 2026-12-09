@@ -8,8 +8,8 @@
 /* Hallmark · waive 44c · the hero section runs from 73 to 901 at 1440 and the capture bleeds into the right gutter · the measured foot is the text block, not the 513px tall desktop capture beside it */
 /* Hallmark · reworded the hero line "Deskliner turns your Windows desktop into a living sky. Press Start, and your airliner flies a real route while you focus." to "An airliner crosses your Windows desktop while you focus." · 58 names it, the hero paragraph ran 21 words against a budget of one sentence */
 /* Hallmark · reworded the step lines and section leads to one short sentence each · 58 names them, the page ran 912 visible words */
-@import url("./tokens.css?v=specimen1");
-@import url("./base.css?v=specimen1");
+@import url("./tokens.css?v=specimen2");
+@import url("./base.css?v=specimen2");
 
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body { line-height: 1.6; }
@@ -86,7 +86,7 @@ section + section { border-top: 1px solid var(--color-rule); }
 .hero .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: center; }
 .hero .shot { margin-right: calc(-1 * var(--gutter)); border-radius: var(--radius-card) 0 0 var(--radius-card); }
 .hero-text { display: grid; gap: var(--space-lg); }
-.hero h1 { font-size: clamp(3rem, 4.4vw + 0.25rem, 5.75rem); line-height: 1.0; max-width: 15ch; }
+.hero h1 { font-size: clamp(3rem, 4.4vw + 0.25rem, 5rem); line-height: 1.0; max-width: none; }
 .hero .lead { color: var(--color-ink-2); max-width: 26ch; }
 .hero .acts { display: grid; gap: var(--space-sm); justify-items: start; }
 .pass .stub b { font-weight: 500; }

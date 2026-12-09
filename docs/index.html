@@ -21,356 +21,18 @@
  var l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/webp';l.href=(k==='gold'?'hero':'hero-'+k)+'.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)})();</script>
 <link rel="preload" href="fonts/BarlowCondensed-SemiBold.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/Barlow-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<style>
-  :root{--night:#0b1220;--deep:#111a2b;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--fg:#eef2f7;--muted:#9aa7b9;
-    --gold:#f4ab3c;--gold2:#ffd08a;--ink:#1c1303;--sky:#5d8fd6;
-    --display:"Barlow Condensed",Bahnschrift,"Arial Narrow",sans-serif;--body:Barlow,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
-    --ease:cubic-bezier(.23,1,.32,1)}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--night);color:var(--fg);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-  a{color:var(--gold2)}
-  img{display:block;max-width:100%;height:auto}
-  .wrap{width:min(1120px,100% - 48px);margin:0 auto}
-
-  /* top bar, like the bar in the app */
-  .top{position:fixed;inset:14px 14px auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 18px;border-radius:16px;
-    background:rgba(12,18,30,.72);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.3)}
-  .brand{display:flex;align-items:center;gap:10px;font:600 20px var(--display);letter-spacing:.01em;color:var(--fg);text-decoration:none}
-  .brand svg{width:22px;height:22px;color:var(--gold)}
-  .top nav{display:flex;align-items:center;gap:22px;font-size:15px}
-  .top nav a{color:var(--muted);text-decoration:none;transition:color .2s}
-  .top nav a:hover{color:var(--fg)}
-  .top nav a.btn,.top nav a.btn:hover{color:var(--ink)}
-  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:10px 16px;font:600 15px var(--body);text-decoration:none;cursor:pointer;border:1px solid rgba(255,224,170,.6);
-    background:linear-gradient(180deg,#f9bd5c,#ee9f2a);color:var(--ink);box-shadow:0 6px 22px rgba(244,171,60,.3),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .14s var(--ease),box-shadow .2s,filter .2s}
-  .btn:hover{filter:brightness(1.06);box-shadow:0 8px 28px rgba(244,171,60,.45),inset 0 1px 0 rgba(255,255,255,.45)}
-  .btn:active{transform:scale(.97)}
-  .btn:focus-visible,.top nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-
-  /* hero: the real desktop */
-  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#6e95cf var(--heroimg) 100% 100%/cover no-repeat}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.78) 0%,rgba(8,13,24,.35) 42%,rgba(8,13,24,0) 70%),linear-gradient(0deg,var(--night) 0%,rgba(11,18,32,.6) 6%,rgba(11,18,32,0) 16%)}
-  .hero .wrap{position:relative;z-index:1;padding:120px 0 12vh}
-  .hero h1{margin:0;font:600 clamp(58px,8.2vw,122px)/.9 var(--display);letter-spacing:-.005em;max-width:7.2em;text-wrap:balance}
-  .hero p{margin:22px 0 30px;max-width:30em;font-size:clamp(17px,1.5vw,20px);color:#d7dfea}
-  .hero .meta{margin-top:16px;font-size:14px;color:#c3ccd8;text-shadow:0 1px 10px rgba(5,8,15,.65)}
-
-  /* the boarding pass download */
-  .pass{display:inline-flex;align-items:stretch;border-radius:18px;background:#f6f1e7;color:#1b2333;box-shadow:0 24px 60px rgba(0,0,0,.45);text-decoration:none;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
-  .pass:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 30px 70px rgba(0,0,0,.5)}
-  .pass:active{transform:scale(.985)}
-  .pass:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-  .pass .main{padding:16px 22px 16px 22px;display:grid;grid-template-columns:auto auto auto;align-items:center;gap:4px 18px}
-  .pass .code{font:700 34px/1 var(--display);letter-spacing:.02em}
-  .pass .lbl{font:600 11px var(--body);letter-spacing:.12em;color:#6b7383;grid-row:2}
-  .pass .plane{color:var(--gold);width:26px;height:26px}
-  .pass .stub{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:14px 22px;border-left:2px dashed #cfc6b4;background:linear-gradient(180deg,#f9bd5c,#ee9f2a);color:var(--ink)}
-  .pass .stub::before,.pass .stub::after{content:"";position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--night)}
-  .pass .stub::before{top:-8px}.pass .stub::after{bottom:-8px}
-  .pass .stub b{font:700 20px/1.1 var(--display);letter-spacing:.02em}
-  .pass .stub span{font-size:13px;opacity:.8}
-
-  section{padding:110px 0}
-  h2{margin:0 0 16px;font:600 clamp(40px,5vw,64px)/.98 var(--display);letter-spacing:0;text-wrap:balance}
-  .lead{margin:0 0 48px;max-width:36em;color:#c3ccd8;font-size:18px}
-
-  /* try the sky: the real app, live */
-  .sky{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.5);aspect-ratio:16/7;background:#2a3f63 url(hero.jpg) 50% 100%/cover}
-  .sky iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
-  .sky iframe.on{opacity:1}
-  .sky .tag{position:absolute;left:18px;top:16px;z-index:2;font-size:13px;color:#e8eef6;background:rgba(10,16,28,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);padding:6px 11px;border-radius:99px}
-  .sky .tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5fd197;box-shadow:0 0 8px #5fd197;margin-right:7px;vertical-align:1px}
-  .skies{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .skies button{font:500 14.5px var(--body);color:#cfd7e2;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:99px;padding:8px 15px;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .12s var(--ease)}
-  .skies button:hover{background:rgba(255,255,255,.1);color:var(--fg)}
-  .skies button:active{transform:scale(.96)}
-  .skies button[aria-pressed="true"]{background:rgba(244,171,60,.16);border-color:rgba(244,171,60,.55);color:var(--gold2)}
-  .skies button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .new{margin-top:10px;font-size:13.5px;color:#c3ccd8}.new b{color:var(--gold2);font-weight:600}
-  @media (max-width:860px){.sky{aspect-ratio:4/3}}
-
-  /* how a focus flight goes: a real sequence */
-  .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);position:relative}
-  .phase{padding:26px 22px 8px 0;position:relative}
-  .phase + .phase{padding-left:22px;border-left:1px solid var(--line)}
-  .phase .ph{font:600 15px var(--display);letter-spacing:.08em;color:var(--gold2)}
-  .phase h3{margin:8px 0 6px;font:600 25px/1.15 var(--display)}
-  .phase p{margin:0;color:var(--muted);font-size:15.5px}
-
-  /* features with real screenshots */
-  .feat{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;margin-bottom:96px}
-  .feat.flip{grid-template-columns:1fr 1.25fr}.feat.flip .shot{order:2}
-  .shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45);background:var(--deep)}
-  .shot.tall{max-width:440px;justify-self:center}
-  .feat h3{margin:0 0 12px;font:600 clamp(28px,3vw,38px)/1.05 var(--display)}
-  .feat p{margin:0 0 14px;color:#c3ccd8}
-  .feat ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:15.5px}
-  .feat li{padding:7px 0;border-top:1px solid rgba(255,255,255,.07)}
-  .feat li b{color:var(--fg);font-weight:600}
-
-  /* early pilots */
-  .early{border-radius:24px;padding:54px clamp(24px,5vw,64px);background:linear-gradient(135deg,rgba(244,171,60,.16),rgba(244,171,60,.04) 60%),var(--deep);border:1px solid rgba(244,171,60,.35);
-    display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
-  .early h2{font-size:clamp(34px,4vw,50px)}
-  .early p{margin:0;color:#d7dfea}
-  .early .rank{justify-self:end;text-align:right}
-  .early .rank b{display:block;font:700 clamp(56px,7vw,92px)/.9 var(--display);color:var(--gold2)}
-  .early .rank span{color:var(--muted);font-size:15px}
-
-  /* questions */
-  .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
-  details{border-top:1px solid var(--line);padding:18px 0}
-  details summary{cursor:pointer;list-style:none;font:600 20px/1.3 var(--display);display:flex;justify-content:space-between;gap:16px}
-  details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+";color:var(--gold);font-weight:500;transition:transform .25s var(--ease)}
-  details[open] summary::after{transform:rotate(45deg)}
-  details p{margin:10px 0 0;color:#c3ccd8;font-size:16px}
-
-  footer{padding:56px 0 70px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
-  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-  footer a{color:var(--muted)}footer a:hover{color:var(--fg)}
-
-
-  /* ---- the page is a flight: a plane crosses the top bar as you scroll ---- */
-  .top .trk{position:absolute;left:18px;right:18px;bottom:-1px;height:2px;pointer-events:none}
-  .top .trk::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px);border-radius:2px}
-  .top .trk b{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:linear-gradient(90deg,rgba(244,171,60,.35),var(--gold));box-shadow:0 0 10px rgba(244,171,60,.7);border-radius:2px}
-  .top .trk svg{position:absolute;top:-8px;left:calc(var(--p,0%) - 9px);width:18px;height:18px;color:var(--gold2);filter:drop-shadow(0 0 6px rgba(244,171,60,.8))}
-
-
-  /* one sky picture per time of day, WebP with a JPEG fallback */
-  :root{--heroimg:image-set(url(hero.webp) type("image/webp"),url(hero.jpg) type("image/jpeg"))}
-  html[data-sky=dawn]{--heroimg:image-set(url(hero-dawn.webp) type("image/webp"),url(hero-dawn.jpg) type("image/jpeg"))}
-  html[data-sky=day]{--heroimg:image-set(url(hero-day.webp) type("image/webp"),url(hero-day.jpg) type("image/jpeg"))}
-  html[data-sky=dusk]{--heroimg:image-set(url(hero-dusk.webp) type("image/webp"),url(hero-dusk.jpg) type("image/jpeg"))}
-  html[data-sky=night]{--heroimg:image-set(url(hero-night.webp) type("image/webp"),url(hero-night.jpg) type("image/jpeg"))}
-  /* ---- hero sky follows the visitor's clock ---- */
-  .hero{transition:background-image .01s}
-  .hero .when{margin-top:8px;font-size:13px;color:#aeb9c8}
-
-  /* ---- boarding pass: tilts toward the pointer, with a holographic sheen ---- */
-  .pass{transform-style:preserve-3d;will-change:transform;position:relative}
-  .pass .holo{position:absolute;inset:0;pointer-events:none;border-radius:inherit;mix-blend-mode:soft-light;opacity:0;transition:opacity .3s;
-    background:radial-gradient(240px circle at var(--hx,50%) var(--hy,50%),rgba(255,255,255,.75),transparent 60%),
-      linear-gradient(115deg,transparent 20%,rgba(255,120,200,.35) 35%,rgba(120,200,255,.35) 50%,rgba(255,230,120,.35) 65%,transparent 80%);background-size:100% 100%,240% 100%;background-position:0 0,var(--hs,50%) 0}
-  .pass:hover .holo{opacity:1}
-
-  /* ---- departures board with split-flap letters ---- */
-  .board{background:#05080f;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px 18px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 80px rgba(0,0,0,.5);overflow-x:auto}
-  .board .bh{display:flex;justify-content:space-between;align-items:center;margin:0 4px 12px;font:600 15px var(--display);letter-spacing:.14em;color:#ffd08a}
-  .board .bh span{color:#8b96a8;letter-spacing:.06em}
-  .brow{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:18px;align-items:center;padding:7px 4px;border-top:1px solid rgba(255,255,255,.05);min-width:720px}
-  .brow.head>span:nth-child(1){width:calc(5*24px - 2px)}.brow.head>span:nth-child(2){width:calc(6*24px - 2px)}.brow.head>span:nth-child(4){width:calc(6*24px - 2px)}.brow.head>span:nth-child(5){width:calc(8*24px - 2px)}
-  .brow.head{border-top:0;font:600 11.5px var(--body);letter-spacing:.14em;color:#6f7a8c;padding-top:0}
-  .fl{display:flex;gap:2px}
-  .fl i{font:600 19px/1 var(--display);font-style:normal;color:#f2f4f7;background:linear-gradient(180deg,#1a2130 0 49%,#0e131d 51% 100%);border-radius:3px;width:22px;flex:none;height:30px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 -1px 0 rgba(0,0,0,.6)}
-  .fl i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75)}
-  .fl i.flip{animation:flap .16s linear}
-  @keyframes flap{0%{transform:rotateX(0)}50%{transform:rotateX(90deg);filter:brightness(.6)}100%{transform:rotateX(0)}}
-  .brow.sel .fl i{color:#ffd08a}
-  .brow.sel{background:linear-gradient(90deg,rgba(244,171,60,.12),transparent 70%);border-radius:8px}
-  .focuspick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
-  .focuspick span{color:var(--muted);font-size:15px;margin-right:4px}
-  .focuspick button{font:600 15px var(--display);letter-spacing:.02em;color:#cfd7e2;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .12s var(--ease)}
-  .focuspick button:hover{background:rgba(255,255,255,.1)}
-  .focuspick button:active{transform:scale(.96)}
-  .focuspick button[aria-pressed="true"]{background:rgba(244,171,60,.16);border-color:rgba(244,171,60,.55);color:var(--gold2)}
-  .focuspick button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  @media (prefers-reduced-motion:reduce){.fl i.flip{animation:none}}
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.pass,.btn{transition:none}}
-  @media (max-width:860px){
-    .top nav a:not(.btn){display:none}
-    .hero{background-position:72% 100%}
-    .phases{grid-template-columns:1fr 1fr}.phase:nth-child(3){padding-left:0;border-left:0}.phase{border-top:1px solid var(--line)}
-    .feat,.feat.flip{grid-template-columns:1fr;gap:28px}.feat.flip .shot{order:0}
-    .early{grid-template-columns:1fr}.early .rank{justify-self:start;text-align:left}
-    .faq{grid-template-columns:1fr}
-  }
-  @media (max-width:520px){.pass .main{padding:14px 16px;gap:2px 12px}.pass .code{font-size:26px}.pass .stub{padding:12px 16px}.phases{grid-template-columns:1fr}.phase,.phase + .phase{padding-left:0;border-left:0}}
-
-  /* ---- navigation display under the board ---- */
-  :root{--ease-io:cubic-bezier(.77,0,.175,1)}
-  .route{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center;margin-top:34px}
-  .nd{width:340px;aspect-ratio:1;border-radius:24px;padding:8px;background:#03060b;border:1px solid rgba(255,255,255,.08);
-    box-shadow:inset 0 0 0 7px #0b111b,inset 0 0 50px rgba(0,0,0,.9),0 30px 80px rgba(0,0,0,.5)}
-  .nd svg{display:block;width:100%;height:100%;font-family:var(--display);overflow:visible}
-  .nd .rot,.nd .ap,.nd .lab{transition:transform 1.4s var(--ease-io)}
-  .nd .ap{transition:transform 1.4s var(--ease-io),opacity .6s}
-  .nd .rte{stroke-dasharray:1;stroke-dashoffset:1}
-  .nd .rte.draw{stroke-dashoffset:0;transition:stroke-dashoffset 1s .95s var(--ease)}
-  .rinfo h3{margin:0 0 10px;font:600 clamp(28px,3vw,38px)/1.05 var(--display)}
-  .rinfo p{margin:0 0 22px;color:#c3ccd8;max-width:30em}
-
-  /* ---- boarding pass maker ---- */
-  .bpgen{display:grid;grid-template-columns:minmax(250px,.75fr) 1.75fr;gap:48px;align-items:center}
-  #bpform{display:grid;gap:16px}
-  #bpform label{display:grid;gap:7px;font-size:14.5px;color:var(--muted)}
-  #bpform input,#bpform select{font:500 17px var(--body);color:var(--fg);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:11px 14px;outline:none;transition:border-color .2s,background .2s}
-  #bpform input::placeholder{color:#6f7a8c}
-  #bpform input:focus-visible,#bpform select:focus-visible{border-color:rgba(244,171,60,.7);background:rgba(255,255,255,.08)}
-  #bpform select option{background:#111a2b}
-  .bpbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-  .ghost{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);color:#dfe6ef;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer;transition:background .2s,transform .14s var(--ease)}
-  .ghost:hover{background:rgba(255,255,255,.11)}.ghost:active{transform:scale(.97)}
-  .ghost:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  #bp{width:100%;height:auto;filter:drop-shadow(0 26px 50px rgba(0,0,0,.5));transition:transform .35s var(--ease)}
-  #bp.pop{transform:scale(1.012)}
-
-  /* ---- cabin window before the footer ---- */
-  .depart{display:grid;grid-template-columns:auto 1fr;gap:72px;align-items:center}
-  .winbox{display:grid;justify-items:center;gap:14px}
-  .win{width:280px;height:392px;border-radius:124px/132px;padding:18px;background:linear-gradient(150deg,#eef0f4,#b7bec8 70%,#a7afba);
-    box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -4px 10px rgba(0,0,0,.25)}
-  .pane{position:relative;width:100%;height:100%;border-radius:106px/116px;overflow:hidden;touch-action:none;cursor:ns-resize;
-    background:var(--sky,linear-gradient(180deg,#8ec5ff,#3f7fd6));box-shadow:inset 0 0 0 4px rgba(0,0,0,.2),inset 0 10px 26px rgba(0,0,0,.4)}
-  .pane.t-dawn{--sky:linear-gradient(180deg,#7f9cd0,#f3b98f 75%,#f7cf9a)}
-  .pane.t-day{--sky:linear-gradient(180deg,#3f7fd6,#8ec5ff 80%,#c8e2ff)}
-  .pane.t-gold{--sky:linear-gradient(180deg,#6b86b8,#f0a866 70%,#ffcf7a)}
-  .pane.t-dusk{--sky:linear-gradient(180deg,#2c3366,#9b5b86 65%,#f08a6a)}
-  .pane.t-night{--sky:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 55%,#fff,transparent),radial-gradient(1px 1px at 82% 44%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#cfd8ff,transparent),linear-gradient(180deg,#070c1c,#17244a 85%,#24345f)}
-  .pane.t-night .cloud{opacity:.28}
-  .pane:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
-  .cloud{position:absolute;left:0;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,.8) 45%,rgba(255,255,255,0));filter:blur(2px);animation:drift linear infinite;will-change:transform}
-  @keyframes drift{from{transform:translateX(300px)}to{transform:translateX(-320px)}}
-  .wing{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%}
-  .wing .strobe{animation:strobe 1.6s steps(1) infinite}
-  @keyframes strobe{0%,8%{opacity:1}9%,100%{opacity:0}}
-  .shade{position:absolute;left:0;right:0;top:0;height:calc(var(--s,.06)*100%);
-    background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 22px,rgba(0,0,0,.05) 22px 23px),linear-gradient(180deg,#ece7dd,#d7d0c2);box-shadow:0 6px 14px rgba(0,0,0,.35)}
-  .shade::after{content:"";position:absolute;left:34%;right:34%;bottom:9px;height:9px;border-radius:5px;background:#b9b09f;box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.6)}
-  .pane,.winbox{-webkit-user-select:none;user-select:none}
-  .winbox .hint{font-size:13.5px;color:var(--muted)}
-  .depact{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-  .sign{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:14px;cursor:pointer;font:600 15px var(--body);color:#aab4c3;
-    background:#0a0f18;border:1px solid var(--line);transition:color .2s,border-color .2s,transform .14s var(--ease)}
-  .sign:active{transform:scale(.97)}
-  .sign:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  .sign .lamp{display:grid;place-items:center;width:42px;height:34px;border-radius:9px;background:#151b26;color:#4a5466;box-shadow:inset 0 1px 3px rgba(0,0,0,.6);transition:color .25s,background .25s,box-shadow .25s}
-  .sign .lamp svg{width:24px;height:24px}
-  .sign[aria-pressed="true"]{color:var(--fg);border-color:rgba(244,171,60,.45)}
-  .sign[aria-pressed="true"] .lamp{color:#ffd08a;background:#2a1d08;box-shadow:inset 0 0 12px rgba(244,171,60,.45),0 0 18px rgba(244,171,60,.35)}
-
-  /* ---- contrails in the hero, and the Ctrl+Alt+S takeoff ---- */
-  .hero .wrap{z-index:2}
-  canvas.fly{position:fixed;inset:0;width:100vw;height:100vh;z-index:60;pointer-events:none}
-  .kbd{font:600 14px var(--body);color:var(--fg);background:linear-gradient(180deg,#26303f,#1a2230);border:1px solid rgba(255,255,255,.16);border-bottom-width:3px;border-radius:7px;padding:1px 8px;cursor:pointer;transition:transform .1s var(--ease)}
-  .kbd:active{transform:translateY(2px);border-bottom-width:1px}
-  .kbd:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .toast{position:fixed;left:50%;bottom:26px;z-index:70;transform:translate(-50%,14px);opacity:0;max-width:calc(100% - 32px);
-    background:rgba(12,18,30,.88);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-size:15px;color:var(--fg);
-    box-shadow:0 14px 40px rgba(0,0,0,.45);transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none}
-  .toast.on{opacity:1;transform:translate(-50%,0)}
-
-  @media (prefers-reduced-motion:reduce){.cloud,.wing .strobe{animation:none}.nd .rot,.nd .ap,.nd .lab{transition:none}.nd .rte.draw{transition:none}}
-  @media (max-width:860px){
-    .route{grid-template-columns:1fr;gap:28px}.nd{width:min(340px,100%);margin:0 auto}
-    .bpgen{grid-template-columns:1fr;gap:28px}
-    .depart{grid-template-columns:1fr;gap:40px;justify-items:center;text-align:center}.depact{justify-content:center}
-  }
-
-  /* ================= one system ================= */
-  body{background:radial-gradient(1100px 520px at 50% 100%,rgba(244,171,60,.11),transparent 70%),linear-gradient(180deg,var(--night) 0%,var(--night) 55%,#121830 100%)}
-  section{padding:120px 0}
-  .lead{margin-bottom:52px}
-  /* every screen on the page sits in the same instrument bezel */
-  .board,.nd,.sky,.shot{border-radius:22px;border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 0 0 7px #0a1019,inset 0 0 40px rgba(0,0,0,.85),0 30px 80px rgba(0,0,0,.5)}
-  .board{background:#04070d;padding:22px 22px 12px}
-  .sky,.shot{padding:7px;background:#0a1019}
-  .sky{background:image-set(url(hero.webp) type("image/webp"),url(hero.jpg) type("image/jpeg")) 50% 100%/cover no-repeat content-box,#0a1019}
-  .sky iframe{inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:15px}
-  .sky .tag{left:auto;right:24px;top:22px}
-  .shot img,.shot picture{display:block;border-radius:15px}
-  .dlnote{margin:18px 0 0;font-size:14px;color:var(--muted);max-width:34em}
-  .depart .new{margin:20px 0 0;font-size:14px;max-width:34em}
-  .depart .new + .dlnote{margin-top:8px}
-  .depart .lead{margin-bottom:30px}
-  /* the route down the left side: every part of the page is a waypoint */
-  .rail{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:15;display:none;flex-direction:column;gap:30px}
-  @media (min-width:1420px){.rail{display:flex}.top .trk{display:none}}
-  .rail .rline{position:absolute;left:5px;top:6px;bottom:6px;border-left:1.5px dashed rgba(255,255,255,.18)}
-  .rail .rfill{position:absolute;left:4.5px;top:6px;width:2.5px;height:var(--f,0px);border-radius:2px;background:linear-gradient(180deg,rgba(244,171,60,.25),var(--gold));box-shadow:0 0 8px rgba(244,171,60,.55)}
-  .rail .rplane{position:absolute;left:-3.5px;top:0;width:19px;height:19px;color:var(--gold2);transform:translateY(calc(var(--y,0px) - 9.5px)) rotate(90deg);filter:drop-shadow(0 0 6px rgba(244,171,60,.8))}
-  .rail a{position:relative;display:flex;align-items:center;gap:15px;font:500 13.5px var(--body);color:#667185;text-decoration:none;transition:color .25s}
-  .rail a i{flex:none;width:11px;height:11px;transform:rotate(45deg);border:1.5px solid #465063;background:var(--night);transition:border-color .25s,background .25s,box-shadow .25s}
-  .rail a:hover{color:var(--fg)}
-  .rail a.past i{border-color:rgba(244,171,60,.7);background:rgba(244,171,60,.7)}
-  .rail a.on{color:var(--fg)}.rail a.on i{border-color:var(--gold);background:var(--night);box-shadow:0 0 10px rgba(244,171,60,.6)}
-  .rail a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
-  .rail{opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}.rail.show{opacity:1;visibility:visible}
-  /* cabin sound switch in the top bar */
-  .snd{display:inline-flex;align-items:center;gap:7px;font:500 15px var(--body);color:var(--muted);background:none;border:1px solid transparent;border-radius:10px;padding:6px 10px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
-  .snd svg{width:19px;height:19px}.snd .w1,.snd .w2{opacity:.3;transition:opacity .3s}
-  .snd:hover{color:var(--fg)}
-  .snd[aria-pressed="true"]{color:var(--gold2);border-color:rgba(244,171,60,.4);background:rgba(244,171,60,.1)}
-  .snd[aria-pressed="true"] .w1,.snd[aria-pressed="true"] .w2{opacity:1}
-  .snd:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  @media (max-width:860px){.snd span{display:none}.top nav{gap:10px}}
-
-  /* logo: the little plane takes off out of its box and lands back in, the name catches the light */
-  .brand .bico{position:relative;display:block;width:24px;height:24px;overflow:hidden;border-radius:6px}
-  .brand .bico svg{position:absolute;inset:1px;width:22px;height:22px}
-  .brand .bico::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:1.5px;margin-top:2px;background:linear-gradient(90deg,transparent,rgba(255,208,138,.9));transform:scaleX(0);transform-origin:left;opacity:0}
-  .brand .wm{background:linear-gradient(100deg,var(--fg) 0 42%,#fff3d6 50%,var(--fg) 58% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .brand.go .bico svg{animation:logoFly 1.05s cubic-bezier(.55,0,.35,1) both}
-  .brand.go .bico::after{animation:logoTrail 1.05s ease-out both}
-  .brand.go .wm{animation:logoShine 1.1s .12s cubic-bezier(.4,0,.2,1) both}
-  @keyframes logoFly{0%{transform:none}38%{transform:translate(30px,-13px) rotate(-14deg);opacity:1}39%{opacity:0}40%{transform:translate(-30px,9px) rotate(-6deg);opacity:0}41%{opacity:1}100%{transform:none}}
-  @keyframes logoTrail{0%{transform:scaleX(0);opacity:0}20%{opacity:1}38%{transform:scaleX(1);opacity:.9}60%{opacity:0;transform:scaleX(1)}100%{opacity:0}}
-  @keyframes logoShine{from{background-position:100% 0}to{background-position:0 0}}
-  .brand:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
-  @media (prefers-reduced-motion:reduce){.brand.go .bico svg,.brand.go .bico::after,.brand.go .wm{animation:none}}
-
-  /* small finishing touches */
-  ::selection{background:rgba(244,171,60,.35);color:#fff}
-  html{scrollbar-color:#2a3446 var(--night);scroll-padding-top:96px}
-  body{text-rendering:optimizeLegibility;font-kerning:normal}
-  h1,h2,h3{font-feature-settings:"kern","liga"}
-  p,li{text-wrap:pretty}
-  img{-webkit-user-drag:none}
-
-
-  /* two compact feature cards side by side */
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:8px}
-  .pair .shot.wide{margin-bottom:26px}
-  .pair .shot.wide img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:center}
-  .pair .shot.wide img.left{object-position:left bottom}
-  .pair h3{margin:0 0 10px;font:600 clamp(26px,2.6vw,32px)/1.05 var(--display)}
-  .pair p{margin:0;color:#c3ccd8;max-width:34em}
-  @media (max-width:860px){.pair{grid-template-columns:1fr;gap:56px}}
-  @media (max-width:600px){.pair .shot.wide img.left{aspect-ratio:3/2}}
-  .feat{margin-bottom:84px}
-  footer .fb{flex-basis:100%;margin-top:6px;font-size:13.5px}
-
-  /* the extras: everything else on board, in one calm row */
-  .extras{display:flex;flex-wrap:wrap;gap:10px;margin:72px 0 0;padding:0;list-style:none}
-  .extras li{padding:9px 15px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;color:#c3ccd8;background:rgba(255,255,255,.025)}
-  /* ================= phones ================= */
-  @media (max-width:860px){section{padding:76px 0}.lead{margin-bottom:34px}}
-  @media (max-width:600px){
-    .board{padding:16px 12px 8px;overflow:hidden;--c:min(17px,calc((100vw - 88px)/16 - 2px))}
-    .board .bh{font-size:13px;letter-spacing:.1em;margin-bottom:10px}
-    .brow{grid-template-columns:1fr auto;gap:14px;min-width:0;padding:6px 2px}
-    .brow>:nth-child(1),.brow>:nth-child(2),.brow>:nth-child(5){display:none}
-    .brow.head>span:nth-child(4){width:calc(6*(var(--c) + 2px) - 2px)}
-    .fl i{width:var(--c);height:calc(var(--c)*1.42);font-size:calc(var(--c)*.84);border-radius:2.5px}
-    .focuspick span{width:100%;margin:0 0 2px}
-    .hero .wrap{padding:96px 0 21vh}
-    .hero h1{font-size:clamp(40px,12.4vw,50px);max-width:none}
-    html.phone .pass .stub b{font-size:clamp(15px,4.3vw,17px)}
-    .hero .meta,.hero .when{text-shadow:0 1px 8px rgba(5,8,15,.9)}
-    .hero::after{background:linear-gradient(180deg,rgba(8,13,24,.05) 0%,rgba(8,13,24,.5) 30%,rgba(8,13,24,.55) 62%,rgba(8,13,24,0) 80%),linear-gradient(0deg,var(--night) 0%,rgba(11,18,32,0) 28%)}
-  }
-</style>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#start" id="brand" aria-label="Deskliner, back to the top"><span class="bico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg></span><span class="wm">Deskliner</span></a>
+  <div class="container bar">
+    <a class="brand" href="#start" id="brand" aria-label="Deskliner, back to the top"><span class="bico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg></span><span class="wm">Deskliner</span></a>
+    <nav aria-label="Main"><a href="#departures">Departures</a><a href="#how">How it works</a><a href="#sky">Try it</a><a href="#questions">Questions</a>
+      <button type="button" class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z" fill="currentColor"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="w2" d="M17.8 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Cabin sound</span></button>
+      <a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download</a></nav>
+  </div>
   <span class="trk" aria-hidden="true"><b></b><svg viewBox="0 0 24 24"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg></span>
-  <nav><a href="#departures">Departures</a><a href="#sky">Try it</a><a href="#features">Features</a><a href="#questions">Questions</a>
-    <button type="button" class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z" fill="currentColor"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="w2" d="M17.8 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Cabin sound</span></button><a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download</a></nav>
 </header>
 
 <nav class="rail" id="rail" aria-label="Sections"><span class="rline"></span><span class="rfill"></span><svg class="rplane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg>
@@ -386,101 +48,96 @@
 
 <main>
   <section class="hero" id="start" aria-label="Deskliner">
-    <div class="wrap">
-      <h1>Fly through your to&#8209;do list.</h1>
-      <p>Deskliner turns your Windows desktop into a living sky. Press Start, and your airliner flies a real route while you focus.</p>
-      <a class="pass dl" href="https://github.com/flectecy/deskliner/releases/latest" aria-label="Download Deskliner for Windows">
-        <span class="main"><span class="code">DSK</span><svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg><span class="code">FCS</span>
-          <span class="lbl">YOUR DESK</span><span class="lbl"></span><span class="lbl">DEEP FOCUS</span></span>
-        <span class="holo"></span><span class="stub"><b>Download free</b><span id="dlmeta">For Windows 10 and 11</span></span>
-      </a>
-      <div class="meta">Free for early pilots. No account and no ads. Works on Windows 10 and 11.<span id="onboard" hidden></span></div>
+    <div class="container">
+      <div class="hero-text">
+        <h1>Fly through your to&#8209;do list.</h1>
+        <p class="lead">An airliner crosses your Windows desktop while you focus.</p>
+        <div class="acts">
+          <a class="btn btn--primary dl pass" href="https://github.com/flectecy/deskliner/releases/latest" aria-label="Download Deskliner for Windows"><span class="stub"><b>Download free</b></span></a>
+          <p class="small"><span id="dlmeta">For Windows 10 and 11</span>. Free for early pilots, no account and no ads.<span id="onboard" hidden></span></p>
+        </div>
+      </div>
+      <figure class="shot" data-slot="hero" data-kind="product" data-alt="The Deskliner desktop during a focus flight">
+        <picture><source srcset="app-cruise.webp" type="image/webp"><img src="app-cruise.jpg" width="1920" height="1080" alt="A Windows desktop running Deskliner: an airliner cruising over the clouds, 8 minutes of focus left, a music bar and the route from Amsterdam to Brussels" fetchpriority="high" decoding="async"></picture>
+      </figure>
     </div>
   </section>
 
   <section id="departures">
-    <div class="wrap reveal">
-      <h2>Where will your focus take you?</h2>
-      <p class="lead">Every focus session is a real flight from Amsterdam. Pick how long you want to work, and see where you land.</p>
-      <div class="focuspick" role="group" aria-label="Focus time"><span>I want to focus for</span>
-        <button type="button" data-i="0">25 min</button><button type="button" data-i="1" aria-pressed="true">45 min</button><button type="button" data-i="2">1 hour</button><button type="button" data-i="3">1.5 hours</button><button type="button" data-i="4">2 hours</button></div>
-      <div class="board" aria-live="polite">
-        <div class="bh">DEPARTURES <span>SCHIPHOL &nbsp;EHAM</span></div>
-        <div class="brow head"><span>TIME</span><span>FLIGHT</span><span>DESTINATION</span><span>FOCUS</span><span>STATUS</span></div>
-        <div id="rows"></div>
+    <div class="container dep">
+      <div class="pin">
+        <div class="head"><h2>Where will your focus take you?</h2>
+        <p class="lead">Every session is a real flight from Amsterdam. Pick your minutes.</p></div>
+        <div class="focuspick" role="group" aria-label="Focus time"><span>I want to focus for</span>
+          <button type="button" class="chip" data-i="0">25 min</button><button type="button" class="chip" data-i="1" aria-pressed="true">45 min</button><button type="button" class="chip" data-i="2">1 hour</button><button type="button" class="chip" data-i="3">1.5 hours</button><button type="button" class="chip" data-i="4">2 hours</button></div>
       </div>
-      <div class="route">
-        <div class="nd"><svg id="ndsvg" viewBox="-180 -180 360 360" role="img" aria-label="Navigation display showing the route from Amsterdam"></svg></div>
-        <div class="rinfo" aria-live="polite"><h3 id="rtitle">KS 381 to Paris</h3><p id="rtext"></p><a class="btn" id="boardBtn" href="#depart">Board this flight</a></div>
+      <div>
+        <div class="board" aria-live="polite">
+          <div class="bh">Departures <span>Schiphol, EHAM</span></div>
+          <div class="brow head"><span>Time</span><span>Flight</span><span>Destination</span><span>Focus</span><span>Status</span></div>
+          <div id="rows"></div>
+        </div>
+        <div class="route">
+          <div class="nd"><svg id="ndsvg" viewBox="-180 -180 360 360" role="img" aria-label="Navigation display showing the route from Amsterdam"></svg></div>
+          <div class="rinfo" aria-live="polite"><h3 id="rtitle">KS 381 to Paris</h3><p id="rtext"></p><a class="btn" id="boardBtn" href="#depart">Board this flight</a></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="how">
-    <div class="wrap reveal">
-      <h2>One focus session, one flight.</h2>
-      <p class="lead">Deskliner sits behind your windows like a wallpaper. You only notice it when you look at it, and that is the point.</p>
-      <div class="phases">
-        <div class="phase"><div class="ph">At the gate</div><h3>Pick your minutes</h3><p>Anything from 15 minutes to an hour. Deskliner picks a real route that fits your time.</p></div>
-        <div class="phase"><div class="ph">Takeoff</div><h3>Press Start</h3><p>Or press <button type="button" class="kbd" id="tryKeys" title="Try it on this page">Ctrl+Alt+S</button> from any app. Try it on this page. The aircraft pushes back and climbs out over the airport.</p></div>
-        <div class="phase"><div class="ph">Cruise</div><h3>Do your work</h3><p>A calm countdown in the corner, the cabin hums, the captain says a word now and then.</p></div>
-        <div class="phase"><div class="ph">Landing</div><h3>Touch down, take a break</h3><p>The flight goes into your logbook with a landing grade, then a short break before the next one.</p></div>
-      </div>
+    <div class="container reveal">
+      <div class="head"><h2>One focus session, one flight.</h2><p class="lead">It sits behind your windows like a wallpaper, there when you look.</p></div>
+      <ol class="steps">
+        <li><h3>Pick your minutes</h3><p>From 15 minutes to an hour, on a real route that fits.</p></li>
+        <li><h3>Press Start</h3><p>Or press <button type="button" class="kbd" id="tryKeys" title="Try it on this page">Ctrl+Alt+S</button> from any app. Try it here.</p></li>
+        <li><h3>Do your work</h3><p>A calm countdown, a humming cabin, now and then the captain.</p></li>
+        <li><h3>Touch down, take a break</h3><p>A landing grade in your logbook, then a short break.</p></li>
+      </ol>
     </div>
   </section>
 
   <section id="sky">
-    <div class="wrap reveal">
-      <h2>Try the sky.</h2>
-      <p class="lead">This is not a video. It is Deskliner itself, flying a lap around the airport right here in your browser. Pick a sky.</p>
-      <div class="sky" id="skyBox"><span class="tag"><i></i>Live, the real app</span></div>
+    <div class="container reveal">
+      <div class="head"><h2>Try the sky.</h2><p class="lead">This is Deskliner itself, flying in your browser. Pick a sky.</p></div>
+      <div class="sky" id="skyBox"><span class="tag" role="status">Live, the real app</span></div>
       <div class="skies" role="group" aria-label="Choose a sky">
-        <button type="button" data-q="tod=1">Dawn</button><button type="button" data-q="tod=2">Day</button><button type="button" data-q="tod=3" aria-pressed="true">Golden hour</button>
-        <button type="button" data-q="tod=4">Dusk</button><button type="button" data-q="tod=5">Night</button><button type="button" data-q="tod=2&amp;wx=rain">Rain</button><button type="button" data-q="tod=2&amp;snow=1">Snow</button>
+        <button type="button" class="chip" data-q="tod=1">Dawn</button><button type="button" class="chip" data-q="tod=2">Day</button><button type="button" class="chip" data-q="tod=3" aria-pressed="true">Golden hour</button><button type="button" class="chip" data-q="tod=4">Dusk</button><button type="button" class="chip" data-q="tod=5">Night</button><button type="button" class="chip" data-q="tod=2&amp;wx=rain">Rain</button><button type="button" class="chip" data-q="tod=2&amp;snow=1">Snow</button>
       </div>
     </div>
   </section>
 
   <section id="features">
-    <div class="wrap">
-      <div class="reveal"><h2>More than a timer.</h2><p class="lead">A logbook that grows with every flight, real airports, your own music on board and landings that get a grade. This is what is inside.</p></div>
-      <div class="feat reveal">
-        <div class="shot"><picture><source srcset="night.webp" type="image/webp"><img src="night.jpg" width="1920" height="1080" alt="Deskliner at night: an airliner cruising above the clouds under the moon, with a focus timer showing 23 minutes left" loading="lazy" decoding="async"></picture></div>
-        <div><h3>A sky that follows your clock.</h3><p>Dawn, golden hour, night, rain or snow. Turn on Ultra graphics for glowing cabin windows, sun rays and wet runways.</p></div>
+    <div class="container stack">
+      <div class="pin">
+        <h2>More than a timer.</h2>
+        <p class="lead">A logbook, real airports, your music on board, landings with a grade.</p>
+        <ul class="also" aria-label="Also on board">
+          <li>Real airports, Amsterdam to New York</li><li>Your own airline</li><li>Cabin sound and captain&rsquo;s announcements</li><li>Daily goal</li><li>Checklist for each flight</li><li>Logbook backup</li>
+        </ul>
       </div>
-      <div class="feat flip reveal">
-        <div class="shot tall"><picture><source srcset="logbook.webp" type="image/webp"><img src="logbook.jpg" width="740" height="1000" alt="The Deskliner logbook: rank Second Officer, a 7 day streak, 7 flights and a weekly chart of focus minutes" loading="lazy" decoding="async"></picture></div>
-        <div><h3>A logbook that keeps you going.</h3><p>Every flight counts toward your rank, from Second Officer to Captain. Keep a streak, earn badges and collect passport stamps from every airport you visit.</p></div>
+      <div class="screens">
+        <figure><div class="shot" data-kind="product"><picture><source srcset="night.webp" type="image/webp"><img src="night.jpg" width="1920" height="1080" alt="Deskliner at night: an airliner cruising above the clouds under the moon, with a focus timer showing 23 minutes left" loading="lazy" decoding="async"></picture></div>
+          <figcaption><h3>A sky that follows your clock.</h3><p>Dawn, golden hour, night, rain or snow.</p></figcaption></figure>
+        <figure><div class="shot tall" data-kind="product"><picture><source srcset="logbook.webp" type="image/webp"><img src="logbook.jpg" width="740" height="1000" alt="The Deskliner logbook: rank Second Officer, a 7 day streak, 7 flights and a weekly chart of focus minutes" loading="lazy" decoding="async"></picture></div>
+          <figcaption><h3>A logbook that keeps you going.</h3><p>Ranks from Second Officer to Captain, streaks, badges and passport stamps.</p></figcaption></figure>
+        <figure><div class="shot wide" data-kind="product"><picture><source srcset="music.webp" type="image/webp"><img src="music.jpg" width="1200" height="500" alt="The Deskliner sound bar playing Cruise Altitude, with album cover, skip and pause buttons, a timeline and a search button" loading="lazy" decoding="async"></picture></div>
+          <figcaption><h3>Your music, on board.</h3><p>Spotify and most Windows players, in a sound bar on your desktop.</p></figcaption></figure>
+        <figure><div class="shot wide" data-kind="product"><picture><source srcset="landing.webp" type="image/webp"><img src="landing.jpg" width="800" height="420" alt="Flight completed card: Madrid to Amsterdam, 25 minutes of focus, 790 nautical miles, butter landing at minus 90 feet per minute" loading="lazy" decoding="async"></picture></div>
+          <figcaption><h3>Land it, or let it land.</h3><p>Every landing gets a grade. Fly them by hand, or switch on Simmer mode.</p></figcaption></figure>
       </div>
-      <div class="pair">
-        <div class="card reveal">
-          <div class="shot wide"><picture><source srcset="music.webp" type="image/webp"><img class="left" src="music.jpg" width="1200" height="500" alt="The Deskliner sound bar playing Cruise Altitude, with album cover, skip and pause buttons, a timeline and a search button" loading="lazy" decoding="async"></picture></div>
-          <h3>Your music, on board.</h3>
-          <p>Spotify and most music players on Windows show up in a sound bar on your desktop. Skip, pause, jump to any second or look up a song without leaving your work.</p>
-        </div>
-        <div class="card reveal">
-          <div class="shot wide"><picture><source srcset="landing.webp" type="image/webp"><img src="landing.jpg" width="800" height="420" alt="Flight completed card: Madrid to Amsterdam, 25 minutes of focus, 790 nautical miles, butter landing at minus 90 feet per minute" loading="lazy" decoding="async"></picture></div>
-          <h3>Land it, or let it land.</h3>
-          <p>Every landing gets a grade, from firm to butter. Want more? Practice landings by hand, or switch on Simmer mode for procedures, ATC and flight data.</p>
-        </div>
-      </div>
-      <ul class="extras reveal" aria-label="Also on board">
-        <li>Real airports, Amsterdam to New York</li><li>Your own airline</li><li>Cabin sound and captain's announcements</li>
-        <li>Daily goal</li><li>Checklist for each flight</li><li>Logbook backup</li>
-      </ul>
     </div>
   </section>
 
   <section id="boarding">
-    <div class="wrap reveal">
-      <h2>Print your boarding pass.</h2>
-      <p class="lead">Write your name and what you will work on. You get a boarding pass for your next focus flight, to save or share.</p>
+    <div class="container reveal">
+      <div class="head"><h2>Print your boarding pass.</h2><p class="lead">Your name and your task, on a pass for your next flight.</p></div>
       <div class="bpgen">
         <form id="bpform" autocomplete="off" onsubmit="return false">
           <label>Passenger name<input id="bpname" maxlength="22" placeholder="Your name"></label>
           <label>What you will work on<input id="bptask" maxlength="32" placeholder="Finish my essay"></label>
           <label>Focus flight<select id="bpfocus"><option value="0">25 min to Brussels</option><option value="1" selected>45 min to Paris</option><option value="2">1 hour to Copenhagen</option><option value="3">1.5 hours to Vienna</option><option value="4">2 hours to Madrid</option></select></label>
-          <div class="bpbtns"><button type="button" class="btn" id="bpsave">Save image</button><button type="button" class="ghost" id="bpshare" hidden>Share</button></div>
+          <div class="bpbtns"><button type="button" class="btn" id="bpsave">Save image</button><button type="button" class="btn" id="bpshare" hidden>Share</button></div>
         </form>
         <canvas id="bp" width="1200" height="520" role="img" aria-label="Your boarding pass"></canvas>
       </div>
@@ -488,52 +145,51 @@
   </section>
 
   <section id="questions">
-    <div class="wrap reveal">
+    <div class="container qa">
       <h2>Questions before boarding.</h2>
       <div class="faq">
-        <div>
-          <details><summary>Which computers does it run on?</summary><p>Windows 10 and 11. It works on one or more screens, and steps aside when you play a game or watch a video in full screen.</p></details>
-          <details><summary>Windows says it protected my PC. Is that safe?</summary><p>Windows shows this for new apps from small makers. Click More info, then Run anyway. The setup comes straight from the official Deskliner release page.</p></details>
-          <details><summary>Does it slow my PC down?</summary><p>It is built to stay light, and it steps aside for full-screen games and videos. Ultra graphics asks more from your graphics card, so it is off until you turn it on.</p></details>
-          <details><summary>How do I update?</summary><p>You don't have to look for updates. When a new version is out, Deskliner shows an Update now button, and updates itself in a few seconds. Your logbook stays.</p></details>
-        </div>
-        <div>
-          <details><summary>What does Deskliner send over the internet?</summary><p>Only what it needs. An anonymous code for your PC, so your license stays on that PC. If something breaks, a short technical report without names or files. And feedback, only when you send it yourself. No tracking and no ads.</p></details>
-          <details><summary>Is it really free?</summary><p>Yes, for everyone who installs it now. Later, new users may pay a small one-time price. If you already have it, you keep it free.</p></details>
-          <details><summary>How do I close it?</summary><p>Open the menu with Ctrl+Alt+D or the Menu button, and press Quit Deskliner at the bottom.</p></details>
-          <details><summary>I have an idea, or something does not work.</summary><p>Open the menu, go to Help and press Send feedback. Every message is read.</p></details>
-        </div>
+        <details><summary>Which computers does it run on?</summary><p>Windows 10 and 11. It works on one or more screens, and steps aside when you play a game or watch a video in full screen.</p></details>
+        <details><summary>Windows says it protected my PC. Is that safe?</summary><p>Windows shows this for new apps from small makers. Click More info, then Run anyway. The setup comes straight from the official Deskliner release page.</p></details>
+        <details><summary>Does it slow my PC down?</summary><p>It is built to stay light, and it steps aside for full-screen games and videos. Ultra graphics asks more from your graphics card, so it is off until you turn it on.</p></details>
+        <details><summary>How do I update?</summary><p>You don&rsquo;t have to look for updates. When a new version is out, Deskliner shows an Update now button, and updates itself in a few seconds. Your logbook stays.</p></details>
+        <details><summary>What does Deskliner send over the internet?</summary><p>Only what it needs. An anonymous code for your PC, so your license stays on that PC. If something breaks, a short technical report without names or files. And feedback, only when you send it yourself. No tracking and no ads.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes, for everyone who installs it now. Later, new users may pay a small one-time price. If you already have it, you keep it free.</p></details>
+        <details><summary>How do I close it?</summary><p>Open the menu with Ctrl+Alt+D or the Menu button, and press Quit Deskliner at the bottom.</p></details>
+        <details><summary>I have an idea, or something does not work.</summary><p>Open the menu, go to Help and press Send feedback. Every message is read.</p></details>
       </div>
     </div>
   </section>
-  <section id="depart">
-    <div class="wrap reveal depart">
+
+  <section id="depart" class="close">
+    <div class="container depart">
+      <div class="copy">
+        <h2>Ready for departure?</h2>
+        <p class="lead">Free right now. Install it during this early period and it stays free on that PC, with every update.</p>
+        <div class="depact"><a class="btn btn--primary dl" href="https://github.com/flectecy/deskliner/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Windows</a>
+          <button type="button" class="sign" id="sign" aria-pressed="false"><span class="lamp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.4" fill="currentColor"/><path d="M8 22v-6.5a4 4 0 0 1 8 0V22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.5 16.5h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="10" y="14.8" width="4" height="3.4" rx="1" fill="currentColor"/></svg></span>Fasten seat belt</button></div>
+        <p class="new" id="whatsnew"><b>New in 1.7:</b> your music on board. Skip, pause and search Spotify from a sound bar on your desktop.</p>
+        <p class="dlnote">Version <span id="dlver">1.7.6, 110 MB</span>, for Windows 10 and 11. Windows may say it protected your PC, because Deskliner is new. Click More info, then Run anyway.</p>
+      </div>
       <div class="winbox">
         <div class="win"><div class="pane" id="pane" role="slider" tabindex="0" aria-label="Window shade" aria-valuemin="0" aria-valuemax="100">
           <div id="clouds" aria-hidden="true"></div>
-          <svg class="wing" viewBox="0 0 100 145" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset=".6" stop-color="#c2c9d3"/><stop offset="1" stop-color="#8d97a5"/></linearGradient></defs>
-            <path d="M100 95 L20 104 L17 110 L100 146Z" fill="url(#wg)"/><path d="M100 126 L23 109 L17 110 L100 146Z" fill="#6f7a8a" opacity=".45"/><path d="M100 95 L20 104 L20.4 105.6 L100 98.5Z" fill="#fff" opacity=".9"/><path d="M20 104 L24.5 87 L28 87.6 L23.2 106Z" fill="#d3d9e1"/><path d="M20 104 L24.5 87 L25.6 87.2 L21.3 104.8Z" fill="#fff" opacity=".7"/><circle cx="26" cy="88.4" r="1.4" fill="#ff3b3b"/><circle cx="26" cy="88.4" r="4.5" fill="#ff3b3b" opacity=".25"/><circle class="strobe" cx="18.5" cy="108" r="3.6" fill="#fff"/></svg>
+          <svg class="wing" viewBox="0 0 100 145" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--color-frame)"/><stop offset=".6" stop-color="var(--color-frame-2)"/><stop offset="1" stop-color="var(--color-muted)"/></linearGradient></defs>
+            <path d="M100 95 L20 104 L17 110 L100 146Z" fill="url(#wg)"/><path d="M100 126 L23 109 L17 110 L100 146Z" fill="var(--color-muted)" opacity=".45"/><path d="M20 104 L24.5 87 L28 87.6 L23.2 106Z" fill="var(--color-frame)"/><circle cx="26" cy="88.4" r="1.4" fill="var(--color-error)"/><circle class="strobe" cx="18.5" cy="108" r="3.6" fill="var(--color-cloud)"/></svg>
           <div class="shade" id="shade"></div>
         </div></div>
-        <div class="hint">Drag the shade, or tap the window</div>
-      </div>
-      <div>
-        <h2>Ready for departure?</h2>
-        <p class="lead">Deskliner is free right now. Everyone who installs it during this early period gets an Early pilot license and keeps it free on that PC, with every update, for good.</p>
-        <div class="depact"><a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Windows</a>
-          <button type="button" class="sign" id="sign" aria-pressed="false"><span class="lamp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.4" fill="currentColor"/><path d="M8 22v-6.5a4 4 0 0 1 8 0V22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.5 16.5h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="10" y="14.8" width="4" height="3.4" rx="1" fill="currentColor"/></svg></span>Fasten seat belt</button></div>
-        <p class="new" id="whatsnew"><b>New in 1.7:</b> your music on board. Skip, pause and search Spotify from a sound bar on your desktop, while you keep working.</p>
-        <p class="dlnote">Version <span id="dlver">1.6.5, 110 MB</span>, for Windows 10 and 11. Windows may say it protected your PC, because Deskliner is new. Click More info, then Run anyway.</p>
+        <p class="hint">Drag the shade, or tap the window</p>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>Deskliner, made by Ruben Martins Fijen. All airlines are fictional.</span>
-    <span><a href="https://github.com/flectecy/deskliner">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/flectecy/deskliner/blob/main/LICENSE">License</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></span>
-    <span class="fb">Questions or ideas? In Deskliner, open Menu, Help and press Send feedback. Every message is read.</span>
+  <div class="container">
+    <div>
+      <p class="sig">Have a good flight, and see you on the ground.</p>
+      <p>Ruben Martins Fijen, maker of Deskliner. All airlines are fictional. Questions or ideas? In Deskliner, open Menu, Help and press Send feedback. Every message is read.</p>
+    </div>
+    <ul aria-label="Links"><li><a href="https://github.com/flectecy/deskliner">GitHub</a></li><li><a href="https://github.com/flectecy/deskliner/blob/main/LICENSE">License</a></li><li><a href="privacy.html">Privacy</a></li></ul>
   </div>
 </footer>
 

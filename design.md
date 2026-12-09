@@ -34,6 +34,7 @@ Project rules:
 - Chips and toggles: pills, the pressed one fills ink
 
 ## Motion
+- The one scroll moment: on desktop the hero holds, the real desktop capture grows until it fills the screen, then the departures board slides over it as a rounded sheet (`.pin`, driven by `--e`). Off below 60rem and under reduced motion. No other scroll effects.
 - Character: calm; only state moves (the split-flap letters, the compass turn, the window shade, clouds in the window). One reveal at most; under reduced motion everything ends at once.
 
 ## Exports

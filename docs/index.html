@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-<link rel="stylesheet" href="style.css?v=flap2">
+<link rel="stylesheet" href="style.css?v=flap4">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -61,7 +61,7 @@
       <figure class="shot" data-slot="hero" data-kind="product" data-alt="The Deskliner desktop during a focus flight">
         <picture><source srcset="app-cruise.webp" type="image/webp"><img src="app-cruise.jpg" width="1920" height="1080" alt="A Windows desktop running Deskliner: an airliner cruising over the clouds, 8 minutes of focus left, a music bar and the route from Amsterdam to Brussels" fetchpriority="high" decoding="async"></picture>
       </figure>
-      <div class="flapboard" aria-hidden="true"><div class="fbh">Departures <span>Schiphol, EHAM</span></div><div class="fr"></div><div class="fr sel"></div></div>
+      <div class="flapboard" aria-hidden="true"><span class="fbp"></span><div class="fbh">Departures <span>Schiphol, EHAM</span></div><div class="fr"></div><div class="fr sel"></div></div>
     </div>
   </section>
 
@@ -484,27 +484,34 @@ function measure(){const cur=h.style.getPropertyValue('--e');h.style.setProperty
 const mm=gsap.matchMedia();
 mm.add('(prefers-reduced-motion: no-preference)',()=>{gsap.timeline({defaults:{ease:'expo.out'}})
   .from('.hero .shot picture',{scale:1.06,autoAlpha:0,duration:1.4},.15)});
-mm.add(WIDE,()=>{R.classList.add('pin','gs');const M={},h1=h.querySelector('h1'),fb=h.querySelector('.flapboard');
-  /* the headline is re-set as split-flap letters, then flips into the first departure on the board below */
+mm.add(WIDE,()=>{R.classList.add('pin','gs');const M={},h1=h.querySelector('h1'),fb=h.querySelector('.flapboard'),fbh=fb.querySelector('.fbh'),fbp=fb.querySelector('.fbp'),dep=document.getElementById('departures'),brd=dep&&dep.querySelector('.board');
+  /* the headline flips over letter by letter into split-flap tiles, the tiles rattle into the first departure, then the little board docks into the real one */
   const N=15,pad=s=>(s+' '.repeat(N)).slice(0,N),SRC=['FLY THROUGH','YOUR TO-DO LIST'].map(pad),DST=['KS 381  PARIS','42 MIN BOARDING'].map(pad),CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  const tiles=[];fb.querySelectorAll('.fr').forEach((row,r)=>{for(let c=0;c<N;c++){const el=document.createElement('i');row.append(el);tiles.push({el,s:SRC[r][c],d:DST[r][c],o:c*.032+r*.09,k:r*N+c,cur:null})}});
+  const words=[...h1.querySelectorAll('.w > span')];words.forEach(s=>{s.dataset.t=s.innerHTML;s.innerHTML=[...s.textContent].map(c=>'<span class="ch">'+c+'</span>').join('')});const chars=h1.querySelectorAll('.ch');
+  const tiles=[];fb.querySelectorAll('.fr').forEach((row,r)=>{for(let c=0;c<N;c++){const el=document.createElement('i');row.append(el);tiles.push({el,s:SRC[r][c],d:DST[r][c],o:c*.032+r*.09,k:r*N+c,cur:null})}});const tileEls=tiles.map(t=>t.el);
   const set=(t,ch)=>{if(ch===t.cur)return;t.cur=ch;t.el.textContent=ch===' '?'':ch;t.el.className=t.el.className==='fa'?'fb':'fa'};
-  const paint=p=>{const u=(p-.48)/.36;for(const t of tiles){const l=(u-t.o)/.42;set(t,l<=0?t.s:l>=1?t.d:CH[(Math.imul(t.k+1,2654435761)+Math.floor(l*7)*97>>>0)%36])}};
+  const paint=p=>{const u=(p-.52)/.32;for(const t of tiles){const l=(u-t.o)/.42;set(t,l<=0?t.s:l>=1?t.d:CH[(Math.imul(t.k+1,2654435761)+Math.floor(l*7)*97>>>0)%36])}};
   tiles.forEach(t=>{t.cur=t.s;t.el.textContent=t.s===' '?'':t.s});
+  const off=el=>{let x=0,y=0;while(el){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x,y}};
   const m=()=>{const a=h1.getBoundingClientRect(),b=inn.getBoundingClientRect(),bw=fb.offsetWidth||1,bh=fb.offsetHeight||1;
-    M.bx=(a.left+a.width/2)-(b.left+b.width/2);M.by=(a.top+a.height/2)-(b.top+b.height/2);M.bs=Math.min(1,a.width/bw)};
+    M.bx=(a.left+a.width/2)-(b.left+b.width/2);M.by=(a.top+a.height/2)-(b.top+b.height/2);M.bs=Math.min(1,a.width/bw);
+    if(brd){const bo=off(brd),S=off(dep).y-innerHeight*.25,cx=b.left+b.width/2,cy=72+(innerHeight-72)/2;M.ds=brd.offsetWidth/bw;M.dx=(bo.x+brd.offsetWidth/2)-cx;M.dy=(bo.y-S+bh*M.ds/2)-cy}};
   m();ScrollTrigger.addEventListener('refreshInit',m);
   gsap.timeline({defaults:{ease:'power2.inOut'},onUpdate(){paint(this.progress())},scrollTrigger:{trigger:h,start:'top top+=72',end:()=>'+='+Math.round(innerHeight*1.5),scrub:1,invalidateOnRefresh:true}})
-    .addLabel('clear',0).addLabel('set',.2).addLabel('flip',.48).addLabel('hold',.86)
-    .to(sh,{x:140,autoAlpha:0,duration:.24,ease:'power2.in'},'clear')
-    .to('.hero .lead, .hero .acts',{y:-12,autoAlpha:0,duration:.16},'clear')
-    .to(h1,{autoAlpha:0,duration:.06,ease:'none'},'set')
-    .fromTo(fb,{autoAlpha:0,x:()=>M.bx,y:()=>M.by,scale:()=>M.bs},{autoAlpha:1,duration:.08,ease:'none'},'set+=.02')
-    .fromTo(fb.querySelector('.fbh'),{autoAlpha:0,y:6},{autoAlpha:1,y:0,duration:.1,ease:'power2.out'},'flip-=.04')
-    .to(fb,{x:0,y:0,scale:1,duration:.24},'set+=.06')
-    .to({},{duration:.14},'hold');
+    .addLabel('clear',0).addLabel('set',.16).addLabel('move',.34).addLabel('flip',.52).addLabel('hold',.88)
+    .to(sh,{x:140,autoAlpha:0,duration:.2,ease:'power2.in'},'clear')
+    .to('.hero .lead, .hero .acts',{y:-12,autoAlpha:0,duration:.14},'clear')
+    .fromTo(fb,{autoAlpha:0,x:()=>M.bx,y:()=>M.by,scale:()=>M.bs},{autoAlpha:1,duration:.06,ease:'none'},'set')
+    .to(chars,{rotationX:90,autoAlpha:0,transformOrigin:'50% 55%',duration:.05,stagger:.005,ease:'power1.in'},'set')
+    .fromTo(tileEls,{rotationX:-90,autoAlpha:0},{rotationX:0,autoAlpha:1,transformOrigin:'50% 50%',duration:.05,stagger:.004,ease:'power1.out'},'set+=.03')
+    .fromTo(fbp,{autoAlpha:0},{autoAlpha:1,duration:.1,ease:'none'},'move-=.04')
+    .to(fb,{x:0,y:0,scale:1,duration:.18},'move')
+    .fromTo(fbh,{autoAlpha:0,y:6},{autoAlpha:1,y:0,duration:.1,ease:'power2.out'},'flip-=.04')
+    .to({},{duration:.12},'hold');
+  if(brd){gsap.fromTo(fb,{x:0,y:0,scale:1},{x:()=>M.dx,y:()=>M.dy,scale:()=>M.ds,ease:'power2.inOut',immediateRender:false,scrollTrigger:{trigger:dep,start:'top bottom',end:'top 25%',scrub:1,invalidateOnRefresh:true}});
+    gsap.fromTo(fb,{autoAlpha:1},{autoAlpha:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:dep,start:'top 34%',end:'top 25%',scrub:true}})}
   gsap.fromTo('#departures',{scale:.92},{scale:1,ease:'none',transformOrigin:'50% 0%',scrollTrigger:{trigger:'#departures',start:'top bottom',end:'top 25%',scrub:true}});
-  return()=>{R.classList.remove('pin','gs');ScrollTrigger.removeEventListener('refreshInit',m);fb.querySelectorAll('.fr').forEach(r=>r.textContent='');gsap.set([sh,h1,fb,fb.querySelector('.fbh')],{clearProps:'all'})}})})();</script>
+  return()=>{R.classList.remove('pin','gs');ScrollTrigger.removeEventListener('refreshInit',m);words.forEach(s=>{s.innerHTML=s.dataset.t});fb.querySelectorAll('.fr').forEach(r=>r.textContent='');gsap.set([sh,h1,fb,fbh,fbp],{clearProps:'all'})}})})();</script>
 <script>/* the plain boarding scroll: only when GSAP did not load */
 if(!window.__dlMotion)/* the boarding scroll: pins the hero and flies into the desktop; off on small screens and with reduced motion */
 (()=>{const h=document.getElementById('start'),sh=h&&h.querySelector('.shot'),inn=h&&h.querySelector('.container'),R=document.documentElement;if(!sh)return;

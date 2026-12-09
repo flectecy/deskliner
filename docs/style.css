@@ -8,8 +8,8 @@
 /* Hallmark · waive 44c · the hero section runs from 73 to 901 at 1440 and the capture bleeds into the right gutter · the measured foot is the text block, not the 513px tall desktop capture beside it */
 /* Hallmark · reworded the hero line "Deskliner turns your Windows desktop into a living sky. Press Start, and your airliner flies a real route while you focus." to "An airliner crosses your Windows desktop while you focus." · 58 names it, the hero paragraph ran 21 words against a budget of one sentence */
 /* Hallmark · reworded the step lines and section leads to one short sentence each · 58 names them, the page ran 912 visible words */
-@import url("./tokens.css?v=board4");
-@import url("./base.css?v=board4");
+@import url("./tokens.css?v=board5");
+@import url("./base.css?v=board5");
 
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 ::selection { background: var(--color-accent); color: var(--color-accent-ink); }
@@ -252,6 +252,12 @@ canvas.fly { position: fixed; inset: 0; width: 100%; height: 100%; z-index: var(
 .ring { display: none; }
 .pin.gs .ring { display: block; position: absolute; left: 50%; top: 50%; z-index: 2; box-sizing: content-box; translate: -50% -50%; border: 16px solid var(--color-frame); box-shadow: inset 0 0 0 2px var(--color-frame-2), inset 0 10px 24px var(--color-shadow), 0 30px 70px var(--color-shadow); visibility: hidden; pointer-events: none; }
 .pin.gs .hero > .container { position: sticky; }
+.cabin, .puffs { display: none; }
+.pin.gs .cabin { display: block; position: absolute; inset: 0; z-index: 0; visibility: hidden; pointer-events: none; background: radial-gradient(ellipse 38% 30% at 50% 6%, var(--color-accent-soft), transparent 70%), radial-gradient(ellipse 34% 52% at 50% 50%, var(--color-paper-3), transparent 75%); }
+.pin.gs .hero .shot { z-index: 1; }
+.pin.gs .puffs { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.puffs i { position: absolute; width: 280px; height: 150px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, var(--color-cloud), transparent); filter: blur(6px); visibility: hidden; }
+.puffs i:nth-child(1) { left: 28%; top: 32%; } .puffs i:nth-child(2) { left: 66%; top: 46%; } .puffs i:nth-child(3) { left: 40%; top: 72%; } .puffs i:nth-child(4) { left: 78%; top: 22%; }
 .pin #departures { position: relative; z-index: var(--z-raised); margin-top: -100svh; border-top: 0; border-radius: 28px 28px 0 0; background: var(--color-paper); box-shadow: 0 -24px 64px var(--color-shadow); }
 
 /* one reveal, visible without script */

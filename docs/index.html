@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-<link rel="stylesheet" href="style.css?v=board4">
+<link rel="stylesheet" href="style.css?v=board5">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -61,7 +61,9 @@
       <figure class="shot" data-slot="hero" data-kind="product" data-alt="The Deskliner desktop during a focus flight">
         <picture><source srcset="app-cruise.webp" type="image/webp"><img src="app-cruise.jpg" width="1920" height="1080" alt="A Windows desktop running Deskliner: an airliner cruising over the clouds, 8 minutes of focus left, a music bar and the route from Amsterdam to Brussels" fetchpriority="high" decoding="async"></picture>
       <div class="shade-in" aria-hidden="true"></div></figure>
+      <div class="cabin" aria-hidden="true"></div>
       <div class="ring" aria-hidden="true"></div>
+      <div class="puffs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
@@ -502,7 +504,11 @@ mm.add(WIDE,()=>{R.classList.add('pin','gs');const M={};
     .to(shade,{scaleY:0,ease:'power2.inOut',duration:.18},.5)
     .fromTo('.hero .shot picture',{yPercent:5},{yPercent:0,ease:'power1.out',duration:.42,immediateRender:false},.5)
     .to(sh,{scale:()=>M.s2,'--ix':'0px','--iy':'0px','--r':'0px',duration:.32},.68)
-    .to(ring,{scale:()=>M.g*1.15,autoAlpha:0,ease:'power2.in',duration:.24},.68);
+    .to(ring,{scale:()=>M.g*1.15,autoAlpha:0,ease:'power2.in',duration:.24},.68)
+    .fromTo('.cabin',{autoAlpha:0},{autoAlpha:1,duration:.18},.2)
+    .to('.cabin',{autoAlpha:0,duration:.16},.7)
+    .fromTo('.puffs i',{scale:.35,autoAlpha:0},{scale:3.4,autoAlpha:.85,ease:'power1.in',stagger:.035,duration:.16},.7)
+    .to('.puffs i',{autoAlpha:0,stagger:.035,duration:.08},.84);
   gsap.fromTo('#departures',{scale:.92},{scale:1,ease:'none',transformOrigin:'50% 0%',scrollTrigger:{trigger:'#departures',start:'top bottom',end:'top 25%',scrub:true}});
   return()=>{R.classList.remove('pin','gs');ScrollTrigger.removeEventListener('refreshInit',m);ScrollTrigger.removeEventListener('refresh',sizeRing);gsap.set(sh,{clearProps:'all'})}})})();</script>
 <script>/* the plain boarding scroll: only when GSAP did not load */

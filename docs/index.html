@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://flectecy.github.io/deskliner/"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://flectecy.github.io/deskliner/og.jpg">
 <link rel="canonical" href="https://flectecy.github.io/deskliner/">
-<meta name="theme-color" content="#f7f1e6"><meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0b1220"><meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="Deskliner"><meta name="twitter:title" content="Deskliner: fly through your to-do list"><meta name="twitter:description" content="A living desktop background where an airliner flies your focus sessions. For Windows.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Deskliner","operatingSystem":"Windows 10, Windows 11","applicationCategory":"ProductivityApplication","description":"A living desktop background where an airliner flies your focus sessions.","url":"https://flectecy.github.io/deskliner/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ruben Martins Fijen"}}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -21,7 +21,7 @@
  var l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/webp';l.href=(k==='gold'?'hero':'hero-'+k)+'.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=specimen2">
+<link rel="stylesheet" href="style.css?v=brand3">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -308,7 +308,7 @@ function toast(msg){let t=document.getElementById('toast');if(!t){t=document.cre
 /* ---- boarding pass maker ---- */
 (function(){const cv=document.getElementById('bp');if(!cv||!cv.getContext)return;const x=cv.getContext('2d');
   const nameI=document.getElementById('bpname'),taskI=document.getElementById('bptask'),sel=document.getElementById('bpfocus');
-  const W=1200,H=520,X=870,D='"Bodoni Moda",Georgia,serif',B='Geist,"Segoe UI",sans-serif',INK='#1f1a16',MUT='#776e64',GOLD='#2c4db3',P=new Path2D(PLANE_D);
+  const W=1200,H=520,X=870,D='"Bodoni Moda",Georgia,serif',B='Geist,"Segoe UI",sans-serif',INK='#1b2333',MUT='#6b7383',GOLD='#e7962a',P=new Path2D(PLANE_D);
   const hash=s=>[...s].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,2166136261);
   const sp=v=>{if('letterSpacing' in x)x.letterSpacing=v};
   function rr(px,py,w,h,r){x.beginPath();x.roundRect?x.roundRect(px,py,w,h,r):x.rect(px,py,w,h)}
@@ -319,19 +319,19 @@ function toast(msg){let t=document.getElementById('toast');if(!t){t=document.cre
     const h=hash(name+'|'+task+'|'+j),seat=(1+h%28)+'ABCDEF'[(h>>>5)%6],gate='DEF'[(h>>>9)%3]+(1+(h>>>11)%9);
     const bt=new Date(Date.now()+5*60000),btime=String(bt.getHours()).padStart(2,'0')+':'+String(bt.getMinutes()).padStart(2,'0');
     x.clearRect(0,0,W,H);
-    rr(0,0,W,H,0);x.fillStyle='#fcf9f3';x.fill();x.strokeStyle='#cbbfad';x.lineWidth=2;x.strokeRect(1,1,W-2,H-2);
-    x.save();rr(0,0,W,H,0);x.clip();x.fillStyle='#ede5d8';x.fillRect(0,0,X,104);
-    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a241f');g.addColorStop(1,'#1f1a16');x.fillStyle=g;x.fillRect(X,0,W-X,H);x.restore();
+    rr(0,0,W,H,34);x.fillStyle='#f6f1e7';x.fill();
+    x.save();rr(0,0,W,H,34);x.clip();x.fillStyle='#ece4d3';x.fillRect(0,0,X,104);
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f9bd5c');g.addColorStop(1,'#ee9f2a');x.fillStyle=g;x.fillRect(X,0,W-X,H);x.restore();
     x.save();x.globalCompositeOperation='destination-out';[0,H].forEach(y=>{x.beginPath();x.arc(X,y,20,0,7);x.fill()});x.restore();
-    x.save();x.setLineDash([10,9]);x.strokeStyle='rgba(31,26,22,.3)';x.lineWidth=3;x.beginPath();x.moveTo(X,30);x.lineTo(X,H-30);x.stroke();x.restore();
+    x.save();x.setLineDash([10,9]);x.strokeStyle='rgba(70,52,20,.35)';x.lineWidth=3;x.beginPath();x.moveTo(X,30);x.lineTo(X,H-30);x.stroke();x.restore();
     plane(70,52,38,GOLD);t('DESKLINER',100,64,'400 32px '+D,INK,'left','4px');t('BOARDING PASS',X-48,62,'500 17px '+B,MUT,'right','4px');
     t('AMS',56,252,'400 132px '+D,INK);t('AMSTERDAM',60,288,'500 18px '+B,MUT,'left','3px');
     t(f.code,X-56,252,'400 132px '+D,INK,'right');t(f.city.toUpperCase(),X-60,288,'500 18px '+B,MUT,'right','3px');
-    x.font='400 132px '+D;const l1=56+x.measureText('AMS').width+24,l2=X-56-x.measureText(f.code).width-24;x.save();x.setLineDash([3,9]);x.lineCap='round';x.strokeStyle='rgba(31,26,22,.35)';x.lineWidth=3;x.beginPath();x.moveTo(l1,205);x.lineTo(l2,205);x.stroke();x.restore();
-    x.fillStyle='#fcf9f3';x.fillRect(X/2-34,180,68,50);plane(X/2,205,58,GOLD);
+    x.font='400 132px '+D;const l1=56+x.measureText('AMS').width+24,l2=X-56-x.measureText(f.code).width-24;x.save();x.setLineDash([3,9]);x.lineCap='round';x.strokeStyle='rgba(27,35,51,.35)';x.lineWidth=3;x.beginPath();x.moveTo(l1,205);x.lineTo(l2,205);x.stroke();x.restore();
+    x.fillStyle='#f6f1e7';x.fillRect(X/2-34,180,68,50);plane(X/2,205,58,GOLD);
     [['PASSENGER',60,name,330],['FLIGHT',420,f.fl],['BOARDING',570,btime],['SEAT',730,seat]].forEach(([l,px,v,mw])=>{t(l,px,344,'500 15px '+B,MUT,'left','2.5px');t(v,px,384,'400 36px '+D,INK,'left','0px',mw)});
     t('TODAY I WILL',60,432,'500 15px '+B,MUT,'left','2.5px');t(task,60,478,'400 40px '+D,INK,'left','0px',X-120);
-    const sx=X+42,dk='#f7f1e6',dm='rgba(247,241,230,.66)';
+    const sx=X+42,dk='#1c1303',dm='rgba(28,19,3,.66)';
     t('FOCUS FLIGHT',sx,78,'500 15px '+B,dm,'left','3px');t(f.focus,sx,160,'400 74px '+D,dk,'left','0px',W-sx-36);
     x.font='400 32px '+D;const aw=x.measureText('AMS').width;t('AMS',sx,222,'400 32px '+D,dk);plane(sx+aw+22,211,26,dk);t(f.code,sx+aw+44,222,'400 32px '+D,dk);
     t('GATE '+gate+'    SEAT '+seat,sx,264,'500 19px '+B,dk,'left','1.5px');
@@ -383,7 +383,7 @@ function toast(msg){let t=document.getElementById('toast');if(!t){t=document.cre
     function f(now){const u=Math.min(1,(now-t0)/T),t=u*(.3+.7*u);x.clearRect(0,0,Wd,Hd);
       if(u<1){const px=bz(t,0),py=bz(t,1),an=Math.atan2(dz(t,1),dz(t,0)),ca=Math.cos(an),sa=Math.sin(an);
         if(t>.12)for(const k of[-1,1])tr.push({x:px-ca*10*S-sa*3.2*S*k,y:py-sa*10*S+ca*3.2*S*k,k,t:now});
-        x.save();x.translate(px,py);x.rotate(an);x.scale(S,S);x.translate(-12,-12);x.shadowColor='rgba(44,77,179,.35)';x.shadowBlur=14;x.fillStyle='#2c4db3';x.fill(P);x.restore()}
+        x.save();x.translate(px,py);x.rotate(an);x.scale(S,S);x.translate(-12,-12);x.shadowColor='rgba(244,171,60,.7)';x.shadowBlur=14;x.fillStyle='#ffd08a';x.fill(P);x.restore()}
       x.lineCap='round';for(const k of[-1,1]){const L=tr.filter(p=>p.k===k&&now-p.t<LIFE);for(let i=1;i<L.length;i++){const age=(now-L[i].t)/LIFE;
         x.strokeStyle='rgba(255,255,255,'+(.7*(1-age)).toFixed(3)+')';x.lineWidth=2+age*10;x.beginPath();x.moveTo(L[i-1].x,L[i-1].y);x.lineTo(L[i].x,L[i].y);x.stroke()}}
       if(u<1||tr.some(p=>now-p.t<LIFE))requestAnimationFrame(f);else{c.remove();busy=false}}

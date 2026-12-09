@@ -1,5 +1,4 @@
 :root {
-  color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
@@ -9,23 +8,19 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(96.5% 0.016 82); --color-paper-2: oklch(93.5% 0.02 80); --color-paper-3: oklch(89% 0.024 78);
-  --color-ink: oklch(17% 0.012 60); --color-ink-2: oklch(28% 0.014 60); --color-muted: oklch(49% 0.014 65);
-  --color-rule: oklch(80% 0.018 75); --color-rule-2: oklch(66% 0.02 72);
-  --color-accent: oklch(45% 0.18 262); --color-accent-ink: oklch(97% 0.012 82); --color-focus: oklch(50% 0.18 262);
-  --color-guide: oklch(55% 0.16 262 / 0.5);
-  --font-display: "Bodoni Moda", ui-serif, Georgia, serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: "Geist Mono", ui-monospace, monospace;
-  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px;
-  --shadow-card: none;
-  --tracking-display: -0.02em; --display-weight: 400; --display-optical: 96;
-  --radius-input: 0;
-  /* the instruments (departures board, navigation display, sky frame) stay dark: an ink object on oat paper */
-  --color-screen: oklch(17% 0.012 60); --color-screen-2: oklch(23% 0.012 60); --color-flap: oklch(25% 0.012 60); --color-flap-2: oklch(19% 0.012 60);
-  --color-screen-ink: oklch(96.5% 0.016 82); --color-screen-muted: oklch(72% 0.014 75);
-  --color-accent-soft: oklch(62% 0.14 262 / 0.22); --color-accent-line: oklch(45% 0.18 262 / 0.5); --color-accent-light: oklch(80% 0.08 262);
-  --color-shadow: oklch(17% 0.012 60 / 0.18); --color-hair: oklch(96.5% 0.016 82 / 0.14); --color-scrim: oklch(17% 0.012 60 / 0.66);
-  --color-frame: oklch(97% 0.008 82); --color-frame-2: oklch(86% 0.014 78); --color-shade: oklch(90% 0.02 82); --color-shade-2: oklch(82% 0.024 80); --color-cloud: oklch(98% 0.005 262);
+  --color-paper: oklch(15.5% 0.03 262); --color-paper-2: oklch(19% 0.032 262); --color-paper-3: oklch(23.5% 0.034 262);
+  --color-ink: oklch(95.5% 0.008 262); --color-ink-2: oklch(82% 0.016 262); --color-muted: oklch(70% 0.022 262);
+  --color-rule: oklch(31% 0.028 262); --color-rule-2: oklch(42% 0.03 262);
+  --color-accent: oklch(79% 0.15 70); --color-accent-ink: oklch(20% 0.045 70); --color-focus: oklch(81% 0.18 72);
+  --font-display: "Bodoni Moda", ui-serif, Georgia, serif; --font-body: "Geist", "Segoe UI", system-ui, sans-serif; --font-outlier: "Geist Mono", ui-monospace, monospace;
+  --radius-card: 14px; --radius-input: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.015em; --display-weight: 400; --display-optical: 72;
+  /* brand surfaces for the instruments and the cabin window, all derived from the navy and the amber */
+  --color-screen-ink: oklch(95.5% 0.008 262); --color-screen-muted: oklch(70% 0.022 262);
+  --color-screen: oklch(11% 0.025 262); --color-screen-2: oklch(17% 0.028 262); --color-flap: oklch(21% 0.025 262); --color-flap-2: oklch(14% 0.022 262);
+  --color-accent-soft: oklch(79% 0.15 70 / 0.14); --color-accent-line: oklch(79% 0.15 70 / 0.45); --color-accent-light: oklch(87% 0.1 75);
+  --color-shadow: oklch(8% 0.02 262 / 0.55); --color-hair: oklch(95% 0.008 262 / 0.1); --color-scrim: oklch(12% 0.03 262 / 0.62);
+  --color-frame: oklch(90% 0.008 262); --color-frame-2: oklch(76% 0.014 262); --color-shade: oklch(88% 0.02 85); --color-shade-2: oklch(80% 0.025 85); --color-cloud: oklch(98% 0.005 262);
   --sky-dawn: linear-gradient(180deg, oklch(68% 0.09 262), oklch(81% 0.09 55) 75%, oklch(87% 0.08 75));
   --sky-day: linear-gradient(180deg, oklch(58% 0.14 255), oklch(80% 0.08 245) 80%, oklch(90% 0.04 245));
   --sky-gold: linear-gradient(180deg, oklch(62% 0.08 262), oklch(77% 0.12 60) 70%, oklch(86% 0.12 80));

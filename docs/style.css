@@ -8,8 +8,8 @@
 /* Hallmark · waive 44c · the hero section runs from 73 to 901 at 1440 and the capture bleeds into the right gutter · the measured foot is the text block, not the 513px tall desktop capture beside it */
 /* Hallmark · reworded the hero line "Deskliner turns your Windows desktop into a living sky. Press Start, and your airliner flies a real route while you focus." to "An airliner crosses your Windows desktop while you focus." · 58 names it, the hero paragraph ran 21 words against a budget of one sentence */
 /* Hallmark · reworded the step lines and section leads to one short sentence each · 58 names them, the page ran 912 visible words */
-@import url("./tokens.css?v=board3");
-@import url("./base.css?v=board3");
+@import url("./tokens.css?v=board4");
+@import url("./base.css?v=board4");
 
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 ::selection { background: var(--color-accent); color: var(--color-accent-ink); }

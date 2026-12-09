@@ -34,7 +34,7 @@ Project rules:
 - Chips and toggles: pills, the pressed one fills ink
 
 ## Motion
-- The one scroll moment (GSAP ScrollTrigger + Lenis, desktop only): the hero text block fades as one piece (the headline never animates word by word), the desktop capture shrinks into a cabin window with a frame, a faint reading-light glow and a closed shade, the shade opens on the sky, then the window grows to fill the screen while the frame fades; the departures board slides up as a card. Calm on purpose: no clouds, no flying elements. Off below 60rem and under reduced motion, with a plain CSS fallback when the CDN does not load. No other scroll effects.
+- The one scroll moment (GSAP ScrollTrigger + Lenis, desktop only): the desktop capture slides away and the text fades, the headline is re-set as split-flap letters on a small departures board that moves to the centre, and the letters rattle from FLY THROUGH / YOUR TO-DO LIST to KS 381 PARIS / 42 MIN BOARDING (the selected flight of the real board, the second row in gold); then the departures section slides up as a card. Calm on purpose: one board, no flying elements. Off below 60rem and under reduced motion, with a plain CSS fallback when the CDN does not load. No other scroll effects.
 - Character: calm; only state moves (the split-flap letters, the compass turn, the window shade, clouds in the window). One reveal at most; under reduced motion everything ends at once.
 
 ## Exports

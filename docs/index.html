@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-<link rel="stylesheet" href="style.css?v=flap1">
+<link rel="stylesheet" href="style.css?v=flap2">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -61,7 +61,7 @@
       <figure class="shot" data-slot="hero" data-kind="product" data-alt="The Deskliner desktop during a focus flight">
         <picture><source srcset="app-cruise.webp" type="image/webp"><img src="app-cruise.jpg" width="1920" height="1080" alt="A Windows desktop running Deskliner: an airliner cruising over the clouds, 8 minutes of focus left, a music bar and the route from Amsterdam to Brussels" fetchpriority="high" decoding="async"></picture>
       </figure>
-      <div class="flapboard" aria-hidden="true"><div class="fr"></div><div class="fr sel"></div></div>
+      <div class="flapboard" aria-hidden="true"><div class="fbh">Departures <span>Schiphol, EHAM</span></div><div class="fr"></div><div class="fr sel"></div></div>
     </div>
   </section>
 
@@ -498,12 +498,13 @@ mm.add(WIDE,()=>{R.classList.add('pin','gs');const M={},h1=h.querySelector('h1')
     .addLabel('clear',0).addLabel('set',.2).addLabel('flip',.48).addLabel('hold',.86)
     .to(sh,{x:140,autoAlpha:0,duration:.24,ease:'power2.in'},'clear')
     .to('.hero .lead, .hero .acts',{y:-12,autoAlpha:0,duration:.16},'clear')
-    .fromTo(fb,{autoAlpha:0,x:()=>M.bx,y:()=>M.by,scale:()=>M.bs},{autoAlpha:1,duration:.1,ease:'none'},'set')
-    .to(h1,{autoAlpha:0,duration:.1,ease:'none'},'set')
+    .to(h1,{autoAlpha:0,duration:.06,ease:'none'},'set')
+    .fromTo(fb,{autoAlpha:0,x:()=>M.bx,y:()=>M.by,scale:()=>M.bs},{autoAlpha:1,duration:.08,ease:'none'},'set+=.02')
+    .fromTo(fb.querySelector('.fbh'),{autoAlpha:0,y:6},{autoAlpha:1,y:0,duration:.1,ease:'power2.out'},'flip-=.04')
     .to(fb,{x:0,y:0,scale:1,duration:.24},'set+=.06')
     .to({},{duration:.14},'hold');
   gsap.fromTo('#departures',{scale:.92},{scale:1,ease:'none',transformOrigin:'50% 0%',scrollTrigger:{trigger:'#departures',start:'top bottom',end:'top 25%',scrub:true}});
-  return()=>{R.classList.remove('pin','gs');ScrollTrigger.removeEventListener('refreshInit',m);fb.querySelectorAll('.fr').forEach(r=>r.textContent='');gsap.set([sh,h1,fb],{clearProps:'all'})}})})();</script>
+  return()=>{R.classList.remove('pin','gs');ScrollTrigger.removeEventListener('refreshInit',m);fb.querySelectorAll('.fr').forEach(r=>r.textContent='');gsap.set([sh,h1,fb,fb.querySelector('.fbh')],{clearProps:'all'})}})})();</script>
 <script>/* the plain boarding scroll: only when GSAP did not load */
 if(!window.__dlMotion)/* the boarding scroll: pins the hero and flies into the desktop; off on small screens and with reduced motion */
 (()=>{const h=document.getElementById('start'),sh=h&&h.querySelector('.shot'),inn=h&&h.querySelector('.container'),R=document.documentElement;if(!sh)return;

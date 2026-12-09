@@ -34,7 +34,7 @@ Project rules:
 - Chips and toggles: pills, the pressed one fills ink
 
 ## Motion
-- The one scroll moment: on desktop the hero holds, the real desktop capture grows until it fills the screen, then the departures board slides over it as a rounded sheet (`.pin`, driven by `--e`). Off below 60rem and under reduced motion. No other scroll effects.
+- The one scroll moment (GSAP ScrollTrigger + Lenis, desktop only): the headline words fly off, the desktop capture shrinks into a cabin window with a frame and a closed shade, the shade opens on the sky, then the window grows to fill the screen while the frame and clouds rush past; the departures board slides up as a card. Off below 60rem and under reduced motion, with a plain CSS fallback when the CDN does not load. No other scroll effects.
 - Character: calm; only state moves (the split-flap letters, the compass turn, the window shade, clouds in the window). One reveal at most; under reduced motion everything ends at once.
 
 ## Exports

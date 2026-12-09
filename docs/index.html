@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-<link rel="stylesheet" href="style.css?v=board1">
+<link rel="stylesheet" href="style.css?v=board2">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -488,15 +488,13 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{gsap.timeline({defaults:{e
 mm.add(WIDE,()=>{R.classList.add('pin','gs');const M={};
   const m=()=>{const w=sh.offsetWidth,hh=sh.offsetHeight,L=inn.getBoundingClientRect().left,H=innerHeight-72;
     M.tx=innerWidth/2-(L+sh.offsetLeft+w/2);M.ty=H/2-(sh.offsetTop+hh/2);M.s2=Math.max(innerWidth/w,H/hh)*1.002;M.s1=M.s2*.72;
-    const ww=Math.min(330,innerWidth*.22),wh=ww*1.36,s=M.s1,ix=Math.max(0,(w-ww/s)/2),iy=Math.max(0,(hh-wh/s)/2);
-    M.win='inset('+iy.toFixed(1)+'px '+ix.toFixed(1)+'px '+iy.toFixed(1)+'px '+ix.toFixed(1)+'px round '+(ww*.46/s).toFixed(1)+'px)'};
+    const ww=Math.min(330,innerWidth*.22),wh=ww*1.36,s=M.s1;M.ix=Math.max(0,(w-ww/s)/2).toFixed(1)+'px';M.iy=Math.max(0,(hh-wh/s)/2).toFixed(1)+'px';M.r=(ww*.46/s).toFixed(1)+'px'};
   m();ScrollTrigger.addEventListener('refreshInit',m);
-  gsap.set(sh,{clipPath:'inset(0px 0px 0px 0px round 14px)'});
   gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:h,start:'top top+=72',end:()=>'+='+Math.round(innerHeight*1.1),scrub:.8,invalidateOnRefresh:true}})
     .to('.hero h1 .w > span',{yPercent:-130,autoAlpha:0,stagger:.035,ease:'power2.in',duration:.28},0)
     .to('.hero .lead, .hero .acts',{y:-36,autoAlpha:0,stagger:.04,ease:'power2.in',duration:.22},.04)
-    .to(sh,{x:()=>M.tx,y:()=>M.ty,scale:()=>M.s1,clipPath:()=>M.win,boxShadow:'0 0 0 0 transparent',duration:.42},0)
-    .to(sh,{scale:()=>M.s2,clipPath:'inset(0px 0px 0px 0px round 0px)',duration:.5},.5);
+    .to(sh,{x:()=>M.tx,y:()=>M.ty,scale:()=>M.s1,'--ix':()=>M.ix,'--iy':()=>M.iy,'--r':()=>M.r,boxShadow:'0 0 0 0 transparent',duration:.42},0)
+    .to(sh,{scale:()=>M.s2,'--ix':'0px','--iy':'0px','--r':'0px',duration:.5},.5);
   gsap.fromTo('#departures',{scale:.92},{scale:1,ease:'none',transformOrigin:'50% 0%',scrollTrigger:{trigger:'#departures',start:'top bottom',end:'top 25%',scrub:true}});
   return()=>{R.classList.remove('pin','gs');ScrollTrigger.removeEventListener('refreshInit',m);gsap.set(sh,{clearProps:'all'})}})})();</script>
 <script>/* the plain boarding scroll: only when GSAP did not load */

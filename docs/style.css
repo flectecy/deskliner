@@ -8,8 +8,8 @@
 /* Hallmark · waive 44c · the hero section runs from 73 to 901 at 1440 and the capture bleeds into the right gutter · the measured foot is the text block, not the 513px tall desktop capture beside it */
 /* Hallmark · reworded the hero line "Deskliner turns your Windows desktop into a living sky. Press Start, and your airliner flies a real route while you focus." to "An airliner crosses your Windows desktop while you focus." · 58 names it, the hero paragraph ran 21 words against a budget of one sentence */
 /* Hallmark · reworded the step lines and section leads to one short sentence each · 58 names them, the page ran 912 visible words */
-@import url("./tokens.css?v=board1");
-@import url("./base.css?v=board1");
+@import url("./tokens.css?v=board2");
+@import url("./base.css?v=board2");
 
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 ::selection { background: var(--color-accent); color: var(--color-accent-ink); }
@@ -246,6 +246,7 @@ canvas.fly { position: fixed; inset: 0; width: 100%; height: 100%; z-index: var(
 .pin .hero .shot { transform: translate(calc(var(--e, 0) * var(--tx, 0px)), calc(var(--e, 0) * var(--ty, 0px))) scale(calc(1 + var(--e, 0) * (var(--s, 1) - 1))); }
 .pin.gs .hero { height: 320svh; }
 .pin.gs .hero > .container { overflow: visible; }
+.pin.gs .hero .shot { clip-path: inset(var(--iy, 0px) var(--ix, 0px) var(--iy, 0px) var(--ix, 0px) round var(--r, 14px)); }
 .pin #departures { position: relative; z-index: var(--z-raised); margin-top: -100svh; border-top: 0; border-radius: 28px 28px 0 0; background: var(--color-paper); box-shadow: 0 -24px 64px var(--color-shadow); }
 
 /* one reveal, visible without script */

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-<link rel="stylesheet" href="style.css?v=board6">
+<link rel="stylesheet" href="style.css?v=board7">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -484,8 +484,6 @@ function measure(){const cur=h.style.getPropertyValue('--e');h.style.setProperty
   h.style.setProperty('--s',Math.max(innerWidth/a.width,H/a.height).toFixed(4));if(cur)h.style.setProperty('--e',cur)}
 const mm=gsap.matchMedia();
 mm.add('(prefers-reduced-motion: no-preference)',()=>{gsap.timeline({defaults:{ease:'expo.out'}})
-  .from('.hero h1 .w > span',{yPercent:115,duration:1.2,stagger:.07})
-  .from('.hero .lead, .hero .acts',{y:18,autoAlpha:0,duration:.9,stagger:.1},.45)
   .from('.hero .shot picture',{scale:1.06,autoAlpha:0,duration:1.4},.15)});
 mm.add(WIDE,()=>{R.classList.add('pin','gs');const M={};
   const m=()=>{const w=sh.offsetWidth,hh=sh.offsetHeight,L=inn.getBoundingClientRect().left,H=innerHeight-72;
@@ -495,8 +493,7 @@ mm.add(WIDE,()=>{R.classList.add('pin','gs');const M={};
   const ring=h.querySelector('.ring'),shade=h.querySelector('.shade-in');
   const sizeRing=()=>gsap.set(ring,{width:M.ww,height:M.wh,borderRadius:M.rr+16});sizeRing();ScrollTrigger.addEventListener('refresh',sizeRing);
   gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:h,start:'top top+=72',end:()=>'+='+Math.round(innerHeight*1.6),scrub:1.2,invalidateOnRefresh:true}})
-    .to('.hero h1 .w > span',{yPercent:-40,autoAlpha:0,stagger:.015,ease:'power1.inOut',duration:.2},0)
-    .to('.hero .lead, .hero .acts',{y:-16,autoAlpha:0,stagger:.02,ease:'power1.inOut',duration:.16},.03)
+    .to('.hero-text',{autoAlpha:0,ease:'power1.inOut',duration:.2},0)
     .to(sh,{x:()=>M.tx,y:()=>M.ty,scale:()=>M.s1,'--ix':()=>M.ix,'--iy':()=>M.iy,'--r':()=>M.r,boxShadow:'0 0 0 0 transparent',duration:.36},0)
     .fromTo(ring,{autoAlpha:0,scale:.9},{autoAlpha:1,scale:1,duration:.16},.22)
     .fromTo(shade,{scaleY:0},{scaleY:()=>M.sd,ease:'power1.inOut',duration:.2},.18)

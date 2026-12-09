@@ -21,7 +21,8 @@
  var l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/webp';l.href=(k==='gold'?'hero':'hero-'+k)+'.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=brand4">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+<link rel="stylesheet" href="style.css?v=brand5">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -50,7 +51,7 @@
   <section class="hero" id="start" aria-label="Deskliner">
     <div class="container">
       <div class="hero-text">
-        <h1>Fly through your to&#8209;do list.</h1>
+        <h1><span class="w"><span>Fly</span></span> <span class="w"><span>through</span></span> <span class="w"><span>your</span></span> <span class="w"><span>to&#8209;do</span></span> <span class="w"><span>list.</span></span></h1>
         <p class="lead">An airliner crosses your Windows desktop while you focus.</p>
         <div class="acts">
           <a class="btn btn--primary dl pass" href="https://github.com/flectecy/deskliner/releases/latest" aria-label="Download Deskliner for Windows"><span class="stub"><b>Download free</b></span></a>
@@ -468,7 +469,29 @@ fetch('https://deskliner-license.rubenmartinsfijen.workers.dev/stats').then(r=>r
 (function(){const r=document.getElementById('rail');if(!r)return;let on=null;
   const f=()=>{const v=scrollY>innerHeight*(document.documentElement.classList.contains('pin')?1.6:.55);if(v!==on){on=v;r.classList.toggle('show',v)}};addEventListener('scroll',f,{passive:true});f()})();
 </script>
-<script>/* the boarding scroll: pins the hero and flies into the desktop; off on small screens and with reduced motion */
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script>/* motion: GSAP + ScrollTrigger + Lenis when the CDN loads, the plain boarding scroll below when it does not */
+(()=>{const h=document.getElementById('start'),sh=h&&h.querySelector('.shot'),inn=h&&h.querySelector('.container'),R=document.documentElement;
+if(!sh||!window.gsap||!window.ScrollTrigger)return;window.__dlMotion=1;gsap.registerPlugin(ScrollTrigger);
+const WIDE='(min-width: 60.0625rem) and (prefers-reduced-motion: no-preference)';
+if(window.Lenis&&matchMedia('(hover: hover) and (pointer: fine)').matches){const lenis=new Lenis({autoRaf:false,anchors:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+function measure(){const cur=h.style.getPropertyValue('--e');h.style.setProperty('--e','0');const a=sh.getBoundingClientRect(),b=inn.getBoundingClientRect(),H=innerHeight-72;
+  h.style.setProperty('--tx',(innerWidth/2-(a.left+a.width/2)).toFixed(1)+'px');h.style.setProperty('--ty',(H/2-((a.top-b.top)+a.height/2)).toFixed(1)+'px');
+  h.style.setProperty('--s',Math.max(innerWidth/a.width,H/a.height).toFixed(4));if(cur)h.style.setProperty('--e',cur)}
+const mm=gsap.matchMedia();
+mm.add('(prefers-reduced-motion: no-preference)',()=>{gsap.timeline({defaults:{ease:'expo.out'}})
+  .from('.hero h1 .w > span',{yPercent:115,duration:1.2,stagger:.07})
+  .from('.hero .lead, .hero .acts',{y:18,autoAlpha:0,duration:.9,stagger:.1},.45)
+  .from('.hero .shot picture',{scale:1.06,autoAlpha:0,duration:1.4},.15)});
+mm.add(WIDE,()=>{R.classList.add('pin');measure();const st={e:0};
+  gsap.to(st,{e:1,ease:'power2.inOut',onUpdate:()=>h.style.setProperty('--e',st.e.toFixed(4)),scrollTrigger:{trigger:h,start:'top top+=72',end:()=>'+='+Math.round(innerHeight*.5),scrub:.6}});
+  gsap.fromTo('#departures',{scale:.94},{scale:1,ease:'none',transformOrigin:'50% 0%',scrollTrigger:{trigger:'#departures',start:'top bottom',end:'top 25%',scrub:true}});
+  ScrollTrigger.addEventListener('refreshInit',measure);
+  return()=>{R.classList.remove('pin');ScrollTrigger.removeEventListener('refreshInit',measure);['--e','--tx','--ty','--s'].forEach(k=>h.style.removeProperty(k))}})})();</script>
+<script>/* the plain boarding scroll: only when GSAP did not load */
+if(!window.__dlMotion)/* the boarding scroll: pins the hero and flies into the desktop; off on small screens and with reduced motion */
 (()=>{const h=document.getElementById('start'),sh=h&&h.querySelector('.shot'),inn=h&&h.querySelector('.container'),R=document.documentElement;if(!sh)return;
 const mq=matchMedia('(min-width: 60.0625rem) and (prefers-reduced-motion: no-preference)');let q=0;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-<link rel="stylesheet" href="style.css?v=flap6">
+<link rel="stylesheet" href="style.css?v=flap7">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -516,22 +516,25 @@ mm.add(WIDE,()=>{R.classList.add('pin','gs');const M={},h1=h.querySelector('h1')
     for(let c=0;c<6;c++)MAP.push([3,c]);MAP.push([2,7]);for(let c=0;c<8;c++)MAP.push([4,c]);
     const cellOf=k=>selR.children[MAP[k][0]].children[MAP[k][1]],selMain=MAP.map((_,k)=>cellOf(k)),selTime=[...selR.children[0].children];
     const others=rows.filter(r=>r!==selR).flatMap(r=>[...r.querySelectorAll('.fl i')]),labels=[...brd.querySelectorAll('.brow.head span'),brd.querySelector('.bh')];
-    const D={};const md=()=>{const S=off(dep).y-innerHeight*.25,b=inn.getBoundingClientRect(),fw=fb.offsetWidth,fh=fb.offsetHeight,fx=b.left+b.width/2-fw/2,fy=72+(innerHeight-72)/2-fh/2;
-      tiles.forEach((t,k)=>{const c=cellOf(k),o=off(c);t.dx=(o.x+c.offsetWidth/2)-(fx+t.el.offsetLeft+t.el.offsetWidth/2);t.dy=(o.y-S+c.offsetHeight/2)-(fy+t.el.offsetTop+t.el.offsetHeight/2);t.sx=c.offsetWidth/t.el.offsetWidth;t.sy=c.offsetHeight/t.el.offsetHeight});
-      const bo=off(brd);D.px=(bo.x+brd.offsetWidth/2)-(fx+fw/2);D.py=(bo.y-S+brd.offsetHeight/2)-(fy+fh/2);D.sx=brd.offsetWidth/fw;D.sy=brd.offsetHeight/fh};
-    md();ScrollTrigger.addEventListener('refreshInit',md);
-    gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:dep,start:'top bottom',end:'top 25%',scrub:1,invalidateOnRefresh:true,
-        onLeave:()=>{selR.classList.remove('arrive');requestAnimationFrame(()=>selR.classList.add('arrive'))},onEnterBack:()=>selR.classList.remove('arrive')}})
+    /* targets are measured right after ScrollTrigger has placed its start and end, with the same ruler: where each cell will be on screen at the end */
+    const D={};let ST=null;const md=()=>{if(!ST)return;const S=ST.end,dr=dep.getBoundingClientRect(),sc=(dr.width/dep.offsetWidth)||1,dTop=dr.top+scrollY,dcx=dr.left+dr.width/2;
+      const pos=el=>{const r=el.getBoundingClientRect();return{x:dcx+(r.left+r.width/2-dcx)/sc,y:dTop+(r.top+r.height/2-dr.top)/sc-S}};
+      const b=inn.getBoundingClientRect(),fw=fb.offsetWidth,fh=fb.offsetHeight,fx=b.left+b.width/2-fw/2,fy=72+(innerHeight-72)/2-fh/2;
+      tiles.forEach((t,k)=>{const c=cellOf(k),p=pos(c);t.dx=p.x-(fx+t.el.offsetLeft+t.el.offsetWidth/2);t.dy=p.y-(fy+t.el.offsetTop+t.el.offsetHeight/2);t.sx=c.offsetWidth/t.el.offsetWidth;t.sy=c.offsetHeight/t.el.offsetHeight});
+      const p=pos(brd);D.px=p.x-(fx+fw/2);D.py=p.y-(fy+fh/2);D.sx=brd.offsetWidth/fw;D.sy=brd.offsetHeight/fh};
+    const dt=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:dep,start:'top bottom',end:'top 25%',scrub:1,
+        onRefresh:self=>{ST=self;md();self.animation.invalidate().progress(self.progress)},onLeave:()=>{selR.classList.remove('arrive');requestAnimationFrame(()=>selR.classList.add('arrive'))},onEnterBack:()=>selR.classList.remove('arrive')}})
       .set(brd,{autoAlpha:0},0)
-      .to(fbh,{autoAlpha:0,y:-8,duration:.14},.06)
-      .to(fbp,{x:()=>D.px,y:()=>D.py,scaleX:()=>D.sx,scaleY:()=>D.sy,duration:.62},0)
-      .to(tileEls,{x:i=>tiles[i].dx,y:i=>tiles[i].dy,scaleX:i=>tiles[i].sx,scaleY:i=>tiles[i].sy,duration:.52,stagger:.006,ease:'power3.inOut'},.06)
+      .fromTo(fbh,{autoAlpha:1,y:0},{autoAlpha:0,y:-8,duration:.14,immediateRender:false},.06)
+      .fromTo(fbp,{x:0,y:0,scaleX:1,scaleY:1},{x:()=>D.px,y:()=>D.py,scaleX:()=>D.sx,scaleY:()=>D.sy,duration:.62,immediateRender:false},0)
+      .fromTo(tileEls,{x:0,y:0,scaleX:1,scaleY:1},{x:i=>tiles[i].dx,y:i=>tiles[i].dy,scaleX:i=>tiles[i].sx,scaleY:i=>tiles[i].sy,duration:.52,stagger:.006,ease:'power3.inOut',immediateRender:false},.06)
       .set([...others,...labels,...selTime,...selMain],{autoAlpha:0},.66)
       .set(brd,{autoAlpha:1},.66).set(fbp,{autoAlpha:0},.66)
       .fromTo(labels,{autoAlpha:0,y:4},{autoAlpha:1,y:0,duration:.1,immediateRender:false},.68)
       .fromTo([...selTime,...others],{rotationX:-90,autoAlpha:0},{rotationX:0,autoAlpha:1,duration:.06,stagger:.0016,ease:'power1.out',immediateRender:false},.7)
       .set(selMain,{autoAlpha:1},.97).set(tileEls,{autoAlpha:0},.97)
       .to({},{duration:.03},.97);
+    ST=dt.scrollTrigger;md();dt.invalidate();
     window.__dlDock=[brd,fbp,...others,...labels,...selTime,...selMain]}
   gsap.fromTo('#departures',{scale:.92},{scale:1,ease:'none',transformOrigin:'50% 0%',scrollTrigger:{trigger:'#departures',start:'top bottom',end:'top 25%',scrub:true}});
   return()=>{R.classList.remove('pin','gs');ScrollTrigger.removeEventListener('refreshInit',m);words.forEach(s=>{s.innerHTML=s.dataset.t});fb.querySelectorAll('.fr').forEach(r=>r.textContent='');gsap.set([sh,h1,fb,fbh,fbp,...(window.__dlDock||[])],{clearProps:'all'})}})})();</script>

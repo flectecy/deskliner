@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-<link rel="stylesheet" href="style.css?v=demo1">
+<link rel="stylesheet" href="style.css?v=land1">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -102,9 +102,9 @@
 
   <section id="sky">
     <div class="container reveal">
-      <div class="head"><h2>Try the sky.</h2><p class="lead">This is Deskliner itself, flying in your browser. Pick a sky.</p></div>
+      <div class="head"><h2>Land it yourself.</h2><p class="lead">This is Deskliner itself, running in your browser. Take the controls on final approach and go for a butter landing.</p></div>
       <div class="sky" id="skyBox"><span class="tag" role="status">Live, the real app</span></div>
-      <div class="skies" role="group" aria-label="Choose a sky">
+      <div class="skies" role="group" aria-label="Choose the sky to land in">
         <button type="button" class="chip" data-q="tod=1">Dawn</button><button type="button" class="chip" data-q="tod=2">Day</button><button type="button" class="chip" data-q="tod=3" aria-pressed="true">Golden hour</button><button type="button" class="chip" data-q="tod=4">Dusk</button><button type="button" class="chip" data-q="tod=5">Night</button><button type="button" class="chip" data-q="tod=2&amp;wx=rain">Rain</button><button type="button" class="chip" data-q="tod=2&amp;snow=1">Snow</button>
       </div>
     </div>
@@ -207,11 +207,11 @@ fetch('https://api.github.com/repos/flectecy/deskliner/releases/latest').then(r=
 /* the demo film plays only while on screen, and never under reduced motion */
 (function(){const v=document.getElementById('demoVid');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load()}v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v)})();
-/* try the sky: start the live app only while it is on screen, and stop it when it scrolls away */
+/* land it yourself: start the live app only while it is on screen, and stop it when it scrolls away */
 (function(){const box=document.getElementById('skyBox');if(!box)return;let q='tod=3',fr=null,vis=false;
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function load(){if(calm||!vis)return;if(fr)fr.remove();fr=document.createElement('iframe');fr.title='Deskliner, running live';fr.loading='lazy';fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;
-    fr.src='live/index.html?v=2&'+q;fr.onload=()=>setTimeout(()=>fr&&fr.classList.add('on'),250);box.append(fr)}
+  function load(){if(calm||!vis)return;if(fr)fr.remove();fr=document.createElement('iframe');fr.title='Land Deskliner yourself, a small game';fr.loading='lazy';
+    fr.src='live/land.html?v=1&'+q;fr.onload=()=>setTimeout(()=>fr&&fr.classList.add('on'),250);box.append(fr)}
   function stop(){if(fr){fr.remove();fr=null}}
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;vis?(!fr&&load()):stop()}),{threshold:.15}).observe(box);
   document.querySelectorAll('.skies button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.skies button').forEach(x=>x.setAttribute('aria-pressed',x===b));q=b.dataset.q;load()});

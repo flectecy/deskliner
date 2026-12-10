@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Deskliner Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Deskliner</h1>
+    <p>Pick a route and a session length. The aircraft departs when you start and lands when your focus time is up. This page simulates your desktop.</p>
+  </header>
+
+  <section class="panel hit" id="intro" hidden>
+    <h2>How it works</h2>
+    <ol>
+      <li>Choose how much time you have and where to fly.</li>
+      <li>Press Start session and get to work. The aircraft boards, takes off and flies while you focus.</li>
+      <li>It lands when your time is up. Take a break, then fly the next leg.</li>
+    </ol>
+    <p class="sub">Want to fly the landings by hand? Turn on Land it yourself under Settings.</p>
+    <div class="group"><button id="i-ok" type="button" class="primary">Got it</button></div>
+  </section>
+
+  <div class="stage" id="stage">
+    <div class="desk" id="desk">
+      <div class="wall" id="wall"></div>
+      <canvas id="bg"></canvas>
+      <div class="win" id="w1" style="width:430px;height:300px">
+        <div class="bar"><i></i><i></i><i></i><span>Notes</span></div>
+        <div class="body"><h2>Land it yourself</h2><ul>
+          <li><b>Press Practice a landing</b> below the desktop.</li>
+          <li><b>A countdown shows when you get control.</b> Hold the Pull up or Push down button.</li>
+          <li><b>Runway lights:</b> two red and two white means you are on the path.</li>
+          <li><b>Flare</b> just above the runway and touch down gently.</li></ul></div>
+      </div>
+      <div class="win" id="w2" style="width:390px;height:226px">
+        <div class="bar"><i></i><i></i><i></i><span>Fuel log</span></div>
+        <div class="body"><div class="rows">
+          <div>Sector 1<u style="--w:72%"></u>4.1 t</div>
+          <div>Sector 2<u style="--w:54%"></u>3.2 t</div>
+          <div>Sector 3<u style="--w:88%"></u>5.0 t</div>
+          <div>Sector 4<u style="--w:41%"></u>2.4 t</div>
+          <div>Reserve<u style="--w:30%"></u>1.8 t</div></div></div>
+      </div>
+      <div class="tbar"><b></b><b></b><b></b><b class="app" title="Deskliner"></b><b></b><time id="clock">12:00</time></div>
+      <canvas id="cv"></canvas>
+    </div>
+  </div>
+
+  <div class="yoke hit" id="yoke" hidden><span id="y-txt">You have control</span><button id="y-up" type="button">Pull up</button><button id="y-dn" type="button">Push down</button></div>
+
+  <div id="panel" class="hit">
+  <div class="phead ov"><b>Deskliner</b><button id="p-close" type="button" class="quiet" aria-label="Close menu" title="Close (Esc)"></button></div>
+  <div class="profile" id="prof-box" hidden><svg id="prof" viewBox="0 0 1000 132" role="img" aria-label="Vertical flight profile of the current session"></svg></div>
+
+  <div class="atc sim"><span id="atc-st">Ground</span><output id="atc">Stand by.</output></div>
+  <p class="sub atis sim" id="atis"></p>
+
+  <dl class="sim">
+    <div><dt>Phase</dt><dd id="t-phase">AT STAND</dd></div>
+    <div><dt>Altitude</dt><dd id="t-alt">0 ft</dd></div>
+    <div><dt>Speed</dt><dd id="t-spd">0 kt</dd></div>
+    <div><dt>Vertical speed</dt><dd id="t-vs">0 fpm</dd></div>
+    <div><dt>Gear</dt><dd id="t-gear">DOWN</dd></div>
+    <div><dt>Flaps</dt><dd id="t-flaps">UP</dd></div>
+    <div><dt>Callout</dt><dd id="t-call" class="wrap">--</dd></div>
+    <div><dt>Landings</dt><dd id="t-count">0</dd></div>
+  </dl>
+
+  <div class="panels">
+    <section class="panel">
+      <h2>Focus flight</h2>
+      <div class="fields">
+        <label for="s-time">Time available<select id="s-time"><option value="0">Any</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="25">25 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></label>
+      </div>
+      <div class="fields">
+        <label for="s-from">From<select id="s-from"></select></label>
+        <label for="s-to">To<select id="s-to"></select></label>
+              </div>
+      <div class="fields"><label for="s-task">Working on<input id="s-task" type="text" maxlength="40" placeholder="Maths homework, chapter 4"></label></div>
+      <div class="group"><button id="s-start" type="button" class="primary">Start session</button><button id="s-hold" type="button" disabled aria-pressed="false">Pause</button><button id="s-divert" type="button" disabled>End early</button></div>
+      <div><div class="pbar"><i id="s-bar"></i></div><div class="prow"><span id="s-status">No session running</span><span id="s-left">--:--</span></div><p class="sub" id="s-eta"></p></div>
+      <label class="check" for="s-auto"><input type="checkbox" id="s-auto">Start the return flight automatically after the break</label>
+      <details class="more">
+        <summary>Reminder banner</summary>
+        <div class="fields">
+          <label for="r-text">Message<input id="r-text" type="text" maxlength="32" value="Stand-up at 10:00"></label>
+          <label for="r-when">When<select id="r-when"><option value="0">Now</option><option value="1">In 1 min</option><option value="5">In 5 min</option><option value="15">In 15 min</option></select></label>
+        </div>
+        <div class="group"><button id="r-add" type="button">Tow banner</button><span id="r-info" class="sub"></span></div>
+      </details>
+      <div class="group"><button id="s-demo" type="button" class="quiet">Fly a demo circuit</button></div>
+    </section>
+    <section class="panel">
+      <h2>Logbook</h2>
+      <dl class="stats">
+        <div><dt>Today</dt><dd id="l-today">0 min</dd></div>
+        <div><dt>Streak</dt><dd id="l-streak">0 days</dd></div>
+        <div><dt>Flights</dt><dd id="l-count">0</dd></div>
+        <div><dt>Focus time</dt><dd id="l-time">0 h 00 min</dd></div>
+        <div><dt>Distance</dt><dd id="l-nm">0 nm</dd></div>
+        <div><dt>Daily goal</dt><dd><select id="l-goal" aria-label="Daily goal"><option value="30">30 min</option><option value="60" selected>60 min</option><option value="120">2 hours</option><option value="180">3 hours</option></select></dd></div>
+      </dl>
+      <p class="sub" id="l-best"></p>
+      <div><div class="pbar"><i id="l-gbar"></i></div><div class="prow"><span id="l-gtxt">0 of 60 min today</span><span id="l-gpct">0%</span></div></div>
+      <div class="week" id="l-week"></div>
+      <div id="log"></div>
+      <div class="group"><button id="l-copy" type="button" class="quiet">Copy logbook as CSV</button><span id="l-info" class="sub"></span></div>
+      <textarea id="l-csv" readonly hidden aria-label="Logbook as CSV"></textarea>
+    </section>
+    <section class="panel sim">
+      <h2>Procedures</h2>
+      <div id="cl"></div>
+    </section>
+  </div>
+  <div class="controls"><div class="group"><button id="b-prac" type="button">Practice a landing</button></div></div>
+  <details class="more" id="settings">
+    <summary>Settings</summary>
+    <div class="group">
+      <button id="b-night" type="button">Time: Auto</button>
+      <button id="b-man" type="button" aria-pressed="false">Land it yourself</button>
+      <button id="b-sound" type="button" aria-pressed="true">Sound</button>
+      <button id="b-scn" type="button" aria-pressed="true">Scenery</button>
+      <button id="b-sky" type="button" class="ov" aria-pressed="true">Full sky</button>
+      <button id="b-hq" type="button" aria-pressed="true">High quality</button>
+      <button id="b-sim" type="button" aria-pressed="false">Simmer mode</button>
+      <button id="b-pause" type="button" class="sim">Pause</button>
+      <button id="b-ga" type="button" class="sim" disabled>Go around</button>
+      <label class="speed" for="b-speed">Demo speed<select id="b-speed"><option value="1">1x (real time)</option><option value="4">4x</option><option value="16" selected>16x</option><option value="60">60x</option></select></label>
+    </div>
+    <div class="group" id="acs"><span>Aircraft</span></div>
+    <div class="group" id="liveries"><span>Livery</span></div>
+  </details>
+  <p class="hint">All airlines shown are fictional. Distances and tracks are great-circle values between the real airports; cruise levels follow the east/west rule. Sessions run in real time with narrowbody-jet performance: the route sets the flight time and the cruise level, and the descent starts by distance to go. Sessions of 5 to 15 minutes fly training circuits with touch and go. Only the demo circuit can be sped up. Ground movements are simplified, and the scenery and weather reports are generated. The logbook is saved in this browser only. Turn on Land it yourself to fly every landing by hand from 1,000 ft; if you do not touch the controls the aircraft lands itself. The light follows the clock: use the Time button to preview dawn, day, golden hour, dusk and night. Simmer mode shows procedures, flight data and ATC.</p>
+  </div>
+  <div id="hero" class="ov" data-state="idle">
+    <div class="h-top"><span id="h-lbl"></span></div>
+    <div class="h-main"><div id="h-time" class="h-time"></div><div id="h-side" class="h-side" hidden><span>Local time</span><b id="h-clock"></b><span id="h-date"></span></div></div>
+    <div id="h-line" class="h-line"></div>
+    <div id="h-sub" class="h-sub"></div>
+  </div>
+  <div id="arrive" class="ov" hidden>
+    <span class="a-kick">Flight completed</span>
+    <b id="a-route"></b>
+    <div class="a-stats"><div><span>Focus</span><b id="a-min"></b></div><div><span>Distance</span><b id="a-nm"></b></div><div><span>Landing</span><b id="a-land"></b></div></div>
+    <div class="a-goal"><div class="pbar"><i id="a-bar"></i></div><div class="a-row"><span id="a-goal"></span><span id="a-streak"></span></div></div>
+  </div>
+  <div id="bar" class="ov" data-state="idle">
+    <div class="b-left"><i id="bar-fin"></i><div class="b-cell"><b id="bar-flt">Deskliner</b><span id="bar-cs"></span></div></div>
+    <div class="b-track">
+      <div class="b-end"><b id="bar-dep">----</b><span id="bar-dt"></span></div>
+      <div class="b-line"><i id="bar-prog"></i><svg id="bar-pl" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg></div>
+      <div class="b-end r"><b id="bar-arr">----</b><span id="bar-at"></span></div>
+    </div>
+    <div class="b-right">
+      <div id="bar-chips" class="chips hit" role="group" aria-label="Session length in minutes"><span>Min</span></div>
+      <button id="bar-go" class="hit primary" type="button">Start</button>
+      <button id="bar-end" class="hit" type="button" hidden>End</button>
+      <button id="bar-desk" class="hit" type="button" aria-pressed="false" title="Show your desktop icons through the picture">Desktop</button>
+      <button id="handle" class="hit" type="button" aria-expanded="false"><i></i>Menu</button>
+    </div>
+  </div>
+</div>
+<style>html{background:#0b1220}#panel,#arrive,#intro,#bpass,.tipx{display:none!important}html,body{cursor:default}
+#bar,#h-sub{visibility:hidden!important}
+.lcard{position:fixed;left:50%;top:40%;translate:-50% -50%;z-index:50;width:min(420px,calc(100vw - 32px));padding:28px 28px 24px;border-radius:20px;background:rgba(8,13,24,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(214,174,92,.45);color:#eef2f8;text-align:center;font:400 16px/1.5 system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.lcard[hidden]{display:none}
+.lcard h1{margin:0 0 6px;font:600 26px/1.2 system-ui,sans-serif;letter-spacing:-.01em}
+.lcard p{margin:0 0 18px;color:#b8c2d3}
+.lcard .big{font:600 44px/1 system-ui,sans-serif;color:#e7c27a;margin:4px 0 6px}
+.lcard .row{display:flex;justify-content:center;gap:22px;margin:0 0 18px;color:#b8c2d3;font-size:14px}
+.lcard .row b{display:block;color:#eef2f8;font-size:20px;font-weight:600}
+.lcard button{appearance:none!important;border:0!important;border-radius:999px!important;padding:13px 26px!important;min-height:0!important;background:#e7c27a!important;color:#10172a!important;font:600 16px/1 system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;cursor:pointer}
+.lcard button:hover{background:#f0d08f!important}
+.lcard button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lcard small{display:block;margin-top:14px;color:#8a96aa;font-size:13px}
+@media (max-width:640px){#hero{display:none!important}html.overlay .yoke,.yoke{left:10px!important;right:10px!important;width:auto!important;bottom:10px!important;top:auto!important;padding:8px!important}.yoke span{font-size:11px!important}html.overlay .yoke button,.yoke button{height:56px!important}.lcard{top:42%;padding:20px 18px 18px}.lcard h1{font-size:21px}.lcard .big{font-size:34px}.lcard small{display:none}}
+</style>
+<script>
+/* website game: the real Deskliner scene, landing practice. Nothing is saved, nothing is sent. */
+(function(){var q=new URLSearchParams(location.search),S={'deskliner-intro':'1','deskliner-panel':'0','deskliner-clock':'1',
+ 'deskliner-tod':q.get('tod')||'3','deskliner-wx':q.get('wx')||'clear','deskliner-xmas':q.get('snow')==='1'?'1':'0','deskliner-ultra':'0','deskliner-sound':'0','deskliner-cabin':'0','deskliner-pa':'0'};
+ var no=function(){};window.hostApp={debug:1,info:{tb:0,ver:'web',lic:{ok:true,key:''},host:{}},store:S,set:function(k,v){S[k]=v},
+  hit:no,panel:no,host:no,manual:no,notify:no,onCmd:no,license:function(){return{ok:true}}};
+ var cards='<div class="lcard" id="lc-start"><h1>Land it yourself</h1><p>You are on final approach. When the tower hands you control, hold Pull up or Push down to set your sink rate, and touch down softly.</p><button type="button" id="lc-go">Take the controls</button><small>Arrow keys work too.</small></div>'+
+  '<div class="lcard" id="lc-res" hidden><p id="lc-grade" style="margin:0;color:#e7c27a;font-weight:600"></p><div class="big" id="lc-score"></div><p style="margin:0 0 14px">out of 100</p><div class="row"><span><b id="lc-fpm"></b>fpm at touchdown</span><span><b id="lc-best"></b>your best</span></div><button type="button" id="lc-again">Fly again</button></div>';
+ addEventListener('DOMContentLoaded',function(){document.body.insertAdjacentHTML('beforeend',cards);
+  var st=document.getElementById('lc-start'),rs=document.getElementById('lc-res'),best=0,seen=null,tmo=null;
+  function go(){st.hidden=true;rs.hidden=true;var b=document.getElementById('b-prac');if(b){b.disabled=false;b.click()}seen=null;
+   /* start lower on the approach, so a visitor gets the controls within seconds */
+   var d=window.__dl;if(d&&d.a&&d.a.prac){d.a.alt=640;d.a.pal=640}}
+  document.getElementById('lc-go').onclick=go;document.getElementById('lc-again').onclick=go;
+  /* arrow keys press the same buttons as the mouse or a finger */
+  var keyFor={ArrowUp:'y-up',ArrowDown:'y-dn'},held={};
+  function press(id,on){var el=document.getElementById(id);if(!el)return;el.dispatchEvent(new PointerEvent(on?'pointerdown':'pointerup',{bubbles:true,cancelable:true}))}
+  addEventListener('keydown',function(e){var id=keyFor[e.key];if(!id)return;e.preventDefault();if(!held[id]){held[id]=1;press(id,true)}});
+  addEventListener('keyup',function(e){var id=keyFor[e.key];if(!id)return;held[id]=0;press(id,false)});
+  addEventListener('blur',function(){for(var k in held)if(held[k]){held[k]=0;press(k,false)}});
+  setInterval(function(){var d=window.__dl;if(!d||!d.a)return;var L=d.a.land;if(L&&L!==seen){seen=L;clearTimeout(tmo);tmo=setTimeout(function(){
+    best=Math.max(best,L.score);document.getElementById('lc-grade').textContent=L.grade;document.getElementById('lc-score').textContent=L.score;
+    document.getElementById('lc-fpm').textContent=L.vs;document.getElementById('lc-best').textContent=best;rs.hidden=false;document.getElementById('lc-again').focus({preventScroll:true})},2600)}},250);
+ });})();
+</script>
+<script src="deskliner.js"></script>
+</body>
+</html>

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-<link rel="stylesheet" href="style.css?v=flap8">
+<link rel="stylesheet" href="style.css?v=flap9">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -518,7 +518,8 @@ mm.add(WIDE,()=>{R.classList.add('pin','gs');const M={},h1=h.querySelector('h1')
     const others=rows.filter(r=>r!==selR).flatMap(r=>[...r.querySelectorAll('.fl i')]),labels=[...brd.querySelectorAll('.brow.head span'),brd.querySelector('.bh')];
     /* targets are measured right after ScrollTrigger has placed its start and end, with the same ruler: where each cell will be on screen at the end */
     const D={};let ST=null;const md=()=>{if(!ST)return;const S=ST.end,dr=dep.getBoundingClientRect(),sc=(dr.width/dep.offsetWidth)||1,dTop=dr.top+scrollY,dcx=dr.left+dr.width/2;
-      const pos=el=>{const r=el.getBoundingClientRect();return{x:dcx+(r.left+r.width/2-dcx)/sc,y:dTop+(r.top+r.height/2-dr.top)/sc-S}};
+      const docY=el=>{let y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y};
+      const pos=el=>{const r=el.getBoundingClientRect();return{x:dcx+(r.left+r.width/2-dcx)/sc,y:docY(el)+el.offsetHeight/2-S}};
       const b=inn.getBoundingClientRect(),fw=fb.offsetWidth,fh=fb.offsetHeight,fx=b.left+b.width/2-fw/2,fy=72+(innerHeight-72)/2-fh/2;
       const inFb=el=>{let x=0,y=0;while(el&&el!==fb){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x,y}};
       tiles.forEach((t,k)=>{const c=cellOf(k),p=pos(c),o=inFb(t.el);t.dx=p.x-(fx+o.x+t.el.offsetWidth/2);t.dy=p.y-(fy+o.y+t.el.offsetHeight/2);t.sx=c.offsetWidth/t.el.offsetWidth;t.sy=c.offsetHeight/t.el.offsetHeight});

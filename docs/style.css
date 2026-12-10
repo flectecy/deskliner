@@ -8,8 +8,8 @@
 /* Hallmark · waive 44c · the hero section runs from 73 to 901 at 1440 and the capture bleeds into the right gutter · the measured foot is the text block, not the 513px tall desktop capture beside it */
 /* Hallmark · reworded the hero line "Deskliner turns your Windows desktop into a living sky. Press Start, and your airliner flies a real route while you focus." to "An airliner crosses your Windows desktop while you focus." · 58 names it, the hero paragraph ran 21 words against a budget of one sentence */
 /* Hallmark · reworded the step lines and section leads to one short sentence each · 58 names them, the page ran 912 visible words */
-@import url("./tokens.css?v=flap10");
-@import url("./base.css?v=flap10");
+@import url("./tokens.css?v=flap11");
+@import url("./base.css?v=flap11");
 
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 ::selection { background: var(--color-accent); color: var(--color-accent-ink); }
@@ -249,7 +249,7 @@ canvas.fly { position: fixed; inset: 0; width: 100%; height: 100%; z-index: var(
 .pin.gs .hero > .container { position: sticky; }
 /* the departures headline: the hero headline re-set as split-flap letters (desktop motion only) */
 .flapboard { display: none; }
-.pin.gs .flapboard { display: grid; gap: var(--space-xs); position: absolute; left: 50%; top: 50%; z-index: 2; isolation: isolate; translate: -50% calc(-50% + var(--dk, 0px)); padding: var(--space-lg); visibility: hidden; pointer-events: none; }
+.pin.gs .flapboard { display: grid; gap: var(--space-xs); position: absolute; left: 50%; top: 50%; z-index: 2; isolation: isolate; translate: -50% -50%; padding: var(--space-lg); visibility: hidden; pointer-events: none; }
 .flapboard .fbp { position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-card); background: var(--color-screen); outline: 1px solid var(--color-hair); outline-offset: -1px; box-shadow: 0 40px 90px var(--color-shadow); }
 .pin.gs .hero > .container { z-index: calc(var(--z-raised) + 1); pointer-events: none; }
 .pin.gs .hero > .container > * { pointer-events: auto; }

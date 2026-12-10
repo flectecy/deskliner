@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-<link rel="stylesheet" href="style.css?v=flap10">
+<link rel="stylesheet" href="style.css?v=flap11">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -537,11 +537,11 @@ mm.add(WIDE,()=>{R.classList.add('pin','gs');const M={},h1=h.querySelector('h1')
       .set(selMain,{autoAlpha:1},.97).set(tileEls,{autoAlpha:0},.97)
       .to({},{duration:.03},.97);
     ST=dt.scrollTrigger;md();dt.invalidate();
-    /* the targets are where the cells sit when the scroll ends; while the page still travels, the board rides along with it so the tiles land on moving cells */
-    let lastDk=0;dt.eventCallback('onUpdate',()=>{const q=gsap.utils.clamp(0,1,(dt.progress()-.2)/.42),w=q*q*(3-2*q),dk=Math.round(((ST?ST.end:0)-scrollY)*w);if(dk!==lastDk){lastDk=dk;fb.style.setProperty('--dk',dk+'px')}});
+    /* the targets are where the cells sit when the scroll ends; while the page still travels, the board rides along with it (margin, since GSAP owns the transform) so the tiles land on moving cells */
+    let lastDk=0;dt.eventCallback('onUpdate',()=>{const q=gsap.utils.clamp(0,1,(dt.progress()-.2)/.42),w=q*q*(3-2*q),dk=Math.round(((ST?ST.end:0)-scrollY)*w);if(dk!==lastDk){lastDk=dk;fb.style.marginTop=dk+'px'}});
     window.__dlDock=[brd,fbp,...others,...labels,...selTime,...selMain]}
   gsap.fromTo('#departures',{scale:.92},{scale:1,ease:'none',transformOrigin:'50% 0%',scrollTrigger:{trigger:'#departures',start:'top bottom',end:'top 25%',scrub:true}});
-  return()=>{R.classList.remove('pin','gs');ScrollTrigger.removeEventListener('refreshInit',m);words.forEach(s=>{s.innerHTML=s.dataset.t});fb.querySelectorAll('.fr').forEach(r=>r.textContent='');fb.style.removeProperty('--dk');gsap.set([sh,h1,fb,fbh,fbp,...(window.__dlDock||[])],{clearProps:'all'})}})})();</script>
+  return()=>{R.classList.remove('pin','gs');ScrollTrigger.removeEventListener('refreshInit',m);words.forEach(s=>{s.innerHTML=s.dataset.t});fb.querySelectorAll('.fr').forEach(r=>r.textContent='');fb.style.marginTop='';gsap.set([sh,h1,fb,fbh,fbp,...(window.__dlDock||[])],{clearProps:'all'})}})})();</script>
 <script>/* the plain boarding scroll: only when GSAP did not load */
 if(!window.__dlMotion)/* the boarding scroll: pins the hero and flies into the desktop; off on small screens and with reduced motion */
 (()=>{const h=document.getElementById('start'),sh=h&&h.querySelector('.shot'),inn=h&&h.querySelector('.container'),R=document.documentElement;if(!sh)return;

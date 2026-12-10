@@ -499,7 +499,7 @@ mm.add(WIDE,()=>{R.classList.add('pin','gs');const M={},h1=h.querySelector('h1')
   m();ScrollTrigger.addEventListener('refreshInit',m);
   gsap.timeline({defaults:{ease:'power2.inOut'},onUpdate(){paint(this.progress())},scrollTrigger:{trigger:h,start:'top top+=72',end:()=>'+='+Math.round(innerHeight*1.5),scrub:1,invalidateOnRefresh:true}})
     .addLabel('clear',0).addLabel('set',.16).addLabel('move',.34).addLabel('flip',.52).addLabel('hold',.88)
-    .to(sh,{rotationX:-78,transformPerspective:1400,transformOrigin:'50% 100%',y:30,autoAlpha:0,duration:.22,ease:'power2.in'},'clear')
+    .to(sh,{scale:.94,x:48,autoAlpha:0,transformOrigin:'50% 50%',duration:.2,ease:'power2.in'},'clear')
     .to('.hero .lead, .hero .acts',{y:-12,autoAlpha:0,duration:.14},'clear')
     .fromTo(fb,{autoAlpha:0,x:()=>M.bx,y:()=>M.by,scale:()=>M.bs},{autoAlpha:1,duration:.06,ease:'none'},'set')
     .to(chars,{rotationX:90,autoAlpha:0,transformOrigin:'50% 55%',duration:.05,stagger:.005,ease:'power1.in'},'set')

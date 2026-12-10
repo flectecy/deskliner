@@ -8,8 +8,8 @@
 /* Hallmark · waive 44c · the hero section runs from 73 to 901 at 1440 and the capture bleeds into the right gutter · the measured foot is the text block, not the 513px tall desktop capture beside it */
 /* Hallmark · reworded the hero line "Deskliner turns your Windows desktop into a living sky. Press Start, and your airliner flies a real route while you focus." to "An airliner crosses your Windows desktop while you focus." · 58 names it, the hero paragraph ran 21 words against a budget of one sentence */
 /* Hallmark · reworded the step lines and section leads to one short sentence each · 58 names them, the page ran 912 visible words */
-@import url("./tokens.css?v=flap4");
-@import url("./base.css?v=flap4");
+@import url("./tokens.css?v=flap5");
+@import url("./base.css?v=flap5");
 
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 ::selection { background: var(--color-accent); color: var(--color-accent-ink); }
@@ -259,7 +259,10 @@ canvas.fly { position: fixed; inset: 0; width: 100%; height: 100%; z-index: var(
 .flapboard .fbh { display: flex; justify-content: space-between; padding: 0 var(--space-2xs) var(--space-2xs); font: 500 var(--text-md)/1.2 var(--font-body); color: var(--color-screen-ink); }
 .flapboard .fbh span { font-weight: 400; font-size: var(--text-sm); color: var(--color-screen-muted); }
 .flapboard i { position: relative; display: grid; place-items: center; width: 44px; height: 62px; border-radius: 5px; font: 500 38px/1 var(--font-outlier); font-style: normal; color: var(--color-screen-ink); background: linear-gradient(180deg, var(--color-flap) 0 49%, var(--color-flap-2) 51% 100%); }
-.flapboard i::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--color-screen); }
+.flapboard i { box-shadow: inset 0 1px 0 var(--color-hair), 0 2px 3px var(--color-shadow); }
+.flapboard i::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; translate: 0 -1px; background: var(--color-screen); box-shadow: 0 1px 0 var(--color-hair); }
+.brow.sel.arrive { animation: arrive 1.1s var(--ease-out); }
+@keyframes arrive { 0% { background: var(--color-accent-soft); } 18% { background: var(--color-accent-line); box-shadow: 0 0 0 1px var(--color-accent-line); } 100% { background: var(--color-accent-soft); box-shadow: 0 0 0 1px transparent; } }
 .flapboard .fr.sel i { color: var(--color-accent-light); }
 .flapboard i.fa { animation: flapa 150ms linear; } .flapboard i.fb { animation: flapb 150ms linear; }
 @keyframes flapa { 50% { transform: rotateX(90deg); } } @keyframes flapb { 50% { transform: rotateX(90deg); } }
@@ -271,7 +274,7 @@ canvas.fly { position: fixed; inset: 0; width: 100%; height: 100%; z-index: var(
 
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .fl i.flip, .flapboard i, .cloud, .wing .strobe, .brand.go .bico svg { animation: none; }
+  .fl i.flip, .flapboard i, .brow.sel.arrive, .cloud, .wing .strobe, .brand.go .bico svg { animation: none; }
   .nd .rot, .nd .ap, .nd .lab, .nd .rte.draw { transition: none; }
   .btn, .chip, .snd, .sign, .kbd, #bp, .toast, .rail, .faq summary::after { transition: none; }
 }

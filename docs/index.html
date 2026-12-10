@@ -14,6 +14,7 @@
 <link rel="canonical" href="https://flectecy.github.io/deskliner/">
 <meta name="theme-color" content="#0b1220"><meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="Deskliner"><meta name="twitter:title" content="Deskliner: fly through your to-do list"><meta name="twitter:description" content="A living desktop background where an airliner flies your focus sessions. For Windows.">
+<dialog class="film" id="film" aria-label="Deskliner, the film"><button type="button" class="film-x" id="filmX" aria-label="Close the film"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><video id="filmVid" controls playsinline preload="none" poster="film.jpg"><source src="film.mp4" type="video/mp4"></video></dialog>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Deskliner","operatingSystem":"Windows 10, Windows 11","applicationCategory":"ProductivityApplication","description":"A living desktop background where an airliner flies your focus sessions.","url":"https://flectecy.github.io/deskliner/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ruben Martins Fijen"}}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* the sky follows the visitor's clock: decide before the first paint so only one picture loads */
@@ -22,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-<link rel="stylesheet" href="style.css?v=land1">
+<link rel="stylesheet" href="style.css?v=film1">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -54,7 +55,7 @@
         <h1><span class="w"><span>Fly</span></span> <span class="w"><span>through</span></span> <span class="w"><span>your</span></span> <span class="w"><span>to&#8209;do</span></span> <span class="w"><span>list.</span></span></h1>
         <p class="lead">An airliner crosses your Windows desktop while you focus.</p>
         <div class="acts">
-          <a class="btn btn--primary dl pass" href="https://github.com/flectecy/deskliner/releases/latest" aria-label="Download Deskliner for Windows"><span class="stub"><b>Download free</b></span></a>
+          <div class="acts-row"><a class="btn btn--primary dl pass" href="https://github.com/flectecy/deskliner/releases/latest" aria-label="Download Deskliner for Windows"><span class="stub"><b>Download free</b></span></a><button type="button" class="btn film-open" id="filmOpen"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Watch the film</button></div>
           <p class="small"><span id="dlmeta">For Windows 10 and 11</span>. Free for early pilots, no account and no ads.<span id="onboard" hidden></span></p>
         </div>
       </div>
@@ -204,6 +205,13 @@ fetch('https://api.github.com/repos/flectecy/deskliner/releases/latest').then(r=
   const m=document.getElementById('dlmeta');if(m)m.textContent='Version '+String(r.tag_name).replace(/^v/,'')+' for Windows, '+Math.round(a.size/1048576)+'\u00a0MB';const dv=document.getElementById('dlver');if(dv)dv.textContent=String(r.tag_name).replace(/^v/,'')+', '+Math.round(a.size/1048576)+'\u00a0MB';
   const d=new Date(r.published_at);
 }).catch(()=>{});
+/* the film: loads only when asked for, plays with sound in a dialog */
+(function(){const o=document.getElementById('filmOpen'),d=document.getElementById('film'),v=document.getElementById('filmVid');if(!o||!d||!v||!d.showModal)return;
+  o.onclick=()=>{d.showModal();window.__lenis&&window.__lenis.stop();try{v.currentTime=0}catch(_){ }v.play().catch(()=>{})};
+  const shut=()=>{if(d.open)d.close()};document.getElementById('filmX').onclick=shut;
+  d.addEventListener('click',e=>{if(e.target===d)shut()});
+  d.addEventListener('close',()=>{v.pause();window.__lenis&&window.__lenis.start();o.focus({preventScroll:true})});
+  v.addEventListener('ended',shut)})();
 /* the demo film plays only while on screen, and never under reduced motion */
 (function(){const v=document.getElementById('demoVid');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load()}v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v)})();
@@ -481,7 +489,7 @@ fetch('https://deskliner-license.rubenmartinsfijen.workers.dev/stats').then(r=>r
 (()=>{const h=document.getElementById('start'),sh=h&&h.querySelector('.shot'),inn=h&&h.querySelector('.container'),R=document.documentElement;
 if(!sh||!window.gsap||!window.ScrollTrigger)return;window.__dlMotion=1;gsap.registerPlugin(ScrollTrigger);
 const WIDE='(min-width: 60.0625rem) and (prefers-reduced-motion: no-preference)';
-if(window.Lenis&&matchMedia('(hover: hover) and (pointer: fine)').matches){const lenis=new Lenis({autoRaf:false,anchors:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+if(window.Lenis&&matchMedia('(hover: hover) and (pointer: fine)').matches){const lenis=new Lenis({autoRaf:false,anchors:true});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 function measure(){const cur=h.style.getPropertyValue('--e');h.style.setProperty('--e','0');const a=sh.getBoundingClientRect(),b=inn.getBoundingClientRect(),H=innerHeight-72;
   h.style.setProperty('--tx',(innerWidth/2-(a.left+a.width/2)).toFixed(1)+'px');h.style.setProperty('--ty',(H/2-((a.top-b.top)+a.height/2)).toFixed(1)+'px');
   h.style.setProperty('--s',Math.max(innerWidth/a.width,H/a.height).toFixed(4));if(cur)h.style.setProperty('--e',cur)}

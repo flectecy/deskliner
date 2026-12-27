@@ -4,64 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deskliner: fly through your to-do list</title>
-<meta name="description" content="A living desktop background for Windows where an airliner flies your focus sessions. Pick your minutes, take off, and land when the work is done. Free for early pilots.">
-<meta property="og:title" content="Deskliner: fly through your to-do list">
-<meta property="og:description" content="A living desktop background where an airliner flies your focus sessions. For Windows.">
-<meta property="og:image" content="https://flectecy.github.io/deskliner/og.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://flectecy.github.io/deskliner/"><meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://flectecy.github.io/deskliner/og.jpg">
+<meta name="description" content="A living desktop for Windows where an airliner flies your focus sessions. Pick your minutes, take off, and land when the work is done. Free for early pilots.">
+<meta name="theme-color" content="#050912"><meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://flectecy.github.io/deskliner/">
-<meta name="theme-color" content="#0b1220"><meta name="color-scheme" content="dark">
-<meta property="og:site_name" content="Deskliner"><meta name="twitter:title" content="Deskliner: fly through your to-do list"><meta name="twitter:description" content="A living desktop background where an airliner flies your focus sessions. For Windows.">
-<dialog class="film" id="film" aria-label="Deskliner, the film"><button type="button" class="film-x" id="filmX" aria-label="Close the film"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><video id="filmVid" controls playsinline preload="none" poster="film.jpg?v=10"><source src="film.mp4?v=10" type="video/mp4"></video></dialog>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Deskliner","operatingSystem":"Windows 10, Windows 11","applicationCategory":"ProductivityApplication","description":"A living desktop background where an airliner flies your focus sessions.","url":"https://flectecy.github.io/deskliner/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ruben Martins Fijen"}}</script>
+<meta property="og:site_name" content="Deskliner"><meta property="og:type" content="website"><meta property="og:url" content="https://flectecy.github.io/deskliner/">
+<meta property="og:title" content="Deskliner: fly through your to-do list">
+<meta property="og:description" content="A living desktop where an airliner flies your focus sessions. For Windows.">
+<meta property="og:image" content="https://flectecy.github.io/deskliner/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Deskliner: fly through your to-do list"><meta name="twitter:description" content="A living desktop where an airliner flies your focus sessions. For Windows."><meta name="twitter:image" content="https://flectecy.github.io/deskliner/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>/* the sky follows the visitor's clock: decide before the first paint so only one picture loads */
-(function(){var h=new Date().getHours(),k=h>=5&&h<7?'dawn':h>=7&&h<16?'day':h>=16&&h<18?'gold':h>=18&&h<20?'dusk':'night';document.documentElement.dataset.sky=k;
- var l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/webp';l.href=(k==='gold'?'hero':'hero-'+k)+'.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-<link rel="stylesheet" href="style.css?v=film1">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="app-cruise.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="tokens.css?v=20"><link rel="stylesheet" href="base.css?v=20"><link rel="stylesheet" href="vendor/lenis.css"><link rel="stylesheet" href="style.css?v=20">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Deskliner","operatingSystem":"Windows 10, Windows 11","applicationCategory":"ProductivityApplication","description":"A living desktop background where an airliner flies your focus sessions.","url":"https://flectecy.github.io/deskliner/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ruben Martins Fijen"}}</script>
 </head>
 <body>
+<a class="skip" href="#start">Skip to the page</a>
 <header class="top">
   <div class="container bar">
     <a class="brand" href="#start" id="brand" aria-label="Deskliner, back to the top"><span class="bico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg></span><span class="wm">Deskliner</span></a>
-    <nav aria-label="Main"><a href="#departures">Departures</a><a href="#how">How it works</a><a href="#sky">Try it</a><a href="#questions">Questions</a>
+    <nav aria-label="Main"><a href="#departures">Departures</a><a href="#how">How it works</a><a href="#logbook">Logbook</a><a href="#land">Try it</a><a href="#questions">Questions</a>
       <button type="button" class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z" fill="currentColor"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="w2" d="M17.8 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Cabin sound</span></button>
       <a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download</a></nav>
   </div>
-  <span class="trk" aria-hidden="true"><b></b><svg viewBox="0 0 24 24"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg></span>
+  <span class="trk" aria-hidden="true"><b></b></span>
 </header>
-
-<nav class="rail" id="rail" aria-label="Sections"><span class="rline"></span><span class="rfill"></span><svg class="rplane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg>
-  <a href="#start"><i></i>Start</a>
-  <a href="#departures"><i></i>Departures</a>
-  <a href="#how"><i></i>How it works</a>
-  <a href="#sky"><i></i>Try it</a>
-  <a href="#features"><i></i>Features</a>
-  <a href="#boarding"><i></i>Your pass</a>
-  <a href="#questions"><i></i>Questions</a>
-  <a href="#depart"><i></i>Download</a>
-</nav>
 
 <main>
   <section class="hero" id="start" aria-label="Deskliner">
     <div class="container">
       <div class="hero-text">
-        <h1><span class="w"><span>Fly</span></span> <span class="w"><span>through</span></span> <span class="w"><span>your</span></span> <span class="w"><span>to&#8209;do</span></span> <span class="w"><span>list.</span></span></h1>
-        <p class="lead">An airliner crosses your Windows desktop while you focus.</p>
-        <div class="acts">
-          <div class="acts-row"><a class="btn btn--primary dl pass" href="https://github.com/flectecy/deskliner/releases/latest" aria-label="Download Deskliner for Windows"><span class="stub"><b>Download free</b></span></a><button type="button" class="btn film-open" id="filmOpen"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Watch the film</button></div>
-          <p class="small"><span id="dlmeta">For Windows 10 and 11</span>. Free for early pilots, no account and no ads.<span id="onboard" hidden></span></p>
+        <h1><span class="w"><span>Fly</span></span> <span class="w"><span>through</span></span><br><span class="w"><span>your</span></span> <span class="w"><span>to-do</span></span> <span class="w"><span>list.</span></span></h1>
+        <div class="side">
+          <p class="lead">Can&rsquo;t get started? Pick a task and press Start. An airliner flies it across your Windows desktop, and lands when you are done.</p>
+          <div class="acts">
+            <div class="acts-row"><a class="btn btn--primary dl" href="https://github.com/flectecy/deskliner/releases/latest">Download free</a><button type="button" class="btn film-open" id="filmOpen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Watch the film</button></div>
+            <p class="small"><span id="dlmeta">For Windows 10 and 11</span>. No account, no ads.<span id="onboard" hidden></span></p>
+          </div>
         </div>
       </div>
-      <figure class="shot" data-slot="hero" data-kind="product" data-alt="The Deskliner desktop during a focus flight">
-        <picture><source srcset="app-cruise.webp" type="image/webp"><img src="app-cruise.jpg" width="1920" height="1080" alt="A Windows desktop running Deskliner: an airliner cruising over the clouds, 8 minutes of focus left, a music bar and the route from Amsterdam to Brussels" fetchpriority="high" decoding="async"></picture>
-      </figure>
+      <figure class="shot"><picture><source srcset="app-cruise.webp" type="image/webp"><img src="app-cruise.jpg" width="1920" height="1080" alt="A Windows desktop running Deskliner: an airliner cruising over the clouds, 8 minutes of focus left, a music bar and the route from Amsterdam to Brussels" fetchpriority="high" decoding="async"></picture></figure>
       <div class="flapboard" aria-hidden="true"><span class="fbp"></span><div class="fbh">Departures <span>Schiphol, EHAM</span></div><div class="fr"></div><div class="fr sel"></div></div>
     </div>
   </section>
@@ -70,81 +53,93 @@
     <div class="container dep">
       <div class="pin">
         <div class="head"><h2>Where will your focus take you?</h2>
-        <p class="lead">Every session is a real flight from Amsterdam. Pick your minutes.</p></div>
+        <p class="lead">Every session is a real route from Amsterdam. Pick your minutes.</p></div>
         <div class="focuspick" role="group" aria-label="Focus time"><span>I want to focus for</span>
-          <button type="button" class="chip" data-i="0">25 min</button><button type="button" class="chip" data-i="1" aria-pressed="true">45 min</button><button type="button" class="chip" data-i="2">1 hour</button><button type="button" class="chip" data-i="3">1.5 hours</button><button type="button" class="chip" data-i="4">2 hours</button></div>
+          <button type="button" class="chip" data-i="0" aria-pressed="false">25 min</button><button type="button" class="chip" data-i="1" aria-pressed="true">45 min</button><button type="button" class="chip" data-i="2" aria-pressed="false">1 hour</button><button type="button" class="chip" data-i="3" aria-pressed="false">1.5 hours</button><button type="button" class="chip" data-i="4" aria-pressed="false">2 hours</button></div>
       </div>
       <div>
-        <div class="board" aria-live="polite">
+        <div class="board">
           <div class="bh">Departures <span>Schiphol, EHAM</span></div>
           <div class="brow head"><span>Time</span><span>Flight</span><span>Destination</span><span>Focus</span><span>Status</span></div>
           <div id="rows"></div>
         </div>
         <div class="route">
           <div class="nd"><svg id="ndsvg" viewBox="-180 -180 360 360" role="img" aria-label="Navigation display showing the route from Amsterdam"></svg></div>
-          <div class="rinfo" aria-live="polite"><h3 id="rtitle">KS 381 to Paris</h3><p id="rtext"></p><a class="btn" id="boardBtn" href="#depart">Board this flight</a></div>
+          <div class="rinfo" aria-live="polite"><h3 id="rtitle">KS 381 to Paris</h3><p id="rtext"></p><a class="btn" id="boardBtn" href="#boarding">Get your boarding pass</a></div>
         </div>
       </div>
     </div>
   </section>
 
   <section id="how">
-    <div class="container reveal">
-      <div class="head"><h2>One focus session, one flight.</h2><p class="lead">It sits behind your windows like a wallpaper, there when you look.</p></div>
-      <ol class="steps">
-        <li><h3>Pick your minutes</h3><p>From 15 minutes to an hour, on a real route that fits.</p></li>
-        <li><h3>Press Start</h3><p>Or press <button type="button" class="kbd" id="tryKeys" title="Try it on this page">Ctrl+Alt+S</button> from any app. Try it here.</p></li>
-        <li><h3>Do your work</h3><p>A calm countdown, a humming cabin, now and then the captain.</p></li>
-        <li><h3>Touch down, take a break</h3><p>A landing grade in your logbook, then a short break.</p></li>
-      </ol>
-      <figure class="demo"><video id="demoVid" muted loop playsinline preload="none" poster="demo.jpg" aria-label="Deskliner flying one circuit: pushback, takeoff, climb, landing and back to the gate"><source src="demo.mp4" type="video/mp4"></video><figcaption>One flight, sped up. The real app, from gate to gate.</figcaption></figure>
+    <div class="container head"><h2>One focus session, one&nbsp;flight.</h2><p class="lead">Deskliner lives behind your windows, where your wallpaper is.<span class="flyhint"> Scroll to fly.</span></p></div>
+    <div class="flight" id="flight">
+      <div class="stage">
+        <div class="screen"><video muted playsinline preload="none" poster="flight.webp" aria-label="Deskliner flying one session: pushback, takeoff, climb, landing and back to the gate"></video>
+          <div class="docwin" aria-hidden="true"><div class="dbar"><i></i><i></i><i></i><span>Biology, chapter 4</span></div><div class="dpage"><b>How plants drink</b><p></p><p></p><p></p><p></p><p></p><p></p><p></p></div></div>
+        </div>
+        <ol class="legs">
+          <li><h3>Pick your minutes</h3><p>From 5 minutes to 3 hours, on a route that takes just as long.</p></li>
+          <li><h3>Press Start</h3><p>Or press <button type="button" class="kbd" id="tryKeys">Ctrl+Alt+S</button> in any app. Try it here.</p></li>
+          <li><h3>Do your work</h3><p>Your windows stay on top. The countdown is there when you look.</p></li>
+          <li><h3>Touch down</h3><p>A grade for your landing, a line in your logbook, then a break.</p></li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <section id="sky">
-    <div class="container reveal">
-      <div class="head"><h2>Land it yourself.</h2><p class="lead">This is Deskliner itself, running in your browser. Take the controls on final approach and go for a butter landing.</p></div>
-      <div class="sky" id="skyBox"><span class="tag" role="status">Live, the real app</span></div>
-      <div class="skies" role="group" aria-label="Choose the sky to land in">
-        <button type="button" class="chip" data-q="tod=1">Dawn</button><button type="button" class="chip" data-q="tod=2">Day</button><button type="button" class="chip" data-q="tod=3" aria-pressed="true">Golden hour</button><button type="button" class="chip" data-q="tod=4">Dusk</button><button type="button" class="chip" data-q="tod=5">Night</button><button type="button" class="chip" data-q="tod=2&amp;wx=rain">Rain</button><button type="button" class="chip" data-q="tod=2&amp;snow=1">Snow</button>
-      </div>
+    <div class="daysky" aria-hidden="true"><img data-k="dawn" src="hero-dawn.webp" alt="" loading="lazy" decoding="async"><img data-k="day" src="hero-day.webp" alt="" loading="lazy" decoding="async"><img data-k="gold" src="hero.webp" alt="" loading="lazy" decoding="async"><img data-k="dusk" src="hero-dusk.webp" alt="" loading="lazy" decoding="async"><img data-k="night" src="hero-night.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="container">
+      <div class="head"><h2>The sky keeps your&nbsp;time.</h2><p class="lead">Sunrise when you start early, stars when you work late. Drag through a day.</p></div>
+      <div class="hourbox"><output id="dayclock" for="hour">12:00</output><span id="dayname">Broad daylight</span>
+        <input type="range" id="hour" min="0" max="24" step="0.05" value="12" aria-label="Time of day"><div class="ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
     </div>
   </section>
 
-  <section id="features">
-    <div class="container stack">
-      <div class="pin">
-        <h2>More than a timer.</h2>
-        <p class="lead">A logbook, real airports, your music on board, landings with a grade.</p>
-        <ul class="also" aria-label="Also on board">
-          <li>Real airports, Amsterdam to New York</li><li>Your own airline</li><li>Cabin sound and captain&rsquo;s announcements</li><li>Daily goal</li><li>Checklist for each flight</li><li>Logbook backup</li>
-        </ul>
+  <section id="logbook">
+    <div class="container logs">
+      <div class="career">
+        <h2>Captain by <span id="capdate">February</span>.</h2>
+        <p class="lead">Every finished session adds hours to your logbook, and hours make rank. Set your pace.</p>
+        <div class="pace"><label for="perday">I focus <output id="perdayout" for="perday">1 hour</output> a day</label><input type="range" id="perday" min="15" max="180" step="15" value="60"></div>
+        <ol class="ranks" id="ranks">
+          <li data-h="0"><span class="epau" aria-hidden="true"><b></b></span><b>Cadet</b><span>Start</span><time></time></li>
+          <li data-h="2"><span class="epau" aria-hidden="true"><b></b><b></b></span><b>Second Officer</b><span>2 hours</span><time></time></li>
+          <li data-h="8"><span class="epau" aria-hidden="true"><b></b><b></b><b></b></span><b>First Officer</b><span>8 hours</span><time></time></li>
+          <li data-h="20"><span class="epau" aria-hidden="true"><b></b><b></b><b></b><i></i></span><b>Senior First Officer</b><span>20 hours</span><time></time></li>
+          <li data-h="40" class=cap><span class="epau" aria-hidden="true"><b></b><b></b><b></b><b></b></span><b>Captain</b><span>40 hours</span><time></time></li>
+          <li data-h="80"><span class="epau" aria-hidden="true"><b></b><b></b><b></b><b></b><i></i></span><b>Senior Captain</b><span>80 hours</span><time></time></li>
+        </ol>
       </div>
-      <div class="screens">
-        <figure><div class="shot" data-kind="product"><picture><source srcset="night.webp" type="image/webp"><img src="night.jpg" width="1920" height="1080" alt="Deskliner at night: an airliner cruising above the clouds under the moon, with a focus timer showing 23 minutes left" loading="lazy" decoding="async"></picture></div>
-          <figcaption><h3>A sky that follows your clock.</h3><p>Dawn, golden hour, night, rain or snow.</p></figcaption></figure>
-        <figure><div class="shot tall" data-kind="product"><picture><source srcset="logbook.webp" type="image/webp"><img src="logbook.jpg" width="740" height="1000" alt="The Deskliner logbook: rank Second Officer, a 7 day streak, 7 flights and a weekly chart of focus minutes" loading="lazy" decoding="async"></picture></div>
-          <figcaption><h3>A logbook that keeps you going.</h3><p>Ranks from Second Officer to Captain, streaks, badges and passport stamps.</p></figcaption></figure>
-        <figure><div class="shot wide" data-kind="product"><picture><source srcset="music.webp" type="image/webp"><img src="music.jpg" width="1200" height="500" alt="The Deskliner sound bar playing Cruise Altitude, with album cover, skip and pause buttons, a timeline and a search button" loading="lazy" decoding="async"></picture></div>
-          <figcaption><h3>Your music, on board.</h3><p>Spotify and most Windows players, in a sound bar on your desktop.</p></figcaption></figure>
-        <figure><div class="shot wide" data-kind="product"><picture><source srcset="landing.webp" type="image/webp"><img src="landing.jpg" width="800" height="420" alt="Flight completed card: Madrid to Amsterdam, 25 minutes of focus, 790 nautical miles, butter landing at minus 90 feet per minute" loading="lazy" decoding="async"></picture></div>
-          <figcaption><h3>Land it, or let it land.</h3><p>Every landing gets a grade. Fly them by hand, or switch on Simmer mode.</p></figcaption></figure>
+      <figure class="panel"><img src="log-panel.webp" width="864" height="1540" loading="lazy" decoding="async" alt="The logbook in Deskliner, filled with example flights: rank Captain with 49 hours, an 18 day streak, 46 flights and a chart of focus minutes per day"></figure>
+    </div>
+    <div class="container extras">
+      <figure class="x1"><img src="log-passport.webp" width="800" height="478" loading="lazy" decoding="async" alt="A passport page with eleven stamps, from Rome and Dublin to Brussels"><figcaption><h3>A stamp for every airport</h3><p>22 to collect, from Amsterdam to New York.</p></figcaption></figure>
+      <figure class="x2"><picture><source srcset="music.webp" type="image/webp"><img src="music.jpg" width="1200" height="500" loading="lazy" decoding="async" alt="The Deskliner sound bar playing a song, with album cover, skip and pause buttons, a timeline and a search button"></picture><figcaption><h3>Your music on board</h3><p>Control Spotify and most Windows players from your desktop.</p></figcaption></figure>
+      <figure class="x3"><picture><source srcset="landing.webp" type="image/webp"><img src="landing.jpg" width="800" height="420" loading="lazy" decoding="async" alt="Flight completed card: Madrid to Amsterdam, 25 minutes of focus, butter landing at minus 90 feet per minute"></picture><figcaption><h3>Every landing gets a grade</h3><p>Fly it by hand, or switch on Simmer mode and let it land.</p></figcaption></figure>
+      <p class="also">Also on board: your own airline and livery, cabin sound, captain&rsquo;s announcements, twelve badges, a daily goal and a checklist for each flight.</p>
+    </div>
+  </section>
+
+  <section id="land">
+    <div class="container">
+      <div class="head split"><h2>Now you land it.</h2><p class="lead">This is the real app, running in your browser. Take the controls on final approach and go for butter.</p></div>
+      <div class="game" id="gameBox"><span class="tag" role="status">Live, the real app</span></div>
+      <div class="skies" role="group" aria-label="Choose the sky to land in">
+        <button type="button" class="chip" data-q="tod=1" aria-pressed="false">Dawn</button><button type="button" class="chip" data-q="tod=2" aria-pressed="false">Day</button><button type="button" class="chip" data-q="tod=3" aria-pressed="false">Golden hour</button><button type="button" class="chip" data-q="tod=4" aria-pressed="true">Dusk</button><button type="button" class="chip" data-q="tod=5" aria-pressed="false">Night</button><button type="button" class="chip" data-q="tod=2&amp;wx=rain" aria-pressed="false">Rain</button><button type="button" class="chip" data-q="tod=2&amp;snow=1" aria-pressed="false">Snow</button>
       </div>
     </div>
   </section>
 
   <section id="boarding">
-    <div class="container reveal">
-      <div class="head"><h2>Print your boarding pass.</h2><p class="lead">Your name and your task, on a pass for your next flight.</p></div>
-      <div class="bpgen">
-        <form id="bpform" autocomplete="off" onsubmit="return false">
-          <label>Passenger name<input id="bpname" maxlength="22" placeholder="Your name…" autocomplete="name"></label>
-          <label>What you will work on<input id="bptask" maxlength="32" placeholder="Finish my essay…" autocomplete="off"></label>
-          <label>Focus flight<select id="bpfocus"><option value="0">25 min to Brussels</option><option value="1" selected>45 min to Paris</option><option value="2">1 hour to Copenhagen</option><option value="3">1.5 hours to Vienna</option><option value="4">2 hours to Madrid</option></select></label>
-          <div class="bpbtns"><button type="button" class="btn" id="bpsave">Save image</button><button type="button" class="btn" id="bpshare" hidden>Share</button></div>
-        </form>
-        <canvas id="bp" width="1200" height="520" role="img" aria-label="Your boarding pass"></canvas>
-      </div>
+    <div class="container">
+      <h2 class="visually-hidden">Make your boarding pass</h2>
+      <form id="bpform" autocomplete="off" onsubmit="return false">
+        <p class="say"><label for="bpname">I am</label> <input id="bpname" maxlength="22" placeholder="your name" autocomplete="given-name" size="10">, <br><label for="bptask">today I will</label> <input id="bptask" maxlength="32" placeholder="finish my essay" size="14"> <br><label for="bpfocus">and I leave for</label> <select id="bpfocus"><option value="0">Brussels, 25 min</option><option value="1" selected>Paris, 45 min</option><option value="2">Copenhagen, 1 hour</option><option value="3">Vienna, 1.5 hours</option><option value="4">Madrid, 2 hours</option></select></p>
+        <div class="bpbtns"><button type="button" class="btn" id="bpsave">Save boarding pass</button><button type="button" class="btn" id="bpshare" hidden>Share</button></div>
+      </form>
+      <canvas id="bp" width="1200" height="520" role="img" aria-label="Your boarding pass"></canvas>
     </div>
   </section>
 
@@ -153,418 +148,42 @@
       <h2>Questions before boarding.</h2>
       <div class="faq">
         <details><summary>Which computers does it run on?</summary><p>Windows 10 and 11. It works on one or more screens, and steps aside when you play a game or watch a video in full screen.</p></details>
-        <details><summary>Windows says it protected my PC. Is that safe?</summary><p>Windows shows this for new apps from small makers. Click More info, then Run anyway. The setup comes straight from the official Deskliner release page.</p></details>
-        <details><summary>Does it slow my PC down?</summary><p>It is built to stay light, and it steps aside for full-screen games and videos. Ultra graphics asks more from your graphics card, so it is off until you turn it on.</p></details>
-        <details><summary>How do I update?</summary><p>You don&rsquo;t have to look for updates. When a new version is out, Deskliner shows an Update now button, and updates itself in a few seconds. Your logbook stays.</p></details>
-        <details><summary>What does Deskliner send over the internet?</summary><p>Only what it needs. An anonymous code for your PC, so your license stays on that PC. If something breaks, a short technical report without names or files. And feedback, only when you send it yourself. No tracking and no ads.</p></details>
-        <details><summary>Is it really free?</summary><p>Yes, for everyone who installs it now. Later, new users may pay a small one-time price. If you already have it, you keep it free.</p></details>
-        <details><summary>How do I close it?</summary><p>Open the menu with Ctrl+Alt+D or the Menu button, and press Quit Deskliner at the bottom.</p></details>
-        <details><summary>I have an idea, or something does not work.</summary><p>Open the menu, go to Help and press Send feedback. Every message is read.</p></details>
+      <details><summary>Windows says it protected my PC. Is that safe?</summary><p>Windows shows this for new apps from small makers. Click More info, then Run anyway. The setup comes straight from the official Deskliner release page.</p></details>
+      <details><summary>Does it slow my PC down?</summary><p>It is built to stay light, and it steps aside for full-screen games and videos. Ultra graphics asks more from your graphics card, so it is off until you turn it on.</p></details>
+      <details><summary>How do I update?</summary><p>You don&rsquo;t have to look for updates. When a new version is out, Deskliner shows an Update now button, and updates itself in a few seconds. Your logbook stays.</p></details>
+      <details><summary>What does Deskliner send over the internet?</summary><p>Only what it needs. An anonymous code for your PC, so your license stays on that PC. If something breaks, a short technical report without names or files. And feedback, only when you send it yourself. No tracking and no ads.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes, for everyone who installs it now. Later, new users may pay a small one-time price. If you already have it, you keep it free.</p></details>
+      <details><summary>How do I close it?</summary><p>Open the menu with Ctrl+Alt+D or the Menu button, and press Quit Deskliner at the bottom.</p></details>
+      <details><summary>I have an idea, or something does not work.</summary><p>Open the menu, go to Help and press Send feedback. Every message is read.</p></details>
       </div>
     </div>
   </section>
 
-  <section id="depart" class="close">
+  <section id="depart">
     <div class="container depart">
+      <h2>Ready for departure?</h2>
       <div class="copy">
-        <h2>Ready for departure?</h2>
         <p class="lead">Free right now. Install it during this early period and it stays free on that PC, with every update.</p>
-        <div class="depact"><a class="btn btn--primary dl" href="https://github.com/flectecy/deskliner/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Windows</a>
+        <div class="depact"><a class="btn btn--primary dl" href="https://github.com/flectecy/deskliner/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Windows</a>
           <button type="button" class="sign" id="sign" aria-pressed="false"><span class="lamp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.4" fill="currentColor"/><path d="M8 22v-6.5a4 4 0 0 1 8 0V22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.5 16.5h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="10" y="14.8" width="4" height="3.4" rx="1" fill="currentColor"/></svg></span>Fasten seat belt</button></div>
-        <p class="new" id="whatsnew"><b>New in 1.7:</b> your music on board. Skip, pause and search Spotify from a sound bar on your desktop.</p>
-        <p class="dlnote">Version <span id="dlver">1.7.6, 110&nbsp;MB</span>, for Windows 10 and 11. Windows may say it protected your PC, because Deskliner is new. Click More info, then Run anyway.</p>
-      </div>
-      <div class="winbox">
-        <div class="win"><div class="pane" id="pane" role="slider" tabindex="0" aria-label="Window shade" aria-valuemin="0" aria-valuemax="100">
-          <div id="clouds" aria-hidden="true"></div>
-          <svg class="wing" viewBox="0 0 100 145" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--color-frame)"/><stop offset=".6" stop-color="var(--color-frame-2)"/><stop offset="1" stop-color="var(--color-muted)"/></linearGradient></defs>
-            <path d="M100 95 L20 104 L17 110 L100 146Z" fill="url(#wg)"/><path d="M100 126 L23 109 L17 110 L100 146Z" fill="var(--color-muted)" opacity=".45"/><path d="M20 104 L24.5 87 L28 87.6 L23.2 106Z" fill="var(--color-frame)"/><circle cx="26" cy="88.4" r="1.4" fill="var(--color-error)"/><circle class="strobe" cx="18.5" cy="108" r="3.6" fill="var(--color-cloud)"/></svg>
-          <div class="shade" id="shade"></div>
-        </div></div>
-        <p class="hint">Drag the shade, or tap the window</p>
+        <p class="dlnote">Version <span id="dlver">1.7.7, 110&nbsp;MB</span>, for Windows 10 and 11. Windows may say it protected your PC, because Deskliner is new. Click More info, then Run anyway.</p>
       </div>
     </div>
+    <div class="cabin"><div class="windows" id="windows"><div class="win"><div class="pane" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Window shade 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="97"><div class="vista"><div class="clouds"></div><svg class="wing" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e9aad"/></linearGradient></defs><path d="M250 196 L1000 214 L1000 300 L760 300 Z" fill="url(#wg)"/><path d="M250 196 L1000 246" stroke="#7d899c" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M250 197 L236 128 L252 126 L276 197 Z" fill="#f4ab3c"/></svg><i class="strobe"></i></div><div class="shade"></div></div></div><div class="win"><div class="pane" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Window shade 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="97"><div class="vista"><div class="clouds"></div><svg class="wing" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e9aad"/></linearGradient></defs><path d="M250 196 L1000 214 L1000 300 L760 300 Z" fill="url(#wg1)"/><path d="M250 196 L1000 246" stroke="#7d899c" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M250 197 L236 128 L252 126 L276 197 Z" fill="#f4ab3c"/></svg><i class="strobe"></i></div><div class="shade"></div></div></div><div class="win"><div class="pane" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Window shade 3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="97"><div class="vista"><div class="clouds"></div><svg class="wing" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e9aad"/></linearGradient></defs><path d="M250 196 L1000 214 L1000 300 L760 300 Z" fill="url(#wg2)"/><path d="M250 196 L1000 246" stroke="#7d899c" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M250 197 L236 128 L252 126 L276 197 Z" fill="#f4ab3c"/></svg><i class="strobe"></i></div><div class="shade"></div></div></div><div class="win"><div class="pane" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Window shade 4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="97"><div class="vista"><div class="clouds"></div><svg class="wing" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e9aad"/></linearGradient></defs><path d="M250 196 L1000 214 L1000 300 L760 300 Z" fill="url(#wg3)"/><path d="M250 196 L1000 246" stroke="#7d899c" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M250 197 L236 128 L252 126 L276 197 Z" fill="#f4ab3c"/></svg><i class="strobe"></i></div><div class="shade"></div></div></div><div class="win"><div class="pane" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Window shade 5" aria-valuemin="0" aria-valuemax="100" aria-valuenow="97"><div class="vista"><div class="clouds"></div><svg class="wing" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e9aad"/></linearGradient></defs><path d="M250 196 L1000 214 L1000 300 L760 300 Z" fill="url(#wg4)"/><path d="M250 196 L1000 246" stroke="#7d899c" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M250 197 L236 128 L252 126 L276 197 Z" fill="#f4ab3c"/></svg><i class="strobe"></i></div><div class="shade"></div></div></div><div class="win"><div class="pane" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Window shade 6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="97"><div class="vista"><div class="clouds"></div><svg class="wing" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e9aad"/></linearGradient></defs><path d="M250 196 L1000 214 L1000 300 L760 300 Z" fill="url(#wg5)"/><path d="M250 196 L1000 246" stroke="#7d899c" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M250 197 L236 128 L252 126 L276 197 Z" fill="#f4ab3c"/></svg><i class="strobe"></i></div><div class="shade"></div></div></div></div></div>
   </section>
 </main>
 
 <footer>
   <div class="container">
-    <div>
-      <p class="sig">Have a good flight, and see you on the ground.</p>
-      <p>Ruben Martins Fijen, maker of Deskliner. All airlines are fictional. Questions or ideas? In Deskliner, open Menu, Help and press Send feedback. Every message is read.</p>
-    </div>
+    <p><b>Have a good flight.</b> Deskliner is made by Ruben Martins Fijen. All airlines are fictional. Ideas or questions? In the app, open Menu, Help and press Send feedback. Every message is read.</p>
     <ul aria-label="Links"><li><a href="https://github.com/flectecy/deskliner">GitHub</a></li><li><a href="https://github.com/flectecy/deskliner/blob/main/LICENSE">License</a></li><li><a href="privacy.html">Privacy</a></li></ul>
   </div>
 </footer>
 
-<script>
-/* point every Download link straight at the newest setup file */
-fetch('https://api.github.com/repos/flectecy/deskliner/releases/latest').then(r=>r.ok?r.json():null).then(r=>{
-  if(!r)return;const a=(r.assets||[]).find(x=>/^Deskliner-Setup-.*\.exe$/i.test(x.name));if(!a)return;
-  document.querySelectorAll('a.dl').forEach(l=>l.href=a.browser_download_url);
-  const m=document.getElementById('dlmeta');if(m)m.textContent='Version '+String(r.tag_name).replace(/^v/,'')+' for Windows, '+Math.round(a.size/1048576)+'\u00a0MB';const dv=document.getElementById('dlver');if(dv)dv.textContent=String(r.tag_name).replace(/^v/,'')+', '+Math.round(a.size/1048576)+'\u00a0MB';
-  const d=new Date(r.published_at);
-}).catch(()=>{});
-/* the film: loads only when asked for, plays with sound in a dialog */
-(function(){const o=document.getElementById('filmOpen'),d=document.getElementById('film'),v=document.getElementById('filmVid');if(!o||!d||!v||!d.showModal)return;
-  o.onclick=()=>{d.showModal();window.__lenis&&window.__lenis.stop();try{v.currentTime=0}catch(_){ }v.play().catch(()=>{})};
-  const shut=()=>{if(d.open)d.close()};document.getElementById('filmX').onclick=shut;
-  d.addEventListener('click',e=>{if(e.target===d)shut()});
-  d.addEventListener('close',()=>{v.pause();window.__lenis&&window.__lenis.start();o.focus({preventScroll:true})});
-  v.addEventListener('ended',shut)})();
-/* the demo film plays only while on screen, and never under reduced motion */
-(function(){const v=document.getElementById('demoVid');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load()}v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v)})();
-/* land it yourself: start the live app only while it is on screen, and stop it when it scrolls away */
-(function(){const box=document.getElementById('skyBox');if(!box)return;let q='tod=3',fr=null,vis=false;
-  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function load(){if(calm||!vis)return;if(fr)fr.remove();fr=document.createElement('iframe');fr.title='Land Deskliner yourself, a small game';fr.loading='lazy';
-    fr.src='live/land.html?v=1&'+q;fr.onload=()=>setTimeout(()=>fr&&fr.classList.add('on'),250);box.append(fr)}
-  function stop(){if(fr){fr.remove();fr=null}}
-  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;vis?(!fr&&load()):stop()}),{threshold:.15}).observe(box);
-  document.querySelectorAll('.skies button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.skies button').forEach(x=>x.setAttribute('aria-pressed',x===b));q=b.dataset.q;load()});
-  if(calm){box.querySelector('.tag').textContent='Animation is off because your device asks for less motion.'}
-})();
+<dialog class="film" id="film" aria-label="Deskliner, the film"><button type="button" class="film-x" id="filmX" aria-label="Close the film"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><video id="filmVid" controls playsinline preload="none" poster="film.jpg?v=10"><source src="film.mp4?v=10" type="video/mp4"></video></dialog>
 
-/* ---- the page is a flight ---- */
-(function(){const t=document.querySelector('.top .trk');if(!t)return;let q=0;
-  const up=()=>{q=0;const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);t.style.setProperty('--p',(Math.min(1,Math.max(0,p))*100).toFixed(2)+'%')};
-  addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(up)}},{passive:true});up()})();
-/* ---- the hero sky follows the visitor's clock, like the app ---- */
-(function(){const h=new Date().getHours(),m=new Date().getMinutes();
-  const k=h>=5&&h<7?'dawn':h>=7&&h<16?'day':h>=16&&h<18?'':h>=18&&h<20?'dusk':'night';
-  const names={dawn:'dawn',day:'daylight','':'golden hour',dusk:'dusk',night:'night'};
-  const w=document.getElementById('when');if(w){w.hidden=false;w.textContent='The sky shows '+names[k]+', because it is '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+' where you are. Your desktop sky does the same.'}
-})();
-/* ---- the boarding pass tilts toward the pointer ---- */
-(function(){const p=document.querySelector('.hero .pass');if(!p||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover)').matches)return;
-  p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    p.style.transform='perspective(700px) rotateY('+((x-.5)*10).toFixed(2)+'deg) rotateX('+((.5-y)*10).toFixed(2)+'deg) translateY(-3px)';
-    p.style.setProperty('--hx',(x*100)+'%');p.style.setProperty('--hy',(y*100)+'%');p.style.setProperty('--hs',(x*100)+'%')});
-  p.addEventListener('pointerleave',()=>{p.style.transform=''})})();
-/* ---- departures board with split-flap letters; the routes are the app's own ---- */
-(function(){const rows=document.getElementById('rows');if(!rows)return;
-  const F=[['KS 214','BRUSSELS','24 MIN'],['KS 381','PARIS','42 MIN'],['KS 507','COPENHAGEN','59 MIN'],['KS 662','VIENNA','1H 22'],['KS 845','MADRID','1H 58']];
-  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 :';
-  const W=[5,6,10,6,8];
-  function cells(n){const d=document.createElement('span');d.className='fl';for(let i=0;i<n;i++)d.append(document.createElement('i'));return d}
-  const R=F.map(()=>{const r=document.createElement('div');r.className='brow';W.forEach(n=>r.append(cells(n)));rows.append(r);return r});
-  function setText(fl,txt,delay){const cs=[...fl.children],t=txt.toUpperCase().padEnd(cs.length).slice(0,cs.length);
-    cs.forEach((c,i)=>{if(c.textContent===t[i])return;if(calm){c.textContent=t[i];return}
-      let n=3+Math.floor(Math.random()*5);const step=()=>{c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');
-        c.textContent=n>0?CH[Math.floor(Math.random()*CH.length)]:t[i];window.Cabin&&Cabin.click();if(n-->0)setTimeout(step,70)};setTimeout(step,delay+i*28)})}
-  const hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-  function show(sel){const now=Date.now();
-    F.forEach((f,j)=>{const r=R[j],dep=new Date(now+(2+(j-sel)*7)*60000);r.classList.toggle('sel',j===sel);
-      const st=j===sel?'BOARDING':(j<sel?'DEPARTED':'ON TIME');
-      [hm(dep),f[0],f[1],f[2],st].forEach((v,k)=>setText(r.children[k],v,j*120))});document.dispatchEvent(new CustomEvent('dsk:sel',{detail:sel}))}
-  const bs=[...document.querySelectorAll('.focuspick button')];
-  bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));show(+b.dataset.i)});
-  let started=false;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;show(1);o.disconnect()}}),{threshold:.3}).observe(rows);
-})();
-
-/* ---- shared: the five routes of the board ---- */
-const DSK=[
-  {fl:'KS 214',city:'Brussels',code:'BRU',lat:50.901,lon:4.484,focus:'24 MIN',words:'24 minute'},
-  {fl:'KS 381',city:'Paris',code:'CDG',lat:49.0097,lon:2.5479,focus:'42 MIN',words:'42 minute'},
-  {fl:'KS 507',city:'Copenhagen',code:'CPH',lat:55.618,lon:12.656,focus:'59 MIN',words:'59 minute'},
-  {fl:'KS 662',city:'Vienna',code:'VIE',lat:48.110,lon:16.570,focus:'1H 22',words:'1 hour 22 minute'},
-  {fl:'KS 845',city:'Madrid',code:'MAD',lat:40.472,lon:-3.561,focus:'1H 58',words:'1 hour 58 minute'}];
-const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PLANE_D='M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z';
-function toast(msg){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.append(t)}
-  t.textContent=msg;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),arguments[1]||4200)}
-
-/* ---- navigation display: the compass turns to your route ---- */
-(function(){const svg=document.getElementById('ndsvg');if(!svg)return;
-  const NS='http://www.w3.org/2000/svg',el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e};
-  const A=[52.3086,4.7639],rad=Math.PI/180,R=150,RANGES=[160,320,640,1280];
-  const flat=(la,lo)=>({x:(lo-A[1])*Math.cos(A[0]*rad)*60,y:(la-A[0])*60});
-  function gc(la,lo){const p1=A[0]*rad,p2=la*rad,dl=(lo-A[1])*rad;
-    const d=2*Math.asin(Math.sqrt(Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2))*3440.065;
-    const b=(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))/rad+360)%360;return{d,b}}
-  const W='#eef2f7',G='#3ee06b',C='#29d3f0',Y='#ffd23c';
-  el('circle',{r:R,fill:'none',stroke:W,'stroke-width':1.6,opacity:.9},svg);
-  el('circle',{r:R/2,fill:'none',stroke:W,'stroke-width':1,opacity:.35,'stroke-dasharray':'3 5'},svg);
-  const rot=el('g',{class:'rot'},svg);
-  for(let a=0;a<360;a+=5){const big=a%10===0,s=Math.sin(a*rad),c=-Math.cos(a*rad),r2=R-(big?11:6);
-    el('line',{x1:s*R,y1:c*R,x2:s*r2,y2:c*r2,stroke:W,'stroke-width':big?1.6:1},rot);
-    if(a%30===0){const t=el('text',{transform:'rotate('+a+') translate(0 -'+(R-25)+')','text-anchor':'middle','dominant-baseline':'middle',fill:W,'font-size':a%90===0?17:14,'font-weight':600},rot);t.textContent=a/10}}
-  const rte=el('line',{class:'rte',x1:0,y1:0,x2:0,y2:0,stroke:G,'stroke-width':2.6,'stroke-linecap':'round',pathLength:1},rot);
-  const aps=DSK.map(d=>{const g=el('g',{class:'ap'},rot);
-    el('path',{d:'M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z',fill:'none',stroke:C,'stroke-width':1.4},g);
-    const lab=el('g',{class:'lab'},g);const t=el('text',{x:9,y:-7,fill:C,'font-size':13,'font-weight':600},lab);t.textContent=d.code;return{g,lab,t,v:flat(d.lat,d.lon),gc:gc(d.lat,d.lon)}});
-  el('path',{d:'M0 -15V17M-15 0H15M-6 12H6',stroke:Y,'stroke-width':3.4,'stroke-linecap':'round',fill:'none'},svg);
-  el('line',{x1:0,y1:-R+1,x2:0,y2:-R-16,stroke:Y,'stroke-width':3.2,'stroke-linecap':'round'},svg);
-  const txt=(x,y,s,f,a)=>{const t=el('text',Object.assign({x,y,fill:f,'font-size':s,'font-weight':600},a||{}),svg);return t};
-  const trk=txt(-174,-158,15,G),gs=txt(-174,-140,13,W);gs.textContent='GS 448  TAS 462';
-  const dcode=txt(174,-158,16,W,{'text-anchor':'end'}),ddist=txt(174,-140,14,W,{'text-anchor':'end'});
-  txt(-174,170,14,W).textContent='FROM EHAM';
-  const rlab=txt(-R/2*.72,R/2*.72+4,12,C,{'text-anchor':'middle'});
-  const rangeTxt=txt(174,170,13,C,{'text-anchor':'end'});
-  let cur=null,first=true;
-  function show(i){const ap=aps[i],d=DSK[i];
-    let hd=(Math.atan2(ap.v.x,ap.v.y)/rad+360)%360;cur=cur===null?hd:cur+(((hd-cur)%360+540)%360-180);
-    const range=RANGES.find(r=>ap.gc.d*1.18<=r)||1280,k=R/range;
-    rot.style.transform='rotate('+(-cur)+'deg)';
-    aps.forEach(a=>{a.g.style.transform='translate('+(a.v.x*k).toFixed(1)+'px,'+(-a.v.y*k).toFixed(1)+'px)';a.g.style.opacity=a.gc.d<=range*1.02&&(a===ap||a.gc.d>range*.12)?1:0;
-      a.lab.style.transform='rotate('+cur+'deg)';a.t.setAttribute('fill',a===ap?W:C)});
-    rte.classList.remove('draw');rte.setAttribute('x2',(ap.v.x*k).toFixed(1));rte.setAttribute('y2',(-ap.v.y*k).toFixed(1));
-    if(first&&CALM){rte.style.strokeDashoffset=0}
-    requestAnimationFrame(()=>requestAnimationFrame(()=>rte.classList.add('draw')));first=false;
-    const tr=Math.round(ap.gc.b),dn=Math.round(ap.gc.d);
-    trk.textContent='TRK '+String(tr).padStart(3,'0')+'°';dcode.textContent=d.code;ddist.textContent=dn+' NM';rlab.textContent=range/2;rangeTxt.textContent='RANGE '+range;
-    const h=document.getElementById('rtitle'),p=document.getElementById('rtext');
-    if(h)h.textContent=d.fl+' to '+d.city;
-    if(p)p.textContent=dn+' nautical miles from Amsterdam on a track of '+tr+' degrees. In Deskliner that is a '+d.words+' focus flight: you work, the aircraft flies it.'}
-  document.addEventListener('dsk:sel',e=>show(e.detail));show(1)})();
-
-/* ---- boarding pass maker ---- */
-(function(){const cv=document.getElementById('bp');if(!cv||!cv.getContext)return;const x=cv.getContext('2d');
-  const nameI=document.getElementById('bpname'),taskI=document.getElementById('bptask'),sel=document.getElementById('bpfocus');
-  const W=1200,H=520,X=870,D='"Bodoni Moda",Georgia,serif',B='Geist,"Segoe UI",sans-serif',INK='#1b2333',MUT='#6b7383',GOLD='#e7962a',P=new Path2D(PLANE_D);
-  const hash=s=>[...s].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,2166136261);
-  const sp=v=>{if('letterSpacing' in x)x.letterSpacing=v};
-  function rr(px,py,w,h,r){x.beginPath();x.roundRect?x.roundRect(px,py,w,h,r):x.rect(px,py,w,h)}
-  function plane(px,py,s,col){x.save();x.translate(px,py);x.scale(s/24,s/24);x.translate(-12,-12);x.fillStyle=col;x.fill(P);x.restore()}
-  function t(s,px,py,font,col,al,ls,mw){x.font=font;x.fillStyle=col;x.textAlign=al||'left';sp(ls||'0px');mw?x.fillText(s,px,py,mw):x.fillText(s,px,py);sp('0px')}
-  function draw(){const j=+sel.value,f=DSK[j];
-    const name=(nameI.value.trim()||'Pilot').toUpperCase(),task=taskI.value.trim()||'Deep work';
-    const h=hash(name+'|'+task+'|'+j),seat=(1+h%28)+'ABCDEF'[(h>>>5)%6],gate='DEF'[(h>>>9)%3]+(1+(h>>>11)%9);
-    const bt=new Date(Date.now()+5*60000),btime=String(bt.getHours()).padStart(2,'0')+':'+String(bt.getMinutes()).padStart(2,'0');
-    x.clearRect(0,0,W,H);
-    rr(0,0,W,H,34);x.fillStyle='#f6f1e7';x.fill();
-    x.save();rr(0,0,W,H,34);x.clip();x.fillStyle='#ece4d3';x.fillRect(0,0,X,104);
-    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f9bd5c');g.addColorStop(1,'#ee9f2a');x.fillStyle=g;x.fillRect(X,0,W-X,H);x.restore();
-    x.save();x.globalCompositeOperation='destination-out';[0,H].forEach(y=>{x.beginPath();x.arc(X,y,20,0,7);x.fill()});x.restore();
-    x.save();x.setLineDash([10,9]);x.strokeStyle='rgba(70,52,20,.35)';x.lineWidth=3;x.beginPath();x.moveTo(X,30);x.lineTo(X,H-30);x.stroke();x.restore();
-    plane(70,52,38,GOLD);t('DESKLINER',100,64,'400 32px '+D,INK,'left','4px');t('BOARDING PASS',X-48,62,'500 17px '+B,MUT,'right','4px');
-    t('AMS',56,252,'400 132px '+D,INK);t('AMSTERDAM',60,288,'500 18px '+B,MUT,'left','3px');
-    t(f.code,X-56,252,'400 132px '+D,INK,'right');t(f.city.toUpperCase(),X-60,288,'500 18px '+B,MUT,'right','3px');
-    x.font='400 132px '+D;const l1=56+x.measureText('AMS').width+24,l2=X-56-x.measureText(f.code).width-24;x.save();x.setLineDash([3,9]);x.lineCap='round';x.strokeStyle='rgba(27,35,51,.35)';x.lineWidth=3;x.beginPath();x.moveTo(l1,205);x.lineTo(l2,205);x.stroke();x.restore();
-    x.fillStyle='#f6f1e7';x.fillRect(X/2-34,180,68,50);plane(X/2,205,58,GOLD);
-    [['PASSENGER',60,name,330],['FLIGHT',420,f.fl],['BOARDING',570,btime],['SEAT',730,seat]].forEach(([l,px,v,mw])=>{t(l,px,344,'500 15px '+B,MUT,'left','2.5px');t(v,px,384,'400 36px '+D,INK,'left','0px',mw)});
-    t('TODAY I WILL',60,432,'500 15px '+B,MUT,'left','2.5px');t(task,60,478,'400 40px '+D,INK,'left','0px',X-120);
-    const sx=X+42,dk='#1c1303',dm='rgba(28,19,3,.66)';
-    t('FOCUS FLIGHT',sx,78,'500 15px '+B,dm,'left','3px');t(f.focus,sx,160,'400 74px '+D,dk,'left','0px',W-sx-36);
-    x.font='400 32px '+D;const aw=x.measureText('AMS').width;t('AMS',sx,222,'400 32px '+D,dk);plane(sx+aw+22,211,26,dk);t(f.code,sx+aw+44,222,'400 32px '+D,dk);
-    t('GATE '+gate+'    SEAT '+seat,sx,264,'500 19px '+B,dk,'left','1.5px');
-    let r=h||1;x.fillStyle=dk;for(let bx=sx;bx<W-42;){r=(Math.imul(r,1103515245)+12345)>>>0;const w=2*(1+(r>>>16)%3);if((r>>>9)&1)x.fillRect(bx,298,Math.min(w,W-42-bx),120);bx+=w+3}
-    t('flectecy.github.io/deskliner',sx,468,'500 17px '+B,dm);
-    cv.setAttribute('aria-label','Boarding pass for '+name+', flight '+f.fl+' from Amsterdam to '+f.city+', '+f.focus.toLowerCase()+' of focus, mission: '+task);
-    if(!CALM){cv.classList.add('pop');clearTimeout(draw.k);draw.k=setTimeout(()=>cv.classList.remove('pop'),180)}}
-  const save=document.getElementById('bpsave'),share=document.getElementById('bpshare');
-  const blob=()=>new Promise(res=>cv.toBlob(res,'image/png'));
-  save.onclick=async()=>{const b=await blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='deskliner-boarding-pass.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Saved. Your boarding pass is in your downloads.')};
-  try{if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){share.hidden=false;
-    share.onclick=async()=>{const b=await blob();try{await navigator.share({files:[new File([b],'deskliner-boarding-pass.png',{type:'image/png'})],title:'My Deskliner boarding pass',text:'Cleared for focus. https://flectecy.github.io/deskliner/'})}catch(e){}}}}catch(e){}
-  [nameI,taskI].forEach(i=>i.addEventListener('input',draw));sel.addEventListener('change',draw);
-  document.addEventListener('dsk:sel',e=>{sel.value=e.detail;draw()});
-  draw();(document.fonts?Promise.all([document.fonts.load('400 40px "Bodoni Moda"'),document.fonts.load('500 18px Geist')]):Promise.resolve()).then(draw,draw)})();
-
-/* ---- cabin window: clouds pass by, and the shade can be dragged ---- */
-(function(){const pane=document.getElementById('pane'),shade=document.getElementById('shade'),cl=document.getElementById('clouds');if(!pane)return;
-  const hr=new Date().getHours();pane.classList.add('t-'+(hr>=5&&hr<7?'dawn':hr>=7&&hr<16?'day':hr>=16&&hr<18?'gold':hr>=18&&hr<20?'dusk':'night'));
-  for(let i=0;i<8;i++){const c=document.createElement('i');c.className='cloud';const near=i%3===0,w=near?170+Math.random()*90:70+Math.random()*90,dur=near?5+Math.random()*3:9+Math.random()*8;
-    c.style.cssText='width:'+w+'px;height:'+(w*.42)+'px;top:'+(8+Math.random()*62)+'%;animation-duration:'+dur+'s;animation-delay:-'+(Math.random()*dur)+'s;opacity:'+(near?.95:.7);cl.append(c)}
-  /* the shade: one smooth motion, stopped the moment you grab it; a tap opens or closes it */
-  const MIN=.07,MAX=.96;let s=CALM?MIN:.62,raf=0,touched=false;
-  const set=v=>{s=Math.min(MAX,Math.max(MIN,v));pane.style.setProperty('--s',s.toFixed(4));pane.setAttribute('aria-valuenow',Math.round(s*100));
-    pane.setAttribute('aria-valuetext',s<=MIN+.01?'Shade open':s>=MAX-.01?'Shade closed':Math.round(s*100)+' percent closed')};set(s);
-  const stopGlide=()=>{cancelAnimationFrame(raf);raf=0};
-  function glide(to,ms){stopGlide();if(CALM){set(to);return}const from=s,t0=performance.now(),d=ms||900;
-    const step=now=>{const u=Math.min(1,(now-t0)/d),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;set(from+(to-from)*e);raf=u<1?requestAnimationFrame(step):0};raf=requestAnimationFrame(step)}
-  let y0=null,s0=0,moved=false;
-  pane.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();stopGlide();touched=true;y0=e.clientY;s0=s;moved=false;try{pane.setPointerCapture(e.pointerId)}catch(_){}});
-  pane.addEventListener('pointermove',e=>{if(y0===null)return;const dy=e.clientY-y0;if(Math.abs(dy)>3)moved=true;if(moved)set(s0+dy/pane.clientHeight)});
-  const end=e=>{if(y0===null)return;y0=null;if(!moved&&e.type==='pointerup')glide(s>.5?MIN:MAX,700)};
-  pane.addEventListener('pointerup',end);pane.addEventListener('pointercancel',end);pane.addEventListener('lostpointercapture',()=>{y0=null});
-  pane.addEventListener('keydown',e=>{const m={ArrowUp:-.1,ArrowDown:.1,PageUp:-.3,PageDown:.3}[e.key];touched=true;
-    if(m!==undefined){e.preventDefault();stopGlide();set(s+m)}else if(e.key==='Home'){e.preventDefault();glide(MIN)}else if(e.key==='End'){e.preventDefault();glide(MAX)}
-    else if(e.key==='Enter'||e.key===' '){e.preventDefault();glide(s>.5?MIN:MAX,700)}});
-  if(!CALM)new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){o.disconnect();setTimeout(()=>{if(!touched&&s>.3)glide(MIN,1400)},450)}}),{threshold:.6}).observe(pane);
-  const sign=document.getElementById('sign');
-  sign.onclick=()=>{const on=sign.getAttribute('aria-pressed')!=='true';sign.setAttribute('aria-pressed',on);window.Cabin&&Cabin.ding();
-    if(on){touched=true;glide(MIN,1100);toast('Cabin crew, prepare for departure. Window shades up, please.')}else toast('Seat belt sign off. You are free to move about the cabin.')}})();
-
-/* ---- Ctrl+Alt+S, the app's takeoff shortcut, works on this page too ---- */
-(function(){const P=new Path2D(PLANE_D);let busy=false;
-  function takeoff(){window.Cabin&&Cabin.whoosh();toast('Cleared for takeoff. In the app, Ctrl+Alt+S starts a focus flight from any window.');if(busy||CALM)return;busy=true;
-    const c=document.createElement('canvas');c.className='fly';c.setAttribute('aria-hidden','true');document.body.append(c);
-    const Wd=innerWidth,Hd=innerHeight,d=Math.min(2,devicePixelRatio||1);c.width=Wd*d;c.height=Hd*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);
-    const P0=[-80,Hd*.9],P1=[Wd*.55,Hd*.88],P2=[Wd+120,Hd*.04],T=3200,LIFE=1700,t0=performance.now(),tr=[],S=Math.max(3,Math.min(5,Wd/360));
-    const bz=(t,i)=>(1-t)*(1-t)*P0[i]+2*(1-t)*t*P1[i]+t*t*P2[i],dz=(t,i)=>2*(1-t)*(P1[i]-P0[i])+2*t*(P2[i]-P1[i]);
-    function f(now){const u=Math.min(1,(now-t0)/T),t=u*(.3+.7*u);x.clearRect(0,0,Wd,Hd);
-      if(u<1){const px=bz(t,0),py=bz(t,1),an=Math.atan2(dz(t,1),dz(t,0)),ca=Math.cos(an),sa=Math.sin(an);
-        if(t>.12)for(const k of[-1,1])tr.push({x:px-ca*10*S-sa*3.2*S*k,y:py-sa*10*S+ca*3.2*S*k,k,t:now});
-        x.save();x.translate(px,py);x.rotate(an);x.scale(S,S);x.translate(-12,-12);x.shadowColor='rgba(244,171,60,.7)';x.shadowBlur=14;x.fillStyle='#ffd08a';x.fill(P);x.restore()}
-      x.lineCap='round';for(const k of[-1,1]){const L=tr.filter(p=>p.k===k&&now-p.t<LIFE);for(let i=1;i<L.length;i++){const age=(now-L[i].t)/LIFE;
-        x.strokeStyle='rgba(255,255,255,'+(.7*(1-age)).toFixed(3)+')';x.lineWidth=2+age*10;x.beginPath();x.moveTo(L[i-1].x,L[i-1].y);x.lineTo(L[i].x,L[i].y);x.stroke()}}
-      if(u<1||tr.some(p=>now-p.t<LIFE))requestAnimationFrame(f);else{c.remove();busy=false}}
-    requestAnimationFrame(f)}
-  addEventListener('keydown',e=>{if(e.ctrlKey&&e.altKey&&(e.code==='KeyS'||String(e.key).toLowerCase()==='s')){e.preventDefault();takeoff()}});
-  const b=document.getElementById('tryKeys');if(b)b.onclick=takeoff})();
-
-
-/* ---- cabin sound: off until the visitor turns it on ---- */
-window.Cabin=(function(){let ac=null,on=false,bus=null,hum=null,last=0,clickBuf=null;
-  function ctx(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
-    if(!ac){ac=new AC();bus=ac.createGain();bus.connect(ac.destination);
-      clickBuf=ac.createBuffer(1,Math.floor(ac.sampleRate*.014),ac.sampleRate);const d=clickBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
-    if(ac.state==='suspended')ac.resume();return ac}
-  function noise(sec){const b=ac.createBuffer(1,Math.floor(ac.sampleRate*sec),ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
-  function filt(type,f,q){const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;if(q)n.Q.value=q;return n}
-  function start(){const src=ac.createBufferSource();src.buffer=noise(4);src.loop=true;const g=ac.createGain();g.gain.value=0;
-    const low=filt('lowpass',330,.6),low2=filt('lowpass',330,.6),lg=ac.createGain();lg.gain.value=1;
-    const air=filt('bandpass',2600,.7),ag=ac.createGain();ag.gain.value=.018;
-    src.connect(low).connect(low2).connect(lg).connect(g);src.connect(air).connect(ag).connect(g);g.connect(bus);src.start();
-    g.gain.linearRampToValueAtTime(.42,ac.currentTime+2);hum={src,g}}
-  function stop(){if(!hum)return;const h=hum;hum=null;h.g.gain.cancelScheduledValues(ac.currentTime);h.g.gain.setValueAtTime(h.g.gain.value,ac.currentTime);h.g.gain.linearRampToValueAtTime(0,ac.currentTime+.7);setTimeout(()=>h.src.stop(),800)}
-  return{get on(){return on},
-    toggle(){if(!ctx())return false;on=!on;on?start():stop();return on},
-    click(){if(!on||!ac)return;const t=ac.currentTime;if(t-last<.022)return;last=t;const s=ac.createBufferSource();s.buffer=clickBuf;s.playbackRate.value=.8+Math.random()*.5;
-      const g=ac.createGain();g.gain.value=.09;s.connect(filt('highpass',1400)).connect(g).connect(bus);s.start()},
-    ding(){if(!ctx())return;const t=ac.currentTime;[[1318.5,.2],[2637,.035],[3956,.012]].forEach(([f,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.connect(g).connect(bus);o.start(t);o.stop(t+2.5)})},
-    whoosh(){if(!on||!ac)return;const t=ac.currentTime,s=ac.createBufferSource();s.buffer=noise(3.4);const bp=filt('bandpass',180,1.1);
-      bp.frequency.setValueAtTime(180,t);bp.frequency.exponentialRampToValueAtTime(1500,t+3.2);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+1.1);g.gain.linearRampToValueAtTime(0,t+3.3);
-      s.connect(bp).connect(g).connect(bus);s.start(t)}}})();
-(function(){const b=document.getElementById('snd');if(!b)return;b.onclick=()=>{const on=Cabin.toggle();b.setAttribute('aria-pressed',on);
-  toast(on?'Cabin sound on. The departures board clicks, and Ctrl+Alt+S sounds like a takeoff.':'Cabin sound off.')}})();
-
-/* ---- the route down the left side follows the scroll ---- */
-(function(){const rail=document.getElementById('rail');if(!rail)return;const as=[...rail.querySelectorAll('a')],secs=as.map(a=>document.querySelector(a.getAttribute('href')));let q=0;
-  function up(){q=0;if(getComputedStyle(rail).display==='none')return;
-    const cy=as.map(a=>a.offsetTop+a.offsetHeight/2),top=secs.map(s=>s.getBoundingClientRect().top+scrollY),ref=scrollY+innerHeight*.45,end=scrollY>=document.documentElement.scrollHeight-innerHeight-4;
-    let i=0;for(let k=0;k<top.length;k++)if(top[k]<=ref)i=k;let f=0;
-    if(end){i=top.length-1}else if(i<top.length-1)f=Math.min(1,Math.max(0,(ref-top[i])/(top[i+1]-top[i])));
-    const y=i<cy.length-1?cy[i]+(cy[i+1]-cy[i])*f:cy[i];rail.style.setProperty('--y',y+'px');rail.style.setProperty('--f',Math.max(0,y-6)+'px');
-    as.forEach((a,k)=>{a.classList.toggle('on',k===i);a.classList.toggle('past',k<i);k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
-  addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);up()})();
-
-/* ---- downloads say what happens next; Board this flight goes to the download ---- */
-(function(){let cur=1;document.addEventListener('dsk:sel',e=>cur=e.detail);
-  const bb=document.getElementById('boardBtn');if(bb)bb.addEventListener('click',()=>{const d=DSK[cur];setTimeout(()=>toast('Last call for '+d.fl+' to '+d.city+'. Download Deskliner to fly it.'),500)});
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a.dl'))toast('Your download has started. If Windows warns you, click More info, then Run anyway.',8000)})})();
-
-
-/* ---- logo: takes off once when the page opens, and again on every hover ---- */
-(function(){const b=document.getElementById('brand');if(!b||CALM)return;let busy=false;
-  const go=()=>{if(busy)return;busy=true;b.classList.remove('go');void b.offsetWidth;b.classList.add('go');setTimeout(()=>{b.classList.remove('go');busy=false},1300)};
-  b.addEventListener('pointerenter',go);b.addEventListener('focus',go)})();
-
-/* one soft reveal per section */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* ---- on a phone: Deskliner is for Windows, so send the link to the PC instead ---- */
-(function(){const ua=navigator.userAgent;
-  const phone=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua));if(!phone)return;
-  document.documentElement.classList.add('phone');
-  const url=location.origin+location.pathname;
-  const hb=document.querySelector('.hero .pass .stub b');if(hb)hb.textContent='Send to PC';
-  const db=document.querySelector('.depact a.dl');if(db&&db.lastChild&&db.lastChild.nodeType===3)db.lastChild.textContent='Send the link to my PC';
-  const nb=document.querySelector('header nav a.dl');if(nb)nb.textContent='Get it';
-  document.querySelectorAll('a.dl').forEach(a=>a.setAttribute('aria-label','Deskliner is for Windows. Send the download link to your PC'));
-  document.addEventListener('click',async e=>{const a=e.target.closest&&e.target.closest('a.dl');if(!a)return;
-    e.preventDefault();e.stopPropagation();
-    if(navigator.share){try{await navigator.share({title:'Deskliner',text:'Deskliner turns your Windows desktop into a living sky for focus sessions. Open this on your PC to download it.',url});return}catch(err){if(err&&err.name==='AbortError')return}}
-    try{await navigator.clipboard.writeText(url);toast('Deskliner runs on Windows. The link is copied, so open it on your PC to download.',7000)}
-    catch(_){toast('Deskliner runs on Windows. Open '+url.replace(/^https?:\/\//,'')+' on your PC to download.',8000)}},true);
-})();
-
-/* how many pilots fly Deskliner, shown only once it is a real crowd */
-fetch('https://deskliner-license.rubenmartinsfijen.workers.dev/stats').then(r=>r.ok?r.json():null).then(j=>{
-  const n=j&&+j.pilots,el=document.getElementById('onboard');if(!el||!(n>=50))return;
-  el.textContent=' '+n.toLocaleString('en-US')+' pilots on board so far.';el.hidden=false}).catch(()=>{});
-
-/* the side route appears once you leave the first screen, so the first view stays calm */
-(function(){const r=document.getElementById('rail');if(!r)return;let on=null;
-  const f=()=>{const v=scrollY>innerHeight*(document.documentElement.classList.contains('pin')?1.6:.55);if(v!==on){on=v;r.classList.toggle('show',v)}};addEventListener('scroll',f,{passive:true});f()})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
-<script>/* motion: GSAP + ScrollTrigger + Lenis when the CDN loads, the plain boarding scroll below when it does not */
-(()=>{const h=document.getElementById('start'),sh=h&&h.querySelector('.shot'),inn=h&&h.querySelector('.container'),R=document.documentElement;
-if(!sh||!window.gsap||!window.ScrollTrigger)return;window.__dlMotion=1;gsap.registerPlugin(ScrollTrigger);
-const WIDE='(min-width: 60.0625rem) and (prefers-reduced-motion: no-preference)';
-if(window.Lenis&&matchMedia('(hover: hover) and (pointer: fine)').matches){const lenis=new Lenis({autoRaf:false,anchors:true});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
-function measure(){const cur=h.style.getPropertyValue('--e');h.style.setProperty('--e','0');const a=sh.getBoundingClientRect(),b=inn.getBoundingClientRect(),H=innerHeight-72;
-  h.style.setProperty('--tx',(innerWidth/2-(a.left+a.width/2)).toFixed(1)+'px');h.style.setProperty('--ty',(H/2-((a.top-b.top)+a.height/2)).toFixed(1)+'px');
-  h.style.setProperty('--s',Math.max(innerWidth/a.width,H/a.height).toFixed(4));if(cur)h.style.setProperty('--e',cur)}
-const mm=gsap.matchMedia();
-mm.add('(prefers-reduced-motion: no-preference)',()=>{gsap.timeline({defaults:{ease:'expo.out'}})
-  .from('.hero .shot picture',{scale:1.06,autoAlpha:0,duration:1.4},.15)});
-mm.add(WIDE,()=>{R.classList.add('pin','gs');const M={},h1=h.querySelector('h1'),fb=h.querySelector('.flapboard'),fbh=fb.querySelector('.fbh'),fbp=fb.querySelector('.fbp'),dep=document.getElementById('departures'),brd=dep&&dep.querySelector('.board');
-  /* the headline flips over letter by letter into split-flap tiles, the tiles rattle into the first departure, then the little board docks into the real one */
-  const N=15,pad=s=>(s+' '.repeat(N)).slice(0,N),SRC=['FLY THROUGH','YOUR TO-DO LIST'].map(pad),DST=['KS 381  PARIS','42 MIN BOARDING'].map(pad),CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  const words=[...h1.querySelectorAll('.w > span')];words.forEach(s=>{s.dataset.t=s.innerHTML;s.innerHTML=[...s.textContent].map(c=>'<span class="ch">'+c+'</span>').join('')});const chars=h1.querySelectorAll('.ch');
-  const tiles=[];fb.querySelectorAll('.fr').forEach((row,r)=>{for(let c=0;c<N;c++){const el=document.createElement('i');row.append(el);tiles.push({el,s:SRC[r][c],d:DST[r][c],o:c*.032+r*.09,k:r*N+c,cur:null})}});const tileEls=tiles.map(t=>t.el);
-  const set=(t,ch)=>{if(ch===t.cur)return;t.cur=ch;t.el.textContent=ch===' '?'':ch;t.el.className=t.el.className==='fa'?'fb':'fa'};
-  const paint=p=>{const u=(p-.52)/.32;for(const t of tiles){const l=(u-t.o)/.42;set(t,l<=0?t.s:l>=1?t.d:CH[(Math.imul(t.k+1,2654435761)+Math.floor(l*7)*97>>>0)%36])}};
-  tiles.forEach(t=>{t.cur=t.s;t.el.textContent=t.s===' '?'':t.s});
-  const off=el=>{let x=0,y=0;while(el){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x,y}};
-  const m=()=>{const a=h1.getBoundingClientRect(),b=inn.getBoundingClientRect(),bw=fb.offsetWidth||1,bh=fb.offsetHeight||1;
-    M.bx=(a.left+a.width/2)-(b.left+b.width/2);M.by=(a.top+a.height/2)-(b.top+b.height/2);M.bs=Math.min(1,a.width/bw);
-    if(brd){const bo=off(brd),S=off(dep).y-innerHeight*.25,cx=b.left+b.width/2,cy=72+(innerHeight-72)/2;M.ds=brd.offsetWidth/bw;M.dx=(bo.x+brd.offsetWidth/2)-cx;M.dy=(bo.y-S+bh*M.ds/2)-cy}};
-  m();ScrollTrigger.addEventListener('refreshInit',m);
-  gsap.timeline({defaults:{ease:'power2.inOut'},onUpdate(){paint(this.progress())},scrollTrigger:{trigger:h,start:'top top+=72',end:()=>'+='+Math.round(innerHeight*1.5),scrub:1,invalidateOnRefresh:true}})
-    .addLabel('clear',0).addLabel('set',.16).addLabel('move',.34).addLabel('flip',.52).addLabel('hold',.88)
-    .to(sh,{scale:.94,x:48,autoAlpha:0,transformOrigin:'50% 50%',duration:.2,ease:'power2.in'},'clear')
-    .to('.hero .lead, .hero .acts',{y:-12,autoAlpha:0,duration:.14},'clear')
-    .fromTo(fb,{autoAlpha:0,x:()=>M.bx,y:()=>M.by,scale:()=>M.bs},{autoAlpha:1,duration:.06,ease:'none'},'set')
-    .to(chars,{rotationX:90,autoAlpha:0,transformOrigin:'50% 55%',duration:.05,stagger:.005,ease:'power1.in'},'set')
-    .fromTo(tileEls,{rotationX:-90,autoAlpha:0},{rotationX:0,autoAlpha:1,transformOrigin:'50% 50%',duration:.05,stagger:.004,ease:'power1.out'},'set+=.03')
-    .fromTo(fbp,{autoAlpha:0},{autoAlpha:1,duration:.1,ease:'none'},'move-=.04')
-    .to(fb,{x:0,y:0,scale:1,duration:.2,ease:'expo.out'},'move')
-    .fromTo(fbh,{autoAlpha:0,y:6},{autoAlpha:1,y:0,duration:.1,ease:'power2.out'},'flip-=.04')
-    .to({},{duration:.12},'hold');
-  if(brd&&dep.querySelectorAll('#rows .brow').length>1){
-    /* the landing: the little board becomes the real one. Its panel stretches to the board, its 30 tiles fly into the 30 cells of the gold row
-       (KS 381 to Flight, PARIS to Destination, 42 MIN to Focus, BOARDING to Status), the other flights flip in around it, then the real board takes over */
-    const rows=[...dep.querySelectorAll('#rows .brow')],selR=rows[1],MAP=[];
-    for(let c=0;c<6;c++)MAP.push([1,c]);MAP.push([2,8],[2,9]);for(let c=0;c<5;c++)MAP.push([2,c]);MAP.push([2,5],[2,6]);
-    for(let c=0;c<6;c++)MAP.push([3,c]);MAP.push([2,7]);for(let c=0;c<8;c++)MAP.push([4,c]);
-    const cellOf=k=>selR.children[MAP[k][0]].children[MAP[k][1]],selMain=MAP.map((_,k)=>cellOf(k)),selTime=[...selR.children[0].children];
-    const others=rows.filter(r=>r!==selR).flatMap(r=>[...r.querySelectorAll('.fl i')]),labels=[...brd.querySelectorAll('.brow.head span'),brd.querySelector('.bh')];
-    /* targets are measured right after ScrollTrigger has placed its start and end, with the same ruler: where each cell will be on screen at the end */
-    const D={};let ST=null;const md=()=>{if(!ST)return;const S=ST.end,dr=dep.getBoundingClientRect(),sc=(dr.width/dep.offsetWidth)||1,dTop=dr.top+scrollY,dcx=dr.left+dr.width/2;
-      const docY=el=>{let y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y};
-      const pos=el=>{const r=el.getBoundingClientRect();return{x:dcx+(r.left+r.width/2-dcx)/sc,y:docY(el)+el.offsetHeight/2-S}};
-      const b=inn.getBoundingClientRect(),fw=fb.offsetWidth,fh=fb.offsetHeight,fx=b.left+b.width/2-fw/2,fy=72+(innerHeight-72)/2-fh/2;
-      const inFb=el=>{let x=0,y=0;while(el&&el!==fb){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x,y}};
-      tiles.forEach((t,k)=>{const c=cellOf(k),p=pos(c),o=inFb(t.el);t.dx=p.x-(fx+o.x+t.el.offsetWidth/2);t.dy=p.y-(fy+o.y+t.el.offsetHeight/2);t.sx=c.offsetWidth/t.el.offsetWidth;t.sy=c.offsetHeight/t.el.offsetHeight});
-      const p=pos(brd);D.px=p.x-(fx+fw/2);D.py=p.y-(fy+fh/2);D.sx=brd.offsetWidth/fw;D.sy=brd.offsetHeight/fh};
-    const dt=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:dep,start:'top bottom',end:'top 25%',scrub:1,
-        onRefresh:self=>{ST=self;md();self.animation.invalidate().progress(self.progress)},onLeave:()=>{selR.classList.remove('arrive');requestAnimationFrame(()=>selR.classList.add('arrive'))},onEnterBack:()=>selR.classList.remove('arrive')}})
-      .set(brd,{autoAlpha:0},0)
-      .fromTo(fbh,{rotationX:0},{rotationX:-90,transformOrigin:'50% 0%',duration:.14,immediateRender:false},.06)
-      .fromTo(fbp,{x:0,y:0,scaleX:1,scaleY:1},{x:()=>D.px,y:()=>D.py,scaleX:()=>D.sx,scaleY:()=>D.sy,duration:.62,immediateRender:false},0)
-      .fromTo(tileEls,{x:0,y:0,scaleX:1,scaleY:1},{x:i=>tiles[i].dx,y:i=>tiles[i].dy,scaleX:i=>tiles[i].sx,scaleY:i=>tiles[i].sy,duration:.52,stagger:.006,ease:'power3.inOut',immediateRender:false},.06)
-      .set([...others,...labels,...selTime,...selMain],{autoAlpha:0},.66)
-      .set(brd,{autoAlpha:1},.66).set(fbp,{display:'none'},.66)
-      .fromTo(labels,{autoAlpha:0,y:4},{autoAlpha:1,y:0,duration:.1,immediateRender:false},.68)
-      .fromTo([...selTime,...others],{rotationX:-90,autoAlpha:0},{rotationX:0,autoAlpha:1,duration:.06,stagger:.0016,ease:'power1.out',immediateRender:false},.7)
-      .set(selMain,{autoAlpha:1},.97).set(tileEls,{autoAlpha:0},.97)
-      .to({},{duration:.03},.97);
-    ST=dt.scrollTrigger;md();dt.invalidate();
-    /* the targets are where the cells sit when the scroll ends; while the page still travels, the board rides along with it (margin, since GSAP owns the transform) so the tiles land on moving cells */
-    let lastDk=0;dt.eventCallback('onUpdate',()=>{const q=gsap.utils.clamp(0,1,(dt.progress()-.45)/.3),w=q*q*(3-2*q),dk=Math.round(((ST?ST.end:0)-scrollY)*w);if(dk!==lastDk){lastDk=dk;fb.style.marginTop=dk+'px'}});
-    window.__dlDock=[brd,fbp,...others,...labels,...selTime,...selMain]}
-  gsap.fromTo('#departures',{scale:.92},{scale:1,ease:'none',transformOrigin:'50% 0%',scrollTrigger:{trigger:'#departures',start:'top bottom',end:'top 55%',scrub:true}});
-  return()=>{R.classList.remove('pin','gs');ScrollTrigger.removeEventListener('refreshInit',m);words.forEach(s=>{s.innerHTML=s.dataset.t});fb.querySelectorAll('.fr').forEach(r=>r.textContent='');fb.style.marginTop='';gsap.set([sh,h1,fb,fbh,fbp,...(window.__dlDock||[])],{clearProps:'all'})}})})();</script>
-<script>/* the plain boarding scroll: only when GSAP did not load */
-if(!window.__dlMotion)/* the boarding scroll: pins the hero and flies into the desktop; off on small screens and with reduced motion */
-(()=>{const h=document.getElementById('start'),sh=h&&h.querySelector('.shot'),inn=h&&h.querySelector('.container'),R=document.documentElement;if(!sh)return;
-const mq=matchMedia('(min-width: 60.0625rem) and (prefers-reduced-motion: no-preference)');let q=0;
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function measure(){h.style.setProperty('--e','0');const a=sh.getBoundingClientRect(),b=inn.getBoundingClientRect(),top=72,H=innerHeight-top;
-  h.style.setProperty('--tx',(innerWidth/2-(a.left+a.width/2))+'px');h.style.setProperty('--ty',(top+H/2-(top+(a.top-b.top)+a.height/2))+'px');
-  h.style.setProperty('--s',Math.max(innerWidth/a.width,H/a.height).toFixed(4));up()}
-function up(){q=0;if(!R.classList.contains('pin'))return;const p=Math.min(1,Math.max(0,(72-h.getBoundingClientRect().top)/(innerHeight*.5)));h.style.setProperty('--e',ease(p).toFixed(4))}
-function mode(){R.classList.toggle('pin',mq.matches);if(mq.matches)measure();else['--e','--tx','--ty','--s'].forEach(k=>h.style.removeProperty(k))}
-addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',()=>{if(mq.matches)measure()});
-mq.addEventListener('change',mode);mode()})();</script>
+<script src="site.js?v=20" defer></script>
+<script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script>
+<script src="motion.js?v=20" defer></script>
 </body>
 </html>

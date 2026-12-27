@@ -4,7 +4,7 @@ The locked system. Every Hallmark run reads this first and pages share it. Chang
 
 ## System
 - Genre: editorial
-- Shape of the first page: Feature Stack (hero Counter, slab nav, letter-close footer)
+- Shape of the home page (27 Dec 2026): headline over the rising desktop, departures board, a flight you fly by scrolling, a full-width day of sky, the logbook career, the landing game, one gold room with the boarding pass, questions, a row of cabin windows. Space separates sections, not hairlines.
 - Theme: custom (vibe: "Specimen type on the Deskliner navy and gold"); the brand colours are fixed, the type comes from Specimen
 - Axes: dark/high-contrast-serif/warm · posture: restrained
 
@@ -23,10 +23,10 @@ The spacing scale, the type scale, the easings and the durations are the scaffol
 
 Project rules:
 - Navy and gold are the brand and never change; a new page uses these tokens, not a dealt theme's palette.
-- Bodoni Moda 400 only, `"opsz" 72` on h1 and h2; Geist for body and labels; Geist Mono only on the split-flap board.
-- Gold goes on actions, step numerals, the board's selected row and the progress line; never on body text.
+- Bodoni Moda 400 only, for h1, h2 and the boarding pass sentence, `"opsz" 40`; never for small headings, its hairlines vanish. Geist for everything else, h3 at 500; Geist Mono only on the split-flap tiles. Fonts and libraries are self-hosted (`fonts/`, `vendor/`): the privacy page promises it.
+- Gold goes on actions, sliders, the board's selected row, the progress line and the Captain date; never on body text. The boarding pass section is the one gold surface of the page. There is only one.
 - The instruments (departures board, navigation display, sky frame) sit on `--color-screen`, a deeper navy.
-- Product pictures print in true colour. The boarding pass keeps its cream ticket and gold stub.
+- Product pictures print in true colour. The boarding pass is a cream ticket with a navy stub, on gold.
 
 ## Controls
 - Primary: gold fill, dark gold text · pill · 48px
@@ -34,9 +34,12 @@ Project rules:
 - Chips and toggles: pills, the pressed one fills ink
 
 ## Motion
-- The one scroll moment (GSAP ScrollTrigger + Lenis, desktop only): the desktop capture slides away and the text fades; the headline flips over letter by letter like split-flap cards and the tiles of a small departures board flip open in the same wave; the board moves to the centre and its letters rattle from FLY THROUGH / YOUR TO-DO LIST to KS 381 PARIS / 42 MIN BOARDING (the selected flight of the real board, second row in gold); as the departures section slides up, the small board becomes the real board: its header folds away, its panel stretches to the size of the real board, and its 30 tiles fly one by one into the cells of the gold row (riding along with the sheet in the last stretch so they land exactly); then the other flights, the column labels and the clock flip in around them and the selected row lights up once. One board from start to finish, never two. The desktop capture leaves quietly: it shrinks a little and fades. Calm on purpose: one board, the only things that fly are its own tiles. Off below 60rem and under reduced motion, with a plain CSS fallback when the CDN does not load. No other scroll effects.
+- The one scroll moment (GSAP ScrollTrigger + Lenis, desktop only): the desktop capture slides away and the text fades; the headline flips over letter by letter like split-flap cards and the tiles of a small departures board flip open in the same wave; the board moves to the centre and its letters rattle from FLY THROUGH / YOUR TO-DO LIST to KS 381 PARIS / 42 MIN BOARDING (the selected flight of the real board, second row in gold); as the departures section slides up, the small board becomes the real board: its header folds away, its panel stretches to the size of the real board, and its 30 tiles fly one by one into the cells of the gold row (riding along with the sheet in the last stretch so they land exactly); then the other flights, the column labels and the clock flip in around them and the selected row lights up once. One board from start to finish, never two. The desktop capture leaves quietly: it shrinks a little and fades. Calm on purpose: one board, the only things that fly are its own tiles. Off below 60rem and under reduced motion. Without the libraries the page simply scrolls.
 - Character: calm; only state moves (the split-flap letters, the compass turn, the window shade, clouds in the window). One reveal at most; under reduced motion everything ends at once.
-- How it works carries one demo film (demo.mp4, 33 s, gate to gate, fictional Kestrel Atlantic livery, never a real airline): plays muted in a loop only while on screen, poster only under reduced motion.
+- How it works (`#flight`): scrolling flies flight.mp4 (19.8 s, a keyframe every 6 frames so it can seek) from gate to gate, with four legs filling under it. During Do your work a document window opens over the sky: it shows that Deskliner lives behind your windows, and it hides the time jump in the film. Fictional Kestrel Atlantic livery, never a real airline. On small screens the film loops; under reduced motion it is a still.
+- The sky: five pictures of the same takeoff, blended by one 24-hour slider that starts at the visitor's own time. The hours match the app.
+- The logbook: the ranks and hours are the app's own (Captain at 40 h). If RANKS changes in the app, change `data-h` in index.html.
+- The cabin windows share one sky and one wing; each shade is a slider you can drag or tap.
 - The promo film (film.mp4, 33 s, with music) opens from Watch the film in the hero, in a dialog, with sound. It loads only on that click; Esc, the close button or a click outside closes and pauses it.
 - Try it is a game, not a second film: live/land.html runs the real app's landing practice. The visitor takes the controls on final with Pull up / Push down (or the arrow keys) and gets a grade, a score out of 100 and a Fly again button. Watching is the film's job, doing is this section's job.
 

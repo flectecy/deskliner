@@ -1,3 +1,6 @@
+@font-face { font-family: "Bodoni Moda"; src: url("fonts/bodoni-moda.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
@@ -14,7 +17,7 @@
   --color-accent: oklch(79% 0.15 70); --color-accent-ink: oklch(20% 0.045 70); --color-focus: oklch(81% 0.18 72);
   --font-display: "Bodoni Moda", ui-serif, Georgia, serif; --font-body: "Geist", "Segoe UI", system-ui, sans-serif; --font-outlier: "Geist Mono", ui-monospace, monospace;
   --radius-card: 14px; --radius-input: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
-  --tracking-display: -0.015em; --display-weight: 400; --display-optical: 72;
+  --tracking-display: -0.015em; --display-weight: 400; --display-optical: 40;
   /* brand surfaces for the instruments and the cabin window, all derived from the navy and the amber */
   --color-screen-ink: oklch(95.5% 0.008 262); --color-screen-muted: oklch(70% 0.022 262);
   --color-screen: oklch(11% 0.025 262); --color-screen-2: oklch(17% 0.028 262); --color-flap: oklch(21% 0.025 262); --color-flap-2: oklch(14% 0.022 262);

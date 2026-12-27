@@ -10,12 +10,12 @@
 <meta property="og:site_name" content="Deskliner"><meta property="og:type" content="website"><meta property="og:url" content="https://flectecy.github.io/deskliner/">
 <meta property="og:title" content="Deskliner: fly through your to-do list">
 <meta property="og:description" content="A living desktop where an airliner flies your focus sessions. For Windows.">
-<meta property="og:image" content="https://flectecy.github.io/deskliner/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Deskliner: fly through your to-do list"><meta name="twitter:description" content="A living desktop where an airliner flies your focus sessions. For Windows."><meta name="twitter:image" content="https://flectecy.github.io/deskliner/og.jpg">
+<meta property="og:image" content="https://flectecy.github.io/deskliner/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Deskliner: fly through your to-do list"><meta name="twitter:description" content="A living desktop where an airliner flies your focus sessions. For Windows."><meta name="twitter:image" content="https://flectecy.github.io/deskliner/og.jpg?v=2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="app-cruise.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="tokens.css?v=20"><link rel="stylesheet" href="base.css?v=20"><link rel="stylesheet" href="vendor/lenis.css"><link rel="stylesheet" href="style.css?v=20">
+<link rel="preload" href="cruise.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="tokens.css?v=21"><link rel="stylesheet" href="base.css?v=21"><link rel="stylesheet" href="vendor/lenis.css"><link rel="stylesheet" href="style.css?v=21">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Deskliner","operatingSystem":"Windows 10, Windows 11","applicationCategory":"ProductivityApplication","description":"A living desktop background where an airliner flies your focus sessions.","url":"https://flectecy.github.io/deskliner/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ruben Martins Fijen"}}</script>
 </head>
@@ -44,7 +44,7 @@
           </div>
         </div>
       </div>
-      <figure class="shot"><picture><source srcset="app-cruise.webp" type="image/webp"><img src="app-cruise.jpg" width="1920" height="1080" alt="A Windows desktop running Deskliner: an airliner cruising over the clouds, 8 minutes of focus left, a music bar and the route from Amsterdam to Brussels" fetchpriority="high" decoding="async"></picture></figure>
+      <figure class="shot"><img src="cruise.webp" width="1600" height="900" alt="A Windows desktop running Deskliner: an airliner cruising above the clouds, 12 minutes of focus left, on the way from Amsterdam to Brussels" fetchpriority="high" decoding="async"><video id="heroVid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
       <div class="flapboard" aria-hidden="true"><span class="fbp"></span><div class="fbh">Departures <span>Schiphol, EHAM</span></div><div class="fr"></div><div class="fr sel"></div></div>
     </div>
   </section>
@@ -66,6 +66,7 @@
         <div class="route">
           <div class="nd"><svg id="ndsvg" viewBox="-180 -180 360 360" role="img" aria-label="Navigation display showing the route from Amsterdam"></svg></div>
           <div class="rinfo" aria-live="polite"><h3 id="rtitle">KS 381 to Paris</h3><p id="rtext"></p><a class="btn" id="boardBtn" href="#boarding">Get your boarding pass</a></div>
+          <dl class="facts" aria-live="off"><div><dt>Distance</dt><dd><b id="fnm">215</b> nm</dd></div><div><dt>Track</dt><dd><b id="ftrk">204</b>&deg;</dd></div><div><dt>Focus</dt><dd><b id="ffoc">42</b></dd></div></dl>
         </div>
       </div>
     </div>
@@ -114,10 +115,13 @@
       </div>
       <figure class="panel"><img src="log-panel.webp" width="864" height="1540" loading="lazy" decoding="async" alt="The logbook in Deskliner, filled with example flights: rank Captain with 49 hours, an 18 day streak, 46 flights and a chart of focus minutes per day"></figure>
     </div>
+    <div class="container pass">
+      <div class="head split"><h2>Land there once, keep the stamp.</h2><p class="lead">22 airports, from Groningen to New York. Your first landing at each one goes in your passport. <span id="stampnote">Tap an airport to try it.</span></p></div>
+      <ul class="passport" id="passport" aria-label="Passport stamps"><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Amsterdam"><b>EHAM</b><span>Amsterdam</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Brussels"><b>EBBR</b><span>Brussels</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Dusseldorf"><b>EDDL</b><span>Dusseldorf</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Maastricht"><b>EHBK</b><span>Maastricht</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp London"><b>EGLL</b><span>London</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Frankfurt"><b>EDDF</b><span>Frankfurt</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Paris"><b>LFPG</b><span>Paris</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Hamburg"><b>EDDH</b><span>Hamburg</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Manchester"><b>EGCC</b><span>Manchester</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Copenhagen"><b>EKCH</b><span>Copenhagen</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Zurich"><b>LSZH</b><span>Zurich</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Edinburgh"><b>EGPH</b><span>Edinburgh</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Vienna"><b>LOWW</b><span>Vienna</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Barcelona"><b>LEBL</b><span>Barcelona</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Rome"><b>LIRF</b><span>Rome</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Madrid"><b>LEMD</b><span>Madrid</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Porto"><b>LPPR</b><span>Porto</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Lisbon"><b>LPPT</b><span>Lisbon</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp New York"><b>KJFK</b><span>New York</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Eindhoven"><b>EHEH</b><span>Eindhoven</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Antwerp"><b>EBAW</b><span>Antwerp</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Groningen"><b>EHGG</b><span>Groningen</span><time></time></button></li></ul>
+    </div>
     <div class="container extras">
-      <figure class="x1"><img src="log-passport.webp" width="800" height="478" loading="lazy" decoding="async" alt="A passport page with eleven stamps, from Rome and Dublin to Brussels"><figcaption><h3>A stamp for every airport</h3><p>22 to collect, from Amsterdam to New York.</p></figcaption></figure>
-      <figure class="x2"><picture><source srcset="music.webp" type="image/webp"><img src="music.jpg" width="1200" height="500" loading="lazy" decoding="async" alt="The Deskliner sound bar playing a song, with album cover, skip and pause buttons, a timeline and a search button"></picture><figcaption><h3>Your music on board</h3><p>Control Spotify and most Windows players from your desktop.</p></figcaption></figure>
-      <figure class="x3"><picture><source srcset="landing.webp" type="image/webp"><img src="landing.jpg" width="800" height="420" loading="lazy" decoding="async" alt="Flight completed card: Madrid to Amsterdam, 25 minutes of focus, butter landing at minus 90 feet per minute"></picture><figcaption><h3>Every landing gets a grade</h3><p>Fly it by hand, or switch on Simmer mode and let it land.</p></figcaption></figure>
+      <figure><div class="crop"><picture><source srcset="music.webp" type="image/webp"><img src="music.jpg" width="1200" height="500" loading="lazy" decoding="async" alt="The Deskliner sound bar playing a song, with album cover, skip and pause buttons, a timeline and a search button"></picture></div><figcaption><h3>Your music on board</h3><p>Control Spotify and most Windows players from your desktop.</p></figcaption></figure>
+      <figure><div class="crop"><picture><source srcset="landing.webp" type="image/webp"><img src="landing.jpg" width="800" height="420" loading="lazy" decoding="async" alt="Flight completed card: Madrid to Amsterdam, 25 minutes of focus, butter landing at minus 90 feet per minute"></picture></div><figcaption><h3>Every landing gets a grade</h3><p>Fly it by hand, or switch on Simmer mode and let it land.</p></figcaption></figure>
       <p class="also">Also on board: your own airline and livery, cabin sound, captain&rsquo;s announcements, twelve badges, a daily goal and a checklist for each flight.</p>
     </div>
   </section>
@@ -182,7 +186,7 @@
 
 <dialog class="film" id="film" aria-label="Deskliner, the film"><button type="button" class="film-x" id="filmX" aria-label="Close the film"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><video id="filmVid" controls playsinline preload="none" poster="film.jpg?v=10"><source src="film.mp4?v=10" type="video/mp4"></video></dialog>
 
-<script src="site.js?v=20" defer></script>
+<script src="site.js?v=21" defer></script>
 <script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script>
 <script src="motion.js?v=20" defer></script>
 </body>

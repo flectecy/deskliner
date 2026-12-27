@@ -38,6 +38,8 @@ Project rules:
 - Character: calm; only state moves (the split-flap letters, the compass turn, the window shade, clouds in the window). One reveal at most; under reduced motion everything ends at once.
 - How it works (`#flight`): scrolling flies flight.mp4 (19.8 s, a keyframe every 6 frames so it can seek) from gate to gate, with four legs filling under it. During Do your work a document window opens over the sky: it shows that Deskliner lives behind your windows, and it hides the time jump in the film. Fictional Kestrel Atlantic livery, never a real airline. On small screens the film loops; under reduced motion it is a still.
 - The sky: five pictures of the same takeoff, blended by one 24-hour slider that starts at the visitor's own time. The hours match the app.
+- The hero desktop is alive: cruise.mp4, 12 s of level cruise from the real app, looped without a seam, muted, 0.4 MB, loaded after the page. The still (cruise.webp) stays under reduced motion or data saving.
+- The passport: cream paper with real ink colours; eleven stamps come down on arrival, any airport can be stamped. The 22 airports are the app's own list (AP).
 - The logbook: the ranks and hours are the app's own (Captain at 40 h). If RANKS changes in the app, change `data-h` in index.html.
 - The cabin windows share one sky and one wing; each shade is a slider you can drag or tap.
 - The promo film (film.mp4, 33 s, with music) opens from Watch the film in the hero, in a dialog, with sound. It loads only on that click; Esc, the close button or a click outside closes and pauses it.

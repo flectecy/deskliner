@@ -12,6 +12,12 @@ fetch('https://api.github.com/repos/flectecy/deskliner/releases/latest').then(r=
   d.addEventListener('click',e=>{if(e.target===d)shut()});
   d.addEventListener('close',()=>{v.pause();window.__lenis&&window.__lenis.start();o.focus({preventScroll:true})});
   v.addEventListener('ended',shut)})();
+/* the hero is alive: a real minute of cruise from the app, looped. Only on a screen that wants motion and a connection that can take it */
+(function(){const v=document.getElementById('heroVid');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
+  const go=()=>{v.src='cruise.mp4?v=1';v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
+    new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause())).observe(v)};
+  document.readyState==='complete'?go():addEventListener('load',go)})();
+
 /* land it yourself: start the live app only while it is on screen, and stop it when it scrolls away */
 (function(){const box=document.getElementById('gameBox');if(!box)return;let q='tod=4',fr=null,vis=false;
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -101,7 +107,8 @@ function toast(msg){let t=document.getElementById('toast');if(!t){t=document.cre
     trk.textContent='TRK '+String(tr).padStart(3,'0')+'°';dcode.textContent=d.code;ddist.textContent=dn+' NM';rlab.textContent=range/2;rangeTxt.textContent='RANGE '+range;
     const h=document.getElementById('rtitle'),p=document.getElementById('rtext');
     if(h)h.textContent=d.fl+' to '+d.city;
-    if(p)p.textContent=dn+' nautical miles from Amsterdam on a track of '+tr+' degrees. In Deskliner that is a '+d.words+' focus flight: you work, the aircraft flies it.'}
+    if(p)p.textContent='A '+d.words+' focus flight. You work, the aircraft flies it, and it touches down in '+d.city+' when your time is up.';
+    const ft={fnm:dn,ftrk:String(tr).padStart(3,'0'),ffoc:d.focus.toLowerCase()};for(const k in ft){const e=document.getElementById(k);if(e)e.textContent=ft[k]}}
   document.addEventListener('dsk:sel',e=>show(e.detail));show(1)})();
 
 /* ---- boarding pass maker ---- */
@@ -192,6 +199,16 @@ function toast(msg){let t=document.getElementById('toast');if(!t){t=document.cre
     li.forEach(l=>{const h=+l.dataset.h,d=Math.ceil(h*60/m);l.querySelector('time').textContent=h?fmt(d):'On day one';if(h===40)big.textContent=fmt(d)})}
   r.addEventListener('input',up);up()})();
 
+/* ---- the passport: eleven stamps come down when you arrive, the other pages are yours to stamp ---- */
+(function(){const ul=document.getElementById('passport');if(!ul)return;const bs=[...ul.querySelectorAll('.stamp')],note=document.getElementById('stampnote');
+  const day=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'})};
+  const set=()=>bs.filter(b=>b.classList.contains('in')).length;
+  function hit(b,n,own){b.querySelector('time').textContent=day(n);b.style.setProperty('--r',((Math.random()*16)-8).toFixed(1)+'deg');b.classList.remove('in');void b.offsetWidth;b.classList.add('in');b.setAttribute('aria-pressed','true');if(own&&window.Cabin)Cabin.thump()}
+  const first=[0,1,4,5,6,9,12,13,14,8,17];
+  const all=()=>first.forEach((k,i)=>CALM?hit(bs[k],3+i*4):setTimeout(()=>{if(!bs[k].classList.contains('in'))hit(bs[k],3+(first.length-i)*4)},250+i*140));
+  if(CALM)all();else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();all()}}),{threshold:.3}).observe(ul);
+  bs.forEach(b=>b.onclick=()=>{hit(b,0,true);const n=set();note.textContent=n===22?'All 22. That is a full passport, Captain.':n+' of 22 stamped.'})})();
+
 /* ---- the cabin windows: one sky and one wing behind the whole row; every shade can be dragged or tapped ---- */
 (function(){const row=document.getElementById('windows');if(!row)return;const N=row.children.length;
   const hr=new Date().getHours();row.classList.add('t-'+(hr>=5&&hr<7?'dawn':hr>=7&&hr<16?'day':hr>=16&&hr<18?'gold':hr>=18&&hr<20?'dusk':'night'));
@@ -251,6 +268,7 @@ window.Cabin=(function(){let ac=null,on=false,bus=null,hum=null,last=0,clickBuf=
       const g=ac.createGain();g.gain.value=.09;s.connect(filt('highpass',1400)).connect(g).connect(bus);s.start()},
     ding(){if(!ctx())return;const t=ac.currentTime;[[1318.5,.2],[2637,.035],[3956,.012]].forEach(([f,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.connect(g).connect(bus);o.start(t);o.stop(t+2.5)})},
+    thump(){if(!on||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(48,t+.12);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(bus);o.start(t);o.stop(t+.22)},
     whoosh(){if(!on||!ac)return;const t=ac.currentTime,s=ac.createBufferSource();s.buffer=noise(3.4);const bp=filt('bandpass',180,1.1);
       bp.frequency.setValueAtTime(180,t);bp.frequency.exponentialRampToValueAtTime(1500,t+3.2);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+1.1);g.gain.linearRampToValueAtTime(0,t+3.3);
       s.connect(bp).connect(g).connect(bus);s.start(t)}}})();

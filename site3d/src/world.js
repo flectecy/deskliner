@@ -16,36 +16,41 @@ export function makeGround(U) {
   const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: U,
     vertexShader: `out vec3 w; void main(){ vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }`,
     fragmentShader: `precision highp float; in vec3 w; out vec4 o; uniform float uGo,uRB,uAmb,uReflA,uLand,uTime; uniform float uCityG,uCityZ; uniform vec3 uCC[15]; uniform sampler2D uRefl,uNoise2; uniform mat4 uReflM; uniform vec3 uCam; ${SKY}
-    float n2(vec2 p){ return texture(uNoise2,p).r; }
+    uniform float uRoll,uHigh; float n2(vec2 p){ return texture(uNoise2,p).r; }
     float box(float x,float a,float b,float e){ return smoothstep(a-e,a+e,x)*(1.-smoothstep(b-e,b+e,x)); }
     void main(){
-      vec2 g=vec2(w.x,w.z-uGo); float dist=length(w-uCam), e=.02+dist*.0016; vec3 V=normalize(uCam-w);
+      vec2 g0=vec2(w.x,w.z-uGo), g=g0-vec2(0.,uRoll); float dist=length(w-uCam), e=.02+dist*.0016; vec3 V=normalize(uCam-w);
       float f=n2(g*.0021)*.6+n2(g*.017)*.4, fine=n2(g*.11), field=n2(floor(g/vec2(420.,330.))*.137);
       vec3 grass=mix(vec3(.020,.032,.024),vec3(.052,.066,.040),f*.7+field*.4); grass*=.75+.5*fine;
       // runway space: z runs away from the threshold
-      float rA=box(g.y,-2900.,160.,1.), rB=box(g.y,uRB-2900.,uRB+90.,1.), rw=max(rA,rB), th=rA>.5?-20.-(-g.y)*1.:0.;
-      float s=rA>.5?(60.-g.y):(uRB-g.y); // metres from the threshold
+      float rA=box(g0.y,-2900.,160.,1.), rB=box(g0.y,uRB-2900.,uRB+90.,1.), rw=max(rA,rB), th=rA>.5?-20.-(-g.y)*1.:0.;
+      float s=rA>.5?(60.-g0.y):(uRB-g.y), sd=s+(rA>.5?uRoll:0.); // metres from the threshold
       float ax=abs(w.x), R=rw*(1.-smoothstep(30.-e,30.+e,ax));
       float tw=box(g.x,-420.,0.,1.)*max(box(mod(g.y,900.),430.,456.,e),0.)*step(.5,rw); R=max(R,tw);
       vec3 asph=vec3(.028,.030,.036)*(.62+.8*fine)*(.85+.3*n2(g*.6)); 
       asph*=1.-.45*exp(-pow(ax-3.8,2.)/7.)*smoothstep(.15,.7,n2(vec2(g.x*.12,g.y*.004)));
       float slab=1.-.35*max(1.-smoothstep(0.,.10+e,abs(mod(g.y,15.)-7.5)),1.-smoothstep(0.,.08+e,abs(mod(g.x+3.75,7.5)-3.75))); asph*=mix(slab,1.,clamp(dist/160.,0.,1.));
       float in30=1.-step(30.,ax), paint=0.;
-      paint=max(paint,(1.-smoothstep(.45,.45+e,ax))*box(mod(s,60.),14.,46.,e*2.)*step(80.,s));
+      paint=max(paint,(1.-smoothstep(.45,.45+e,ax))*box(mod(sd,60.),14.,46.,e*2.)*step(80.,s));
       paint=max(paint,1.-smoothstep(.45,.45+e,abs(ax-28.4)));
       paint=max(paint,box(s,10.,42.,.3)*(1.-smoothstep(.9,.9+e,abs(mod(ax,3.6)-1.8)))*step(1.8,ax)*step(ax,25.));
       paint=max(paint,(1.-smoothstep(3.4,3.4+e,abs(ax-10.)))*box(s,300.,352.,.3));
       paint=max(paint,(1.-smoothstep(1.4,1.4+e,abs(ax-11.)))*(box(s,150.,172.,.3)+box(s,450.,472.,.3)+box(s,600.,622.,.3)));
+      if(rA>.5) paint=s>100.?max((1.-smoothstep(.45,.45+e,ax))*box(mod(sd,60.),14.,46.,e*2.),1.-smoothstep(.45,.45+e,abs(ax-28.4))):paint;
       paint*=in30*rw*(.55+.45*smoothstep(.2,.55,n2(g*.23)));
       vec3 alb=mix(grass,asph,R); alb=mix(alb,vec3(.42,.43,.45),paint*.85);
       vec3 amb=(uMid*.7+uHor*.5+uZen*.3)*uAmb*.75, c=alb*(amb*1.25+vec3(.03,.045,.08)*uAmb+uSunC*uSunI*max(uSun.y,0.)*1.1);
       // the landing light, a pool ahead of the nose
       vec2 q=vec2(w.x,w.z+46.)/vec2(13.,34.); c+=alb*vec3(1.,.94,.8)*uLand*5.*exp(-dot(q,q)*1.6);
-      if(uCityG>.01){ vec2 k=vec2(g.x,g.y-uCityZ); float gl=0.; for(int i=0;i<15;i++){ vec2 h=k-uCC[i].xy; gl+=exp(-dot(h,h)/(uCC[i].z*uCC[i].z*.34)); } vec2 st=abs(fract(mat2(.94,.34,-.34,.94)*k/165.)-.5); float ro=smoothstep(.055+dist*.00002,.0,min(st.x,st.y)); c+=vec3(1.,.52,.20)*min(gl,1.4)*uCityG*(.02+.10*f*f+.42*ro*(.3+f))*smoothstep(140.,330.,ax); }
+      if(uCityG>.01){ vec2 k=vec2(g0.x,g0.y-uCityZ); float gl=0.; for(int i=0;i<15;i++){ vec2 h=k-uCC[i].xy; gl+=exp(-dot(h,h)/(uCC[i].z*uCC[i].z*.34)); } vec2 st=abs(fract(mat2(.94,.34,-.34,.94)*k/165.)-.5); float ro=smoothstep(.055+dist*.00002,.0,min(st.x,st.y)); c+=vec3(1.,.52,.20)*min(gl,1.4)*uCityG*(.02+.10*f*f+.42*ro*(.3+f))*smoothstep(140.,330.,ax); }
       // wet tarmac: a mirrored picture, smeared towards the eye
       if(uReflA>.01){ vec4 pr=uReflM*vec4(w.x,0.,w.z,1.); vec2 u=pr.xy/pr.w; float pud=smoothstep(.38,.62,n2(g*.013+.2)*.6+n2(g*.05)*.4); float ro=mix(.030,.006,pud);
         u.x+=(n2(g*.9)-.5)*ro*.5; vec3 r=vec3(0.); float ws=0.; for(int i=0;i<9;i++){ float k=(float(i)+.5+(n2(g*3.1+float(i)*.37)-.5))/9.; float wt=exp(-k*2.4); r+=textureLod(uRefl,vec2(u.x,u.y-(k-.12)*ro*4.),mix(1.6,.3,pud)).rgb*wt; ws+=wt; }
         float F=.03+.97*pow(1.-max(V.y,0.),5.); c=mix(c,r/ws,clamp(F*mix(.34,.95,pud)*mix(.12,1.,R)*uReflA,0.,1.)); }
+      // the aircraft sits on the ground: tyre contact and the shade below it
+      float lowK=exp(-uHigh*.09), tk=exp(-uHigh*2.2), sh=0.; vec2 b=w.xz; sh+=.55*exp(-pow(b.x/2.7,2.)-pow(b.y/17.,4.)); float wx=abs(b.x); sh=max(sh,.42*(1.-smoothstep(13.,17.5,wx))*exp(-pow((b.y+1.6-wx*.42)/mix(4.4,1.5,min(wx/16.,1.)),2.)));
+      float tc=0.; for(int i=0;i<3;i++){ vec2 q2=(b-(i==0?vec2(3.79,.9):i==1?vec2(-3.79,.9):vec2(0.,-12.1)))/(i==2?vec2(.62,.5):vec2(.95,.72)); tc=max(tc,exp(-dot(q2,q2)*1.1)); }
+      c*=(1.-sh*lowK)*(1.-.9*tc*tk);
       o=vec4(c,1.); }` });
   const s = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000), m); s.rotation.x = -Math.PI / 2; return s;
 }
@@ -61,12 +66,12 @@ export function points(list, mat) { const g = new THREE.BufferGeometry(), p = []
 export function runwayLights() {
   const L = [], W = '#ffe2b0', B = '#5a86ff';
   for (const z0 of [60, RB]) {
-    for (let s = 0; s <= 2800; s += 40) { for (const x of [-31.5, 31.5]) L.push([x, .35, z0 - s, s > 2200 ? '#ffb347' : W, .42, 9]); if (s > 60 && s % 40 === 0) L.push([0, .08, z0 - s - 20, '#fff4e0', .2, 5]); }
+    for (let s = 0; s <= 2800; s += 40) { for (const x of [-31.5, 31.5]) L.push([x, .35, z0 - s, s > 2200 ? '#ffb347' : W, .42, 9, z0 > 0 && s > 100 ? 40 : 0]); if (s > 60 && s % 40 === 0) L.push([0, .08, z0 - s - 20, '#fff4e0', .2, 5, z0 > 0 ? 40 : 0]); }
     for (let x = -30; x <= 30; x += 3) { L.push([x, .3, z0 + 3, '#38ff8a', .36, 7]); L.push([x, .3, z0 - 2820, '#ff3a2c', .36, 7]); }
-    for (let s = 30; s < 900; s += 20) for (const x of [9, 11, 13]) if (s % 20 === 10) { L.push([x, .1, z0 - s, W, .2, 5], [-x, .1, z0 - s, W, .2, 5]); }
+    for (let s = 30; s < 900; s += 20) for (const x of [9, 11, 13]) if (s % 20 === 10) { z0 < 0 && L.push([x, .1, z0 - s, W, .2, 5], [-x, .1, z0 - s, W, .2, 5]); }
     for (let s = 40; s <= 860; s += 30) { for (let x = -4; x <= 4; x += 2) L.push([x, .6, z0 + s + (z0 > 0 ? 130 : 0), '#fff1d6', .45, 10]); if (s === 310) for (let x = -26; x <= 26; x += 2.6) L.push([x, .6, z0 + s + (z0 > 0 ? 130 : 0), '#fff1d6', .45, 10]); }
     for (let i = 0; i < 4; i++) L.push([-46 - i * 5, .7, z0 - 330, i < 2 ? '#ffffff' : '#ff4030', .5, 14]);
-    for (let s = 0; s < 2700; s += 50) for (const x of [-150, -178]) L.push([x, .3, z0 - s, B, .3, 5]);
+    for (let s = 0; s < 2700; s += 50) for (const x of [-150, -178]) L.push([x, .3, z0 - s, B, .3, 5, z0 > 0 ? 50 : 0]);
   }
   return L;
 }
@@ -120,4 +125,14 @@ export function makeWindow({ w, h, r, tex, tex2, frost, crop }) {
   let last = null; const wipeAt = uv => { const X = uv.x * cv.width, Y = (1 - uv.y) * cv.height, R = 30; cx.globalCompositeOperation = 'lighter'; const a = last || [X, Y], n = Math.max(1, Math.ceil(Math.hypot(X - a[0], Y - a[1]) / 7)); for (let i = 1; i <= n; i++) { const x = a[0] + (X - a[0]) * i / n, y = a[1] + (Y - a[1]) * i / n, g = cx.createRadialGradient(x, y, 2, x, y, R); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = g; cx.fillRect(x - R, y - R, R * 2, R * 2); } last = [X, Y]; wipe.needsUpdate = true; };
   const regrow = () => { cx.globalCompositeOperation = 'source-over'; cx.fillStyle = 'rgba(0,0,0,.02)'; cx.fillRect(0, 0, cv.width, cv.height); wipe.needsUpdate = true; };
   return { G, pane, u, wipeAt, regrow, lift: () => { last = null; } };
+}
+
+/* water thrown up by the tyres */
+export function makeSpray(n = 420) {
+  const p = [], a = []; for (let i = 0; i < n; i++) { const k = i % 5; p.push(...(k === 4 ? [0, .15, -11.7] : [k % 2 ? 3.79 : -3.79, .15, 1.3])); a.push(rnd(), rnd() * 2 - 1, rnd(), k === 4 ? .5 : 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('seed', new THREE.Float32BufferAttribute(a, 4));
+  const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, uniforms: { uTime: { value: 0 }, uH: { value: 900 }, uV: { value: 0 }, uCol: { value: new THREE.Vector3() } },
+    vertexShader: `in vec4 seed; uniform float uTime,uH,uV; out float a; void main(){ float t=fract(uTime*(1.1+seed.x*.5)+seed.x*7.); vec3 P=position; P.x+=seed.y*(.35+t*2.6)*seed.w; P.y+=(t*(1.-t*.75)*4.2*(.35+seed.z))*seed.w*uV; P.z+=t*24.*uV*(.6+seed.z*.5); vec4 m=modelViewMatrix*vec4(P,1.); gl_Position=projectionMatrix*m; gl_PointSize=min((.35+t*2.6)*seed.w*uH*projectionMatrix[1][1]*.5/max(-m.z,.5),uH*.3); a=smoothstep(0.,.06,t)*(1.-t)*(1.-t)*.30*uV; }`,
+    fragmentShader: `in float a; out vec4 o; uniform vec3 uCol; void main(){ float r=length(gl_PointCoord-.5)*2.; o=vec4(uCol,a*smoothstep(1.,.1,r)); }` });
+  const o = new THREE.Points(g, m); o.frustumCulled = false; o.renderOrder = 5; return o;
 }

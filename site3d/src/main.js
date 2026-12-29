@@ -3,7 +3,7 @@ import Lenis from 'lenis';
 import { buildPlane } from './plane.js';
 import { dayAt } from './sky.js';
 import { VS, CLOUD, RESOLVE, COMBINE, DOWN, UP, FINAL } from './clouds.js';
-import { CC, makeSky, makeGround, lightMat, points, runwayLights, makeCity, makeWindow, RB } from './world.js';
+import { CC, makeSky, makeGround, lightMat, points, runwayLights, makeCity, makeWindow, makeSpray, RB } from './world.js';
 
 const $ = s => document.querySelector(s), root = document.documentElement, q = new URLSearchParams(location.search);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
@@ -13,7 +13,7 @@ function track(rows) { const n = rows.length, m = rows[0].length - 1; const S = 
 /* ---- the flight plan ---- */
 const GEAR = 4.15;
 const FLY = track([ // p, metres flown, height, pitch, roll
-  [0, 0, GEAR, 0, 0], [.07, 6, GEAR, 0, 0], [.12, 170, GEAR, 0, 0], [.17, 820, GEAR, 0, 0], [.195, 1250, GEAR + .6, 6, 0], [.22, 1750, 48, 12, 0], [.26, 2600, 205, 13, -3], [.30, 3500, 420, 11, -7], [.345, 4700, 800, 8, -3], [.39, 6000, 1000, 2, 0], [.66, 9600, 1040, 1, 0], [.74, 11000, 1030, .5, 5], [.80, 12100, 900, -2.5, 2], [.855, 13300, 520, -2.5, 0], [.90, 14500, 190, 1, 0], [.935, 15450, 38, 2.6, 0], [.952, 15960, GEAR + 1, 4.2, 0], [.965, 16330, GEAR, 0, 0], [.985, 16720, GEAR, 0, 0], [1, 16790, GEAR, 0, 0]]);
+  [0, 0, GEAR, 0, 0], [.07, 6, GEAR, 0, 0], [.12, 170, GEAR, 0, 0], [.17, 820, GEAR, 0, 0], [.183, 1040, GEAR, 1.2, 0], [.197, 1290, GEAR + .15, 7, 0], [.205, 1440, GEAR + 3, 9.5, 0], [.222, 1790, 44, 12, 0], [.26, 2600, 205, 13, -3], [.30, 3500, 420, 11, -7], [.345, 4700, 800, 8, -3], [.39, 6000, 1000, 2, 0], [.66, 9600, 1040, 1, 0], [.74, 11000, 1030, .5, 5], [.80, 12100, 900, -2.5, 2], [.855, 13300, 520, -2.5, 0], [.90, 14500, 190, 1, 0], [.935, 15450, 38, 2.6, 0], [.952, 15960, GEAR + 1, 4.2, 0], [.965, 16330, GEAR, 0, 0], [.985, 16720, GEAR, 0, 0], [1, 16790, GEAR, 0, 0]]);
 const CAM = track([ // p, x y z (from the aircraft), target x y z, lens, shift right, shift up
   [0, -15.5, -2.3, -36, 0, .4, -4, 33, .19, -.03], [.06, -19, -2.5, -31, 0, .4, -4, 33, .17, -.03], [.12, -31, -2.6, -14, 0, .8, -1, 36, .04, 0], [.165, -37, -2.7, 7, 0, 1.2, -3, 38, .03, -.13], [.21, -19, -4, 33, 0, 1.5, -4, 42, .06, .02], [.26, -14, -1, 44, 0, 3, -14, 44, .12, 0], [.31, -17, 4, 40, 0, 1.5, -8, 40, .14, 0], [.35, 6, 9, 46, 0, 1, -8, 40, .10, 0], [.40, 56, 20, 96, 0, 0, 0, 40, -.27, -.25], [.62, 88, 20, 80, 0, 0, 0, 38, -.29, -.25], [.68, -8, 6, 56, 0, .5, -6, 40, .12, -.06], [.74, -31, 3, 41, 0, .6, -2, 36, .16, -.09], [.80, -10, 15, 46, 0, -2, -14, 44, .16, .1], [.86, 7, 13, 50, 0, -6, -34, 48, .16, .10], [.905, 7, 6.5, 47, 0, -.5, -30, 46, .06, -.04], [.945, -15, -.6, 36, 0, 0, -8, 42, .06, -.03], [.97, -21, -2.2, 33, 0, 1.6, -10, 42, .14, -.08], [1, -15, -2.3, 42, 0, 8.2, -30, 46, .25, -.02]]);
 const SLOTS = [[.385, .485], [.475, .575], [.565, .665]];
@@ -42,14 +42,14 @@ async function start() {
   const U = { uZen: { value: V3() }, uMid: { value: V3() }, uHor: { value: V3() }, uSunC: { value: V3() }, uSun: { value: V3() }, uStars: { value: 0 }, uSunI: { value: 1 }, uAmb: { value: 1 }, uCam: { value: V3() }, uInvP: { value: M4() }, uCamW: { value: M4() }, uNear: { value: .4 }, uFar: { value: 26000 }, uBelow: { value: V3() }, uTime: { value: 0 } };
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 1, .4, 26000); scene.add(cam);
   const sky = makeSky({ ...U, uFull: { value: 1 } }); scene.add(sky); const envS = new THREE.Scene(), envSky = makeSky({ ...U, uFull: { value: 0 } }); envS.add(envSky);
-  const GU = { ...U, uGo: { value: 0 }, uRB: { value: RB }, uReflA: { value: 1 }, uLand: { value: 0 }, uRefl: { value: null }, uNoise2: { value: N3.t2 }, uCityG: { value: 0 }, uCityZ: { value: 0 }, uCC: { value: CC.map(c => new THREE.Vector3(...c)) }, uReflM: { value: M4() } }; const ground = makeGround(GU); scene.add(ground);
+  const GU = { ...U, uGo: { value: 0 }, uRB: { value: RB }, uReflA: { value: 1 }, uLand: { value: 0 }, uRefl: { value: null }, uNoise2: { value: N3.t2 }, uCityG: { value: 0 }, uRoll: { value: 0 }, uHigh: { value: 0 }, uCityZ: { value: 0 }, uCC: { value: CC.map(c => new THREE.Vector3(...c)) }, uReflM: { value: M4() } }; const ground = makeGround(GU); scene.add(ground);
   const P = buildPlane(), ship = new THREE.Group(); ship.add(P.G); scene.add(ship); step();
   const sun = new THREE.DirectionalLight(0xffffff, 1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 120 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; scene.add(sun, sun.target);
   const rim = new THREE.DirectionalLight(0x8fb0ff, 0); scene.add(rim, rim.target);
 
   // lights on the aircraft
   const LP = P.LT.map(l => [l[0], l[1], l[2], l[3], [.5, .7, .6, .62][l[4]], [14, 60, 34, 60][l[4]], l[4]]), shipL = points(LP, lightMat('', {}, `float k=info.y,t=fract(uTime*.82); if(k>.5&&k<1.5) G*=(step(t,.05)+step(abs(t-.16),.025)); else if(k>1.5&&k<2.5) G*=smoothstep(.12,.0,abs(fract(uTime*.82+.5)-.5)); else if(k>2.5) G*=uGain>0.?uBeam:0.;`)); shipL.material.uniforms.uBeam = { value: 1 }; shipL.material.vertexShader = shipL.material.vertexShader.replace('uniform float uH', 'uniform float uBeam; uniform float uH'); P.G.add(shipL);
-  const rwy = points(runwayLights(), lightMat()); scene.add(rwy);
+  const rwy = points(runwayLights(), lightMat('uniform float uRoll;', { uRoll: { value: 0 } }, 'if(info.y>1.) P.z+=mod(uRoll,info.y);')); scene.add(rwy); const spray = makeSpray(touch ? 220 : 420); scene.add(spray); let roll = 0, pgo = 0, vel = 0;
   const CU = { uMorph: { value: 0 }, uMS: { value: 40 }, uMP: { value: V3() }, uPtr: { value: V3() } }, city = makeCity(touch ? 18000 : 34000, CU); scene.add(city);
 
   // windows ride with the camera
@@ -72,7 +72,7 @@ async function start() {
     if (T) { for (const k of [T.s, T.c, T.h0, T.h1, T.m, T.rf, ...T.d, ...T.u]) k.dispose(); T.s.depthTexture?.dispose(); }
     const s = rt(w, h, { depthBuffer: true, samples: ms }); s.depthTexture = new THREE.DepthTexture(w, h, THREE.FloatType); s.depthTexture.minFilter = s.depthTexture.magFilter = THREE.NearestFilter;
     const cw = Math.round(w * cs), ch = Math.round(h * cs), rf = rt(w * .5, h * .5, { depthBuffer: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); T = { w, h, cw, ch, s, c: rt(cw, ch, { count: 2 }), h0: rt(cw, ch), h1: rt(cw, ch), m: rt(w, h), rf, d: [], u: [], fresh: true }; for (let i = 1; i <= 6; i++) { T.d.push(rt(w >> i, h >> i)); if (i < 6) T.u.push(rt(w >> i, h >> i)); }
-    mC.uniforms.uSteps.value = st; mC.uniforms.uRes.value.set(cw, ch); mR.uniforms.uRes.value.set(cw, ch); mM.uniforms.uCRes.value.set(cw, ch); GU.uRefl.value = rf.texture; for (const m of [shipL, rwy, city]) m.material.uniforms.uH.value = h; cam.aspect = w / h;
+    mC.uniforms.uSteps.value = st; mC.uniforms.uRes.value.set(cw, ch); mR.uniforms.uRes.value.set(cw, ch); mM.uniforms.uCRes.value.set(cw, ch); GU.uRefl.value = rf.texture; for (const m of [shipL, rwy, city, spray]) m.material.uniforms.uH.value = h; cam.aspect = w / h;
   } size(); let rz = 0, lw = innerWidth; addEventListener('resize', () => { if (touch && innerWidth === lw) return; lw = innerWidth; clearTimeout(rz); rz = setTimeout(size, 120); });
 
   const pm = new THREE.PMREMGenerator(R); let env = null, envP = -9; const vcam = new THREE.PerspectiveCamera();
@@ -93,10 +93,15 @@ async function start() {
     U.uZen.value.set(...D.z); U.uMid.value.set(...D.m); U.uHor.value.set(...D.h); U.uSunC.value.set(...D.s); U.uSunI.value = D.i; U.uStars.value = D.st; U.uAmb.value = D.am; const el = D.e * Math.PI / 180, az = D.a * Math.PI / 180; U.uSun.value.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)).normalize();
     const go = F[0], air = ss(GEAR + 1, 60, F[1]), sway = air * (1 - ss(.9, .95, p)); ship.position.set(Math.sin(now * .5) * .35 * sway, F[1] + Math.sin(now * .73) * .3 * sway, 0); ship.rotation.set(F[2] * Math.PI / 180 + Math.sin(now * .6) * .004 * sway, 0, (F[3] + Math.sin(now * .41) * .9 * sway) * Math.PI / 180, 'YXZ');
     const gd = 1 - ss(.225, .25, p) + ss(.875, .9, p); P.gear.visible = gd > .02; P.legs.forEach((l, i) => { l.rotation.x = i === 2 ? (1 - gd) * -1.5 : 0; l.rotation.z = i === 0 ? (1 - gd) * -1.45 : i === 1 ? (1 - gd) * 1.45 : 0; }); P.fans.forEach((f, i) => { f.rotation.z += dt * (3 + 22 * ss(.08, .16, p) * (1 - ss(.965, 1, p) * .85)) * (i ? 1 : 1); });
+    // rolling: the runway keeps running under the wheels while you pause
+    const rv = 72 * ss(.1, .155, p) * (1 - ss(.2, .225, p)); roll += rv * dt; const hi = F[1] - GEAR; vel = mix(vel, clamp(rv + clamp((go - pgo) / Math.max(dt, .004), 0, 60), 0, 90), 1 - Math.exp(-dt * 7)); pgo = go; GU.uRoll.value = rwy.material.uniforms.uRoll.value = roll; GU.uHigh.value = Math.max(0, hi);
+    P.legs.forEach(l => { l.userData.wheel.rotation.x -= Math.min(vel / l.userData.r, 47) * dt; }); const rum = vel / 72 * (1 - ss(0, .5, hi)); ship.position.y += (Math.sin(now * 43) * .012 + Math.sin(now * 27.3) * .010) * rum; ship.rotation.x += Math.sin(now * 33) * .0009 * rum; ship.rotation.z += Math.sin(now * 21.7) * .0012 * rum;
+    { const u = spray.material.uniforms; u.uV.value = clamp(vel / 72) * (1 - ss(.05, 1.6, hi)); u.uTime.value = now; u.uCol.value.set(...D.h).multiplyScalar(.75).addScaledVector(tmp2.set(...D.m), .5).addScalar(.06); spray.visible = u.uV.value > .02; }
     // camera
     ptr.sx += (ptr.x * ptr.on - ptr.sx) * (1 - Math.exp(-dt * 3)); ptr.sy += (ptr.y * ptr.on - ptr.sy) * (1 - Math.exp(-dt * 3)); const far = 1 + tall * .75; const shake = ss(.13, .18, p) * (1 - ss(.2, .23, p)) + ss(.945, .953, p) * (1 - ss(.955, .975, p));
     e.set(C[0] * far, C[1], C[2] * far); e.applyAxisAngle(tmp.set(0, 1, 0), -ptr.sx * .07 + Math.sin(now * .13) * .012); e.y += ptr.sy * -1.1 * (e.y > 0 ? 1 : .25) ; const gy = Math.max(1.05, F[1] + e.y); cam.position.set(e.x + Math.sin(now * 31) * .035 * shake, gy + Math.sin(now * 37) * .05 * shake, e.z);
     tmp.set(C[3], F[1] + C[4] + tall * (C[4] > 5 ? -2 : 0), C[5]); cam.up.set(0, 1, 0); cam.lookAt(tmp); cam.fov = C[6] + tall * 8; const sh = mix(C[7], 0, tall), sv = mix(C[8], C[8] * .5 + .13, tall); cam.setViewOffset(T.w, T.h, -sh * T.w, sv * T.h, T.w, T.h); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+    if (window.__cam) { const k = window.__cam; cam.clearViewOffset(); cam.fov = k[6] || 30; cam.position.set(k[0], F[1] + k[1], k[2]); cam.lookAt(k[3], F[1] + k[4], k[5]); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); }
     U.uCam.value.copy(cam.position); U.uInvP.value.copy(cam.projectionMatrixInverse); U.uCamW.value.copy(cam.matrixWorld); sky.position.copy(cam.position);
     // light
     const lit = ss(-.5, 3, D.e) * (D.st > .9 ? .5 : 1); sun.position.copy(ship.position).addScaledVector(U.uSun.value, 60); sun.target.position.copy(ship.position); sun.color.setRGB(...D.s); sun.intensity = D.i * 1.25 * lit; rim.position.copy(cam.position).add(tmp2.set(-10, 26, 0)); rim.target.position.copy(ship.position); { const g0 = 1 - ss(.18, .26, p); rim.color.set(g0 > .01 ? '#ffe6cc' : '#9db8ff'); rim.intensity = Math.max(g0 * 1.15, D.st * 1.7 * ss(.78, .86, p)); }

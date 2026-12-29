@@ -33,6 +33,8 @@ function fuselage() {
   const z = u => u < .3 ? Z0 + 9 * Math.pow(u / .3, 1.9) : Z0 + 9 + (LEN - 9) * (u - .3) / .7;
   const g = grid(nu, nv, (u, v) => { const zz = z(u), a = v * Math.PI * 2, x = Math.sin(a), y = -Math.cos(a); return [x * curve(zz, 1), y * curve(zz, 2) + curve(zz, 3), zz]; });
   const uv = g.attributes.uv; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) uv.setX(i * (nv + 1) + j, (z(i / nu) - Z0) / LEN);
+  // the rings run nose to tail, so turn the faces to look outwards
+  const ix = g.index.array; for (let i = 0; i < ix.length; i += 3) { const t = ix[i]; ix[i] = ix[i + 1]; ix[i + 1] = t; } g.computeVertexNormals();
   return seam(g, nu, nv);
 }
 
@@ -63,14 +65,14 @@ function livery() {
     x.strokeStyle = 'rgba(20,30,50,.55)'; x.lineWidth = 3; for (const z of [-13.4, 12.6]) { x.beginPath(); x.roundRect(U(z), Math.min(A(.19), A(.355)), 88, Math.abs(A(.355) - A(.19)), 18); x.stroke(); }
     for (const z of [-1.9, -.7]) { x.beginPath(); x.roundRect(U(z), Math.min(A(.235), A(.33)), 56, Math.abs(A(.33) - A(.235)), 14); x.stroke(); }
     // cabin windows
-    let k = 0; for (let z = -11.7; z < 11.9; z += .533, k++) { const wx = U(z), wy = A(.293), w = 23, h = 56; x.fillStyle = '#c9ced8'; x.beginPath(); x.roundRect(wx - w / 2 - 4, wy - h / 2 - 5, w + 8, h + 10, 15); x.fill(); x.fillStyle = '#0a101c'; x.beginPath(); x.roundRect(wx - w / 2, wy - h / 2, w, h, 11); x.fill();
+    let k = 0; for (let z = -11.7; z < 10.3; z += .533, k++) { const wx = U(z), wy = A(.293), w = 23, h = 56; x.fillStyle = '#c9ced8'; x.beginPath(); x.roundRect(wx - w / 2 - 4, wy - h / 2 - 5, w + 8, h + 10, 15); x.fill(); x.fillStyle = '#0a101c'; x.beginPath(); x.roundRect(wx - w / 2, wy - h / 2, w, h, 11); x.fill();
       const on = Math.sin(k * 12.9898 + s * 4.1) * 43758.5453 % 1; const b = Math.abs(on); if (b > .16) { l.fillStyle = `rgba(255,${196 + b * 30 | 0},${120 + b * 50 | 0},${.45 + b * .55})`; l.beginPath(); l.roundRect((wx - w / 2) / 2, (wy - h / 2) / 2, w / 2, h / 2, 5); l.fill(); } }
     // cockpit glass
-    x.fillStyle = '#070b14'; const cp = [[-17.05, .5, -16.55, .5, -16.75, .392, -17.28, .405], [-16.8, .385, -16.05, .385, -15.95, .318, -17.02, .318], [-15.98, .383, -15.35, .372, -15.4, .322, -15.88, .32]];
-    for (const q of cp) { x.beginPath(); x.moveTo(U(q[0]), A(q[1])); x.lineTo(U(q[2]), A(q[3])); x.lineTo(U(q[4]), A(q[5])); x.lineTo(U(q[6]), A(q[7])); x.closePath(); x.fill(); }
+    x.fillStyle = '#070b14'; const zAt = (a, y) => { for (let z = -18.6; z < -13; z += .02) if (-Math.cos(a * Math.PI * 2) * curve(z, 2) + curve(z, 3) >= y) return z; return -13; };
+    for (const [a0, a1, b0, b1, t0, t1] of [[.4955, .425, .60, .58, 1.10, 1.07], [.417, .362, .575, .555, 1.06, .98], [.355, .328, .55, .56, .96, .80]]) { x.beginPath(); const N = 14, at = (k, y0, y1) => { const a = lerp(a0, a1, k / N); return [U(zAt(a, lerp(y0, y1, k / N))), A(a)]; }; for (let k = 0; k <= N; k++) x.lineTo(...at(k, b0, b1)); for (let k = N; k >= 0; k--) x.lineTo(...at(k, t0, t1)); x.closePath(); x.fill(); }
     l.fillStyle = 'rgba(120,150,190,.10)'; l.fillRect(U(-17.2) / 2, Math.min(A(.32), A(.39)) / 2, (U(-15.5) - U(-17.2)) / 2, Math.abs(A(.39) - A(.32)) / 2);
     // the name. On the right side the nose is at the reader's right, so the letters run from tail to nose
-    x.save(); x.translate(U(s > 0 ? -3.4 : -11.4), A(.352)); if (s < 0) { x.translate(W * 8 / LEN * 0, 0); x.scale(-1, -1); x.textAlign = 'left'; }
+    x.save(); x.translate(U(s > 0 ? -3.4 : -11.4), A(.352)); x.textAlign = 'left'; x.scale(-s, s);
     x.fillStyle = NAVY; x.font = '500 138px "Bodoni Moda", serif'; x.textBaseline = 'middle'; x.scale(1, .82 * W / LEN / (H / 12.7) * 0 + 1.45); x.fillText('Deskliner', 0, 0); x.restore();
   }
   const map = new THREE.CanvasTexture(c), em = new THREE.CanvasTexture(e); map.colorSpace = em.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16; em.anisotropy = 8; return { map, em };
@@ -105,12 +107,12 @@ export function buildPlane() {
   // engines
   const fans = []; for (const s of [1, -1]) {
     const E = new THREE.Group(); E.position.set(5.75 * s, -2.28, -5.1); G.add(E);
-    const L = (pts, m, n = 56) => { const g = new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[1], p[0])), n); g.rotateX(Math.PI / 2); return add(g, m, E); };
+    const L = (pts, m, n = 56) => { const g = new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[1], p[0])), n); g.rotateX(Math.PI / 2); const d = m.clone(); d.side = THREE.DoubleSide; return add(g, d, E); };
     L([[-.02, 1.0], [-.1, 1.06], [-.07, 1.13], [.1, 1.19], [.3, 1.235]], M.lip);
     L([[.3, 1.235], [.8, 1.29], [1.6, 1.3], [2.5, 1.2], [3.2, 1.04], [3.3, .98]], M.navy);
     L([[3.3, .98], [3.2, .93], [2.6, .9]], M.dark); L([[.95, .99], [.5, .985], [.15, .97], [-.02, 1.0]].reverse(), M.dark).material.side = THREE.DoubleSide;
     L([[2.4, .84], [3.2, .72], [3.9, .56], [4.15, .5]], M.lip); L([[3.6, .34], [4.3, .26], [4.9, .02]], M.dark);
-    const back = new THREE.CircleGeometry(.99, 40); back.translate(0, 0, 0); const bm = add(back, M.dark, E); bm.position.z = .98; bm.rotation.y = Math.PI;
+    const back = new THREE.CircleGeometry(.99, 40); back.translate(0, 0, 0); const bm = add(back, M.dark, E); bm.position.z = .98; bm.rotation.y = Math.PI; bm.material = M.dark.clone(); bm.material.side = THREE.DoubleSide;
     const F = new THREE.Group(); F.position.z = .72; E.add(F); fans.push(F);
     for (let i = 0; i < 22; i++) { const b = grid(6, 2, (u, v) => { const r = .26 + u * .7, a = (v - .5) * lerp(.2, .3, u) + u * .28, tw = lerp(.1, .34, u); return [Math.cos(a) * r, Math.sin(a) * r, (v - .5) * -tw]; }); b.rotateZ(i / 22 * Math.PI * 2); add(b, M.fan, F).castShadow = false; }
     const sp = new THREE.ConeGeometry(.29, .52, 32); sp.rotateX(-Math.PI / 2); sp.translate(0, 0, -.2); add(sp, M.dark, F); const sw = new THREE.TorusGeometry(.15, .02, 6, 20, 2.4); sw.translate(0, 0, -.22); add(sw, M.white, F);
@@ -119,7 +121,7 @@ export function buildPlane() {
   }
 
   // landing gear
-  const gear = new THREE.Group(); G.add(gear); const leg = (x, z, r, tw, top) => { const g = new THREE.Group(); g.position.set(x, top, z); const c = new THREE.CylinderGeometry(.11, .11, top + 3.55 - r, 14); c.translate(0, -(top + 3.55 - r) / 2, 0); add(c, M.lip, g); for (const s of [1, -1]) { const t = new THREE.CylinderGeometry(r, r, tw, 30); t.rotateZ(Math.PI / 2); t.translate(s * (.2 + tw / 2), -(top + 3.55 - r), 0); add(t, M.tyre, g); const h = new THREE.CylinderGeometry(r * .5, r * .5, tw + .03, 20); h.rotateZ(Math.PI / 2); h.translate(s * (.2 + tw / 2), -(top + 3.55 - r), 0); add(h, M.lip, g); } gear.add(g); return g; };
+  const gear = new THREE.Group(); G.add(gear); const leg = (x, z, r, tw, top) => { const g = new THREE.Group(); g.position.set(x, top, z); const c = new THREE.CylinderGeometry(.11, .11, top + 4.15 - r, 14); c.translate(0, -(top + 4.15 - r) / 2, 0); add(c, M.lip, g); const wh = new THREE.Group(); wh.position.y = -(top + 4.15 - r); g.add(wh); g.userData.wheel = wh; g.userData.r = r; for (const s of [1, -1]) { const t = new THREE.CylinderGeometry(r, r, tw, 30); t.rotateZ(Math.PI / 2); t.translate(s * (.2 + tw / 2), 0, 0); add(t, M.tyre, wh); const h = new THREE.CylinderGeometry(r * .5, r * .5, tw + .03, 20); h.rotateZ(Math.PI / 2); h.translate(s * (.2 + tw / 2), 0, 0); add(h, M.lip, wh); for (let k = 0; k < 5; k++) { const b = new THREE.CylinderGeometry(r * .1, r * .1, tw + .06, 8); b.rotateZ(Math.PI / 2); b.translate(s * (.2 + tw / 2), Math.cos(k * 1.2566) * r * .31, Math.sin(k * 1.2566) * r * .31); add(b, M.dark, wh); } } gear.add(g); return g; };
   const legs = [leg(3.79, .9, .58, .42, -1.2), leg(-3.79, .9, .58, .42, -1.2), leg(0, -12.1, .38, .24, -1.9)];
 
   // lights: position (x,y,z), colour, kind

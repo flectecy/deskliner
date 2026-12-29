@@ -41,3 +41,6 @@ main .cabin h2 { max-width: 9ch; font-size: clamp(2.25rem, 3.6vw, 4.25rem); } .c
 
 #enginetip { display: none; } .gl #enginetip { display: block; position: fixed; left: 0; top: 0; z-index: 8; pointer-events: none; } #enginetip span { position: absolute; top: 10px; left: 0; translate: -50% 6px; white-space: nowrap; padding: 9px 16px; border-radius: 99px; background: rgb(8 14 30 / .82); color: var(--color-ink); font-size: var(--text-sm); opacity: 0; transition: opacity .2s, translate .3s var(--ease-out); } #enginetip.on span { opacity: 1; translate: -50% 0; } .photo #enginetip { z-index: 61; }
 .gl main > section > div, .gl #plan, .gl header { transition: opacity .5s; } .show main > section > div, .show #plan, .show header, .show .pbar3, .show #photoX { opacity: 0 !important; pointer-events: none !important; } .show main a, .show main button { pointer-events: none !important; }
+
+main .fw { display: inline-block; white-space: nowrap; } main .fw i { display: inline-block; font-style: normal; text-align: center; white-space: pre; transform-origin: 50% 46%; } main .fw i.off { opacity: 0; } main .fw i.fp { animation: flap .11s linear; } @keyframes flap { from { transform: perspective(3em) rotateX(-88deg); opacity: .3; } to { transform: none; opacity: 1; } }
+.boot main > section > div, .boot #plan, .boot header { opacity: 0 !important; }

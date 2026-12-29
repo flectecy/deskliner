@@ -63,3 +63,12 @@ One fixed three.js world, driven by scroll. Source in `site3d/src`, build with `
 - `makeAirport`, `makeSkyline`, `makeTrails` in `world.js`; mountains and moon are drawn in the sky shader. Trails are drawn after the clouds, with their own depth test.
 - Pointer: hull, wings and tail are cut into panels (`panels()` in `plane.js`); up to eight touches (`uHits`) lift them over a gold frame. On the wet runway the pointer leaves rings (`uRip`). Both live in `feel()` in `main.js`, work on touch as a tap, and stop in the cabin.
 - Click an engine (`startEngine` / `engineShow` in `main.js`): 6.2 s, spool up, cowling doors open on their top hinge, the core spreads, everything shuts, then jet, rings (`makeBlast`) and a wave of hull panels. Text and bars step aside with the class `show`; scrolling ends it early. Works in photo mode when you click without dragging.
+
+### Motion round (29 December 2026)
+
+- Opening (`boot` in `main.js`, 5 s): dark airport, runway and terminal lights in order, cabin wave, landing lights, then the text. Any wheel, key or tap speeds it up. `?nointro` skips it.
+- Take-off: nose dip, wheel pistons, wing flex, flaps, each gear leg with its own doors. Landing: spring on touchdown, spoilers, reverse thrust spray (`makeReverse`).
+- Cloud passage: `uAir` in the final pass (wisps, lens drops, short soft flash).
+- Headlines (h1, h2 in the flight only) turn like a departures board (`flap`). The `aria-label` holds the real text.
+- Clicks: tail = paint wave to the next app livery (`repaint`, `LIV`), sky = lightning (`lightning`, `makeBolt`), gold mark after landing = fireworks (`uBurst`), engine = engine show. No real airline liveries.
+- Reduced motion or no WebGL2: none of this runs.

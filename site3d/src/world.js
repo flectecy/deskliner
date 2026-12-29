@@ -68,6 +68,7 @@ export function lightMat(extra = '', uniforms = {}, body = '') {
 }
 export function points(list, mat) { const g = new THREE.BufferGeometry(), p = [], c = [], f = []; const C = new THREE.Color(); for (const q of list) { p.push(q[0], q[1], q[2]); C.set(q[3]); c.push(C.r * q[5], C.g * q[5], C.b * q[5]); f.push(q[4], q[6] || 0); } g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setAttribute('info', new THREE.Float32BufferAttribute(f, 2)); const o = new THREE.Points(g, mat); o.frustumCulled = false; return o; }
 
+export const LIT = 'uniform float uFront;', LITB = 'G*=step(uFront,P.z)*(1.+5.*exp(-max(P.z-uFront,0.)*.012)); ';
 export function runwayLights() {
   const L = [], W = '#ffe2b0', B = '#5a86ff';
   for (const z0 of [60, RB]) {
@@ -95,10 +96,10 @@ export function makeCity(n, U) {
     const q = T[Math.floor(rnd() * T.length)]; t.push(q[0] + (rnd() - .5) * .004, q[1] + (rnd() - .5) * .004, i % 2 ? rnd() : -1);
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setAttribute('info', new THREE.Float32BufferAttribute(f, 2)); g.setAttribute('goal', new THREE.Float32BufferAttribute(t, 3));
-  const m = lightMat('in vec3 goal; uniform float uMorph,uMS; uniform vec3 uMP; uniform vec3 uPtr;', U, `
+  const m = lightMat('in vec3 goal; uniform float uMorph,uMS,uBurst;  uniform vec3 uMP; uniform vec3 uPtr;', U, `
     if(goal.z>=0.&&uMorph>0.){ float k=clamp(uMorph*1.9-goal.z*.9,0.,1.); k=k*k*(3.-2.*k); vec3 T=uMP+vec3(goal.xy*uMS,(info.y-.5)*3.);
       T.xy+=vec2(sin(uTime*.7+info.y*40.),cos(uTime*.9+info.y*31.))*.16; vec2 a=T.xy-uPtr.xy; float l=length(a); T.xy+=a/max(l,.01)*uPtr.z*exp(-l*l*.012)*9.;
-      vec3 A=P; vec3 M=mix(A,T,k); M.y+=sin(k*3.1416)*(120.+info.y*260.); M.x+=sin(k*3.1416)*sin(info.y*50.)*160.; P=M; S=mix(S,.42,k); C=mix(C,vec3(1.,.62,.2)*(1.1+info.y*1.5),k); G=mix(uGain,1.,k); }
+      if(uBurst>0.){ vec2 bd=normalize(goal.xy+vec2(sin(info.y*77.),cos(info.y*53.))*.22+1e-4); float sl=floor(info.y*3.), sp=(.34+sl*.30+fract(info.y*3.)*.11)*uMS; T.xy+=bd*uBurst*sp; T.y-=uBurst*uBurst*uMS*.26; T.z+=sin(info.y*91.)*uBurst*26.; } vec3 A=P; vec3 M=mix(A,T,k); M.y+=sin(k*3.1416)*(120.+info.y*260.); M.x+=sin(k*3.1416)*sin(info.y*50.)*160.; P=M; S=mix(S,.42,k); C=mix(C,vec3(1.,.62,.2)*(1.1+info.y*1.5),k); G=mix(uGain,1.,k); if(uBurst>0.){ float sl=floor(info.y*3.); vec3 hue=sl<.5?vec3(1.,.93,.80):sl<1.5?vec3(1.,.52,.10):vec3(.24,.52,1.); C=mix(C,hue*3.0,min(1.,uBurst*1.6)*k); G*=1.+uBurst*(1.6+sin(uTime*30.+info.y*200.)); S*=1.+uBurst*.5; } }
     G*=.8+.2*sin(uTime*(1.+info.y*3.)+info.y*90.);`);
   const o = new THREE.Points(g, m); o.frustumCulled = false; return o;
 }
@@ -193,4 +194,19 @@ export function makeBlast() {
   const ring = (rx, y, size, tint) => { const g = new THREE.PlaneGeometry(2, 2); g.rotateX(rx); const o = new THREE.Mesh(g, new THREE.ShaderMaterial({ ...add, side: THREE.DoubleSide, vertexShader: `out vec2 v; uniform float uWave; void main(){ v=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position*${size.toFixed(1)},1.); }`, fragmentShader: `in vec2 v; out vec4 o; uniform float uWave,uTime; ${head} void main(){ if(uWave<=0.||hid()) discard; float r=length(v), a=atan(v.y,v.x), R=uWave*.97, d=r-R; float w=mix(.012,.05,uWave), e=exp(-d*d/(w*w)); float tail=smoothstep(R-.34,R,r)*step(r,R)*.05; o=vec4(${tint}*(e*2.1+tail)*pow(1.-uWave,1.25)*smoothstep(1.,.9,r),1.); }` })); o.position.y = y; return o; };
   const wave = ring(0, 0, 30, 'vec3(1.,.72,.38)'), wave2 = ring(-Math.PI / 2, -1.75, 60, 'vec3(.62,.74,1.)*.7');
   for (const o of [sparks, j1, j2, wave, wave2]) { o.frustumCulled = false; G.add(o); } return { G, U, wave2 };
+}
+
+/* reverse thrust: the engines blow the water on the runway forwards */
+export function makeReverse(n = 420) {
+  const p = [], a = []; for (let i = 0; i < n; i++) { p.push(i % 2 ? 5.75 : -5.75, .35 + rnd() * 1.2, -5.6); a.push(rnd(), rnd() * 2 - 1, rnd(), i % 2 ? 1 : -1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('seed', new THREE.Float32BufferAttribute(a, 4));
+  const o = new THREE.Points(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, uniforms: { uTime: { value: 0 }, uH: { value: 900 }, uV: { value: 0 }, uCol: { value: new THREE.Vector3() } },
+    vertexShader: `in vec4 seed; uniform float uTime,uH,uV; out float a; void main(){ float t=fract(uTime*(.8+seed.x*.5)+seed.x*7.); vec3 P=position; P.x+=seed.w*t*(2.+seed.z*9.)+seed.y*t*2.; P.y+=t*(1.-t*.6)*(1.5+seed.z*4.6); P.z-=(1.-(1.-t)*(1.-t))*(9.+seed.z*13.); vec4 m=modelViewMatrix*vec4(P,1.); gl_Position=projectionMatrix*m; gl_PointSize=min((.5+t*4.2)*uH*projectionMatrix[1][1]*.5/max(-m.z,.5),uH*.34); a=smoothstep(0.,.08,t)*(1.-t)*(1.-t)*.24*uV; }`,
+    fragmentShader: `in float a; out vec4 o; uniform vec3 uCol; void main(){ float r=length(gl_PointCoord-.5)*2.; o=vec4(uCol,a*smoothstep(1.,.1,r)); }` })); o.frustumCulled = false; o.renderOrder = 5; o.visible = false; return o;
+}
+/* one bolt of lightning, new every time: a jagged ribbon with side branches */
+export function makeBolt() {
+  const g = new THREE.BufferGeometry(), N = 900; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('k', new THREE.BufferAttribute(new Float32Array(N), 1).setUsage(THREE.DynamicDrawUsage));
+  const U = { uDepth: { value: null }, uI: { value: 0 }, uP: { value: 1 } }, o = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: U, vertexShader: `in float k; out float q; void main(){ q=k; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`, fragmentShader: `in float q; out vec4 o; uniform sampler2D uDepth; uniform float uI,uP; void main(){ if(gl_FragCoord.z>texelFetch(uDepth,ivec2(gl_FragCoord.xy),0).r) discard; float b=fract(q)*1.02, y=floor(q)/100.; if(y>uP) discard; o=vec4(vec3(.72,.84,1.3)*uI*b*17.,1.); }` })); o.frustumCulled = false; o.visible = false;
+  const strike = (a, b, cam) => { const P = [], K = [], up = new THREE.Vector3(), d = new THREE.Vector3(), s = new THREE.Vector3(), e = new THREE.Vector3(); const path = (A, B, n, jit, w, br, y0, y1) => { const pts = []; for (let i = 0; i <= n; i++) { const t = i / n, v = A.clone().lerp(B, t), f = Math.sin(t * Math.PI) * .7 + .3; if (i && i < n) { v.x += (Math.random() - .5) * jit * f; v.z += (Math.random() - .5) * jit * f; v.y += (Math.random() - .5) * jit * .3; } pts.push(v); } for (let i = 0; i < n; i++) { const p = pts[i], q = pts[i + 1]; d.subVectors(q, p); e.subVectors(cam, p); s.crossVectors(d, e).normalize().multiplyScalar(w * (1 - i / n * .45)); const k = Math.round(mixn(y0, y1, i / n) * 100) + br; for (const v of [p.clone().add(s), p.clone().sub(s), q.clone().add(s), p.clone().sub(s), q.clone().sub(s), q.clone().add(s)]) { P.push(v.x, v.y, v.z); K.push(k); } if (br > .9 && Math.random() < .3) { const L = A.distanceTo(B) * (.12 + Math.random() * .22), z = q.clone().add(new THREE.Vector3((Math.random() - .5) * L * 1.5, -L * (.5 + Math.random() * .5), (Math.random() - .5) * L)); path(q, z, 5, jit * .5, w * .45, .38, mixn(y0, y1, i / n), Math.min(1, mixn(y0, y1, i / n) + .25)); } } }; const mixn = (x, y, t) => x + (y - x) * t; const dist = a.distanceTo(cam); path(a, b, 16, a.distanceTo(b) * .17, dist * .0016, .98, 0, 1); const n = Math.min(N, K.length); g.attributes.position.array.set(P.slice(0, n * 3)); g.attributes.k.array.set(K.slice(0, n)); g.attributes.position.needsUpdate = g.attributes.k.needsUpdate = true; g.setDrawRange(0, n - n % 3); };
+  return { o, U, strike };
 }

@@ -6,7 +6,7 @@ export const MARK = 'M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.
 const NAVY = '#0e1a33', GOLD = '#f3a93a', WHITE = '#eef1f5';
 
 /* stations along the fuselage: z, half width, half height, centre height */
-const ST = [[-18.9, .02, .02, -.62], [-18.72, .3, .27, -.6], [-18.35, .58, .53, -.55], [-17.8, .88, .83, -.47], [-17, 1.2, 1.17, -.35], [-16, 1.5, 1.52, -.22], [-15, 1.71, 1.79, -.11], [-13.8, 1.88, 1.98, -.03], [-12.4, 1.96, 2.06, 0], [-10, 1.975, 2.07, 0], [7, 1.975, 2.07, 0], [9, 1.94, 1.98, .08], [11.5, 1.72, 1.7, .33], [14, 1.35, 1.32, .67], [16.2, .92, .92, 1.0], [17.8, .55, .57, 1.24], [18.6, .3, .32, 1.36], [18.9, .08, .1, 1.4]];
+const ST = [[-18.9, .001, .001, -.62], [-18.86, .22, .2, -.62], [-18.72, .46, .42, -.6], [-18.4, .78, .73, -.56], [-17.9, 1.08, 1.03, -.48], [-17.2, 1.36, 1.35, -.37], [-16.2, 1.63, 1.68, -.22], [-15.2, 1.81, 1.9, -.1], [-14, 1.92, 2.02, -.03], [-12.4, 1.96, 2.06, 0], [-10, 1.975, 2.07, 0], [7, 1.975, 2.07, 0], [9, 1.94, 1.98, .08], [11.5, 1.72, 1.7, .33], [14, 1.35, 1.32, .67], [16.2, .92, .92, 1.0], [17.8, .55, .57, 1.24], [18.6, .3, .32, 1.36], [18.9, .08, .1, 1.4]];
 const lerp = (a, b, t) => a + (b - a) * t;
 function curve(z, k) { // monotone-ish cubic through the stations
   let i = 0; while (i < ST.length - 2 && z > ST[i + 1][0]) i++;
@@ -57,7 +57,7 @@ function livery() {
   // belly and the rising tail sweep, both sides
   for (const s of [1, -1]) {
     const A = a => V(s > 0 ? a : 1 - a);
-    const sweep = (o, col) => { x.fillStyle = col; x.beginPath(); x.moveTo(U(-19), A(0)); x.lineTo(U(-19), A(.135 + o)); x.bezierCurveTo(U(-12), A(.128 + o), U(-2), A(.13 + o), U(5), A(.155 + o)); x.bezierCurveTo(U(9), A(.185 + o), U(11.5), A(.3 + o), U(14.2), A(.5)); x.lineTo(U(19), A(.5)); x.lineTo(U(19), A(0)); x.closePath(); x.fill(); };
+    const sweep = (o, col) => { x.fillStyle = col; x.beginPath(); x.moveTo(U(-18.2), A(0)); x.bezierCurveTo(U(-17.6), A(.09 + o), U(-16.2), A(.125 + o), U(-13), A(.13 + o)); x.bezierCurveTo(U(-9), A(.134 + o), U(-2), A(.13 + o), U(5), A(.155 + o)); x.bezierCurveTo(U(9), A(.185 + o), U(11.5), A(.3 + o), U(14.2), A(.5)); x.lineTo(U(19), A(.5)); x.lineTo(U(19), A(0)); x.closePath(); x.fill(); };
     sweep(.022, GOLD); sweep(.006, NAVY);
     // panel lines, faint
     x.strokeStyle = 'rgba(20,30,50,.10)'; x.lineWidth = 2; for (let z = -15; z < 17; z += 2.9) { x.beginPath(); x.moveTo(U(z), A(0)); x.lineTo(U(z), A(.5)); x.stroke(); }
@@ -69,8 +69,12 @@ function livery() {
       const on = Math.sin(k * 12.9898 + s * 4.1) * 43758.5453 % 1; const b = Math.abs(on); if (b > .16) { l.fillStyle = `rgba(255,${196 + b * 30 | 0},${120 + b * 50 | 0},${.45 + b * .55})`; l.beginPath(); l.roundRect((wx - w / 2) / 2, (wy - h / 2) / 2, w / 2, h / 2, 5); l.fill(); } }
     // cockpit glass
     x.fillStyle = '#070b14'; const zAt = (a, y) => { for (let z = -18.6; z < -13; z += .02) if (-Math.cos(a * Math.PI * 2) * curve(z, 2) + curve(z, 3) >= y) return z; return -13; };
-    for (const [a0, a1, b0, b1, t0, t1] of [[.4955, .425, .60, .58, 1.10, 1.07], [.417, .362, .575, .555, 1.06, .98], [.355, .328, .55, .56, .96, .80]]) { x.beginPath(); const N = 14, at = (k, y0, y1) => { const a = lerp(a0, a1, k / N); return [U(zAt(a, lerp(y0, y1, k / N))), A(a)]; }; for (let k = 0; k <= N; k++) x.lineTo(...at(k, b0, b1)); for (let k = N; k >= 0; k--) x.lineTo(...at(k, t0, t1)); x.closePath(); x.fill(); }
-    l.fillStyle = 'rgba(120,150,190,.10)'; l.fillRect(U(-17.2) / 2, Math.min(A(.32), A(.39)) / 2, (U(-15.5) - U(-17.2)) / 2, Math.abs(A(.39) - A(.32)) / 2);
+    // two windshields, a sliding window and a small rear one with its corner cut, as on a real airliner
+    const onSide = (z, y) => [U(z), A(.5 - Math.acos(Math.min(1, (y - curve(z, 3)) / curve(z, 2))) / (Math.PI * 2))];
+    const panes = [[], [], []], N = 16; for (let k = 0; k <= N; k++) { const a = lerp(.4945, .374, k / N); panes[0].push([U(zAt(a, lerp(.60, .56, k / N))), A(a)]); } for (let k = N; k >= 0; k--) { const a = lerp(.4945, .419, k / N); panes[0].push([U(zAt(a, lerp(1.17, 1.09, k / N))), A(a)]); }
+    const poly = (o, c) => c.forEach((q, i) => { const n = c[(i + 1) % c.length]; for (let k = 0; k < 10; k++) o.push(onSide(lerp(q[0], n[0], k / 10), lerp(q[1], n[1], k / 10))); });
+    poly(panes[1], [[-17.10, .55], [-16.28, .50], [-15.98, 1.03], [-16.40, 1.08]]); poly(panes[2], [[-16.14, .49], [-15.60, .47], [-15.42, .64], [-15.58, .93], [-15.84, 1.01]]);
+    for (const q of panes) { const line = (c, f) => { c.beginPath(); q.forEach(v => c.lineTo(v[0] * f, v[1] * f)); c.closePath(); }; x.lineJoin = 'round'; line(x, 1); x.strokeStyle = '#8d95a3'; x.lineWidth = 17; x.stroke(); x.strokeStyle = x.fillStyle = '#070b14'; x.lineWidth = 9; x.stroke(); x.fill(); line(l, .5); l.fillStyle = 'rgba(255,190,120,.10)'; l.fill(); }
     // the name. On the right side the nose is at the reader's right, so the letters run from tail to nose
     x.save(); x.translate(U(s > 0 ? -3.4 : -11.4), A(.352)); x.textAlign = 'left'; x.scale(-s, s);
     x.fillStyle = NAVY; x.font = '500 138px "Bodoni Moda", serif'; x.textBaseline = 'middle'; x.scale(1, .82 * W / LEN / (H / 12.7) * 0 + 1.45); x.fillText('Deskliner', 0, 0); x.restore();

@@ -30,7 +30,7 @@
 </main>
 <nav id="plan" aria-label="Flight plan"><output id="alt">On the ground</output><div class="line"><i id="planfill"></i></div><ol>
   <li><button type="button" data-p="0">Runway</button></li><li><button type="button" data-p=".22">Climb</button></li><li><button type="button" data-p=".435">Cruise</button></li><li><button type="button" data-p=".735">Sunset</button></li><li><button type="button" data-p=".85">Night</button></li><li><button type="button" data-p="1">Landing</button></li></ol></nav>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 <script>fetch('https://api.github.com/repos/flectecy/deskliner/releases/latest').then(r=>r.ok?r.json():null).then(r=>{const a=r&&(r.assets||[]).find(a=>/\.exe$/i.test(a.name));if(a)document.querySelectorAll('a.dl').forEach(l=>l.href=a.browser_download_url)}).catch(()=>{})</script>
 </body>
 </html>

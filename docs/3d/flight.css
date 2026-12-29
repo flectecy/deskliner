@@ -36,3 +36,5 @@ main .cabin h2 { max-width: 9ch; font-size: clamp(2.25rem, 3.6vw, 4.25rem); } .c
 .flat .photo-open { display: none; } .flat .after { padding-top: 0; }
 @media (max-width: 52rem), (max-aspect-ratio: 1/1) { .tools .photo-open { display: none; } #photoX { top: 14px; right: 18px; } .pbar3 { padding: 70px 18px 18px; gap: 8px 20px; } .cabin #startform { max-width: none; } .cabin .lead, .cabin .small { max-width: none; } main .cabin h2 { max-width: none; } .trust { margin-top: 16px; } #plan ol li { left: auto !important; } }
 .gl #plan, .gl .end > div { opacity: var(--out, 1); } .past #plan, .gl.past main .end { visibility: hidden; }
+.gl .end { padding-bottom: 250px !important; } @media (max-width: 52rem), (max-aspect-ratio: 1/1) { .gl .end { padding-bottom: 128px !important; } }
+@media (max-width: 52rem), (max-aspect-ratio: 1/1) { .gl main > section > div { width: 100%; } .cabin #startform { min-width: 0; width: 100%; } }

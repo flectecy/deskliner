@@ -13,8 +13,8 @@ export const DAY = [ // p, zenith, middle, band, horizon, sun colour, sun streng
   [.75, '#1b2668', '#5a4490', '#d45c82', '#ff8c4e', '#ff8a45', 2.2, 2.6, 36, .2, .62, 1.12],
   [.777, '#121c50', '#3a357a', '#a04878', '#de6e50', '#ff8048', .8, 1.2, 35, .5, .6, 1.2],
   [.80, '#0a1336', '#1f275e', '#503468', '#824a62', '#ff7a40', .28, .4, 34, .7, .55, 1.3],
-  [.86, '#060d28', '#0e1b48', '#1b2756', '#2c3764', '#9fb4e6', .34, 34, -40, 1, .34, 1.4],
-  [1, '#050a1e', '#0c1740', '#18234e', '#28325c', '#9fb4e6', .3, 36, -44, 1, .33, 1.45],
+  [.86, '#060d28', '#0e1b48', '#1b2756', '#2c3764', '#9fb4e6', .34, 20, -14, 1, .34, 1.4],
+  [1, '#050a1e', '#0c1740', '#18234e', '#28325c', '#9fb4e6', .3, 21, -11, 1, .33, 1.45],
 ].map(r => ({ p: r[0], z: L(r[1]), m: L(r[2]), b: L(r[3]), h: L(r[4]), s: L(r[5]), i: r[6], e: r[7], a: r[8], st: r[9], am: r[10], x: r[11] }));
 const mix = (a, b, t) => Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * t) : a + (b - a) * t;
 export function dayAt(p) { let i = 0; while (i < DAY.length - 2 && p > DAY[i + 1].p) i++; const a = DAY[i], b = DAY[i + 1]; let t = Math.min(1, Math.max(0, (p - a.p) / (b.p - a.p))); t = t * t * (3 - 2 * t); const o = {}; for (const k in a) o[k] = mix(a[k], b[k], t); return o; }
@@ -29,6 +29,6 @@ vec3 skyc(vec3 d,float full){
   c=mix(c,hor*.55+uMid*.12,smoothstep(0.,-.25,h));
   float low=exp(-abs(h)*5.);
   c+=uSunC*min(uSunI,3.)*(pow(s,5.)*.10*low+pow(s,48.)*.16+pow(s,420.)*.5);
-  if(full>.5){ c+=uSunC*uSunI*smoothstep(.99985,.99994,s)*14.;
+  if(full>.5){ c+=uSunC*uSunI*smoothstep(.99985,.99994,s)*14.*(1.-smoothstep(.5,.8,uStars));
     if(uStars>.01&&h>-.02){vec3 q=d*210.;vec3 f=floor(q);float r=h31(f);vec3 o=vec3(h31(f+7.),h31(f+13.),h31(f+29.))*.6+.2;float m=smoothstep(.22,0.,length(q-f-o));c+=vec3(.85,.92,1.)*m*step(.982,r)*(.35+2.6*pow(h31(f+3.),6.))*uStars*smoothstep(-.02,.25,h);}}
   return c; }`;

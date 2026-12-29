@@ -57,3 +57,5 @@ One fixed three.js world, driven by scroll. Source in `site3d/src`, build with `
 - `trace.js`: per-pixel ray traced reflections on paint and metal (hull, engines, wings, clouds, runway, sky). Off from detail level 3.
 - Photo mode: orbit, four places, a sky slider, saves 2560x1440 and 1170x2532 with the mark.
 - The page after the landing is copied from `docs/index.html` by `site3d/after.py`; its styles are `style.css` scoped to `.after`.
+- Around the cabin the camera never jumps: the flight eases to a stop (`EASE`), the cabin hangs behind the camera, and the big move to the sunset side happens while you sit (offset on `CAM`). Lamps are dimmed, not removed, and every material is built behind the loader.
+- `makeAirport`, `makeSkyline`, `makeTrails` in `world.js`; mountains and moon are drawn in the sky shader. Trails are drawn after the clouds, with their own depth test.

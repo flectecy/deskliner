@@ -6,7 +6,7 @@ export const MARK = 'M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.
 const NAVY = '#0e1a33', GOLD = '#f3a93a', WHITE = '#eef1f5';
 
 /* stations along the fuselage: z, half width, half height, centre height */
-const ST = [[-18.9, .001, .001, -.62], [-18.86, .22, .2, -.62], [-18.72, .46, .42, -.6], [-18.4, .78, .73, -.56], [-17.9, 1.08, 1.03, -.48], [-17.2, 1.36, 1.35, -.37], [-16.2, 1.63, 1.68, -.22], [-15.2, 1.81, 1.9, -.1], [-14, 1.92, 2.02, -.03], [-12.4, 1.96, 2.06, 0], [-10, 1.975, 2.07, 0], [7, 1.975, 2.07, 0], [9, 1.94, 1.98, .08], [11.5, 1.72, 1.7, .33], [14, 1.35, 1.32, .67], [16.2, .92, .92, 1.0], [17.8, .55, .57, 1.24], [18.6, .3, .32, 1.36], [18.9, .08, .1, 1.4]];
+const ST = [[-18.9, 0.001, 0.001, -0.56], [-18.86, 0.21, 0.195, -0.555], [-18.74, 0.42, 0.375, -0.545], [-18.45, 0.72, 0.625, -0.535], [-17.95, 1.05, 0.885, -0.515], [-17.45, 1.3, 1.08, -0.48], [-17.15, 1.42, 1.215, -0.425], [-16.7, 1.56, 1.42, -0.32], [-16.2, 1.69, 1.615, -0.215], [-15.6, 1.8, 1.79, -0.12], [-14.8, 1.89, 1.945, -0.045], [-13.8, 1.955, 2.04, -0.01], [-12.5, 1.975, 2.07, 0.0], [-10, 1.975, 2.07, 0], [7, 1.975, 2.07, 0], [9, 1.94, 1.98, .08], [11.5, 1.72, 1.7, .33], [14, 1.35, 1.32, .67], [16.2, .92, .92, 1.0], [17.8, .55, .57, 1.24], [18.6, .3, .32, 1.36], [18.9, .08, .1, 1.4]];
 const lerp = (a, b, t) => a + (b - a) * t;
 function curve(z, k) { // monotone-ish cubic through the stations
   let i = 0; while (i < ST.length - 2 && z > ST[i + 1][0]) i++;
@@ -51,7 +51,7 @@ const mirrorX = g => { const m = g.clone(); m.scale(-1, 1, 1); const ix = m.inde
 
 /* ---- the livery, painted on a canvas: colour and the lit cabin windows ---- */
 function livery() {
-  const W = 4096, H = 2048, c = document.createElement('canvas'), e = document.createElement('canvas'); c.width = W; c.height = H; e.width = W / 2; e.height = H / 2; const x = c.getContext('2d'), l = e.getContext('2d');
+  const W = 4096, H = 2048, c = document.createElement('canvas'), e = document.createElement('canvas'); c.width = W; c.height = H; e.width = W / 2; e.height = H / 2; const rc = document.createElement('canvas'); rc.width = W / 2; rc.height = H / 2; const ro = rc.getContext('2d'); ro.fillStyle = '#585858'; ro.fillRect(0, 0, W / 2, H / 2); const x = c.getContext('2d'), l = e.getContext('2d');
   const U = z => (z - Z0) / LEN * W, V = a => (1 - a) * H; // a: 0 bottom, .25 right, .5 top, .75 left
   x.fillStyle = WHITE; x.fillRect(0, 0, W, H); l.fillStyle = '#000'; l.fillRect(0, 0, W, H);
   // belly and the rising tail sweep, both sides
@@ -71,26 +71,45 @@ function livery() {
     x.fillStyle = '#070b14'; const zAt = (a, y) => { for (let z = -18.6; z < -13; z += .02) if (-Math.cos(a * Math.PI * 2) * curve(z, 2) + curve(z, 3) >= y) return z; return -13; };
     // two windshields, a sliding window and a small rear one with its corner cut, as on a real airliner
     const onSide = (z, y) => [U(z), A(.5 - Math.acos(Math.min(1, (y - curve(z, 3)) / curve(z, 2))) / (Math.PI * 2))];
-    const panes = [[], [], []], N = 16; for (let k = 0; k <= N; k++) { const a = lerp(.4945, .374, k / N); panes[0].push([U(zAt(a, lerp(.60, .56, k / N))), A(a)]); } for (let k = N; k >= 0; k--) { const a = lerp(.4945, .419, k / N); panes[0].push([U(zAt(a, lerp(1.17, 1.09, k / N))), A(a)]); }
+    const panes = [[], [], []], N = 16; for (let k = 0; k <= N; k++) { const a = lerp(.4945, .372, k / N); panes[0].push([U(zAt(a, lerp(.66, .60, k / N))), A(a)]); } for (let k = N; k >= 0; k--) { const a = lerp(.4945, .417, k / N); panes[0].push([U(zAt(a, lerp(1.27, 1.17, k / N))), A(a)]); }
     const poly = (o, c) => c.forEach((q, i) => { const n = c[(i + 1) % c.length]; for (let k = 0; k < 10; k++) o.push(onSide(lerp(q[0], n[0], k / 10), lerp(q[1], n[1], k / 10))); });
-    poly(panes[1], [[-17.10, .55], [-16.28, .50], [-15.98, 1.03], [-16.40, 1.08]]); poly(panes[2], [[-16.14, .49], [-15.60, .47], [-15.42, .64], [-15.58, .93], [-15.84, 1.01]]);
-    for (const q of panes) { const line = (c, f) => { c.beginPath(); q.forEach(v => c.lineTo(v[0] * f, v[1] * f)); c.closePath(); }; x.lineJoin = 'round'; line(x, 1); x.strokeStyle = '#8d95a3'; x.lineWidth = 17; x.stroke(); x.strokeStyle = x.fillStyle = '#070b14'; x.lineWidth = 9; x.stroke(); x.fill(); line(l, .5); l.fillStyle = 'rgba(255,190,120,.10)'; l.fill(); }
+    poly(panes[1], [[-16.72, .59], [-15.92, .54], [-15.63, 1.09], [-16.03, 1.16]]); poly(panes[2], [[-15.79, .53], [-15.22, .51], [-15.04, .68], [-15.20, .99], [-15.50, 1.08]]);
+    for (const q of panes) { const line = (c, f) => { c.beginPath(); q.forEach(v => c.lineTo(v[0] * f, v[1] * f)); c.closePath(); }; x.lineJoin = 'round'; line(x, 1); x.strokeStyle = '#a9b0bc'; x.lineWidth = 22; x.stroke(); x.strokeStyle = '#4a5160'; x.lineWidth = 14; x.stroke(); x.strokeStyle = x.fillStyle = '#070b14'; x.lineWidth = 9; x.stroke(); x.fill(); line(ro, .5); ro.fillStyle = ro.strokeStyle = '#0a0a0a'; ro.lineWidth = 3; ro.stroke(); ro.fill(); line(l, .5); l.fillStyle = 'rgba(255,190,120,.10)'; l.fill(); }
+    // the radome: its joint, lightning strips and a slightly warmer paint
+    const zr = -17.62, rx = U(zr); x.fillStyle = 'rgba(214,208,196,.20)'; x.fillRect(0, 0, rx, H); x.strokeStyle = 'rgba(30,38,54,.34)'; x.lineWidth = 2; x.beginPath(); x.moveTo(rx, 0); x.lineTo(rx, H); x.stroke(); x.strokeStyle = 'rgba(60,66,80,.28)'; x.lineWidth = 2; for (const a of [.12, .22, .33, .43]) { x.beginPath(); x.moveTo(U(-18.55), A(a)); x.lineTo(rx, A(a)); x.stroke(); }
+    // service panels and markings around the nose
+    x.strokeStyle = 'rgba(25,34,52,.30)'; x.lineWidth = 2; for (const [z, a, w, h] of [[-16.9, .17, 74, 60], [-15.9, .15, 96, 66], [-15.2, .235, 60, 44], [-14.4, .15, 70, 60], [-16.35, .27, 40, 40]]) { x.beginPath(); x.roundRect(U(z), A(a) - h / 2, w, h, 9); x.stroke(); }
+    x.fillStyle = 'rgba(190,60,48,.85)'; x.fillRect(U(-16.62), A(.238) - 2, 26, 4);
+    // the door: window, handle and a grey sill
+    x.fillStyle = '#0a101c'; x.beginPath(); x.roundRect(U(-13.4) + 34, A(.31) - 24, 20, 48, 9); x.fill(); x.fillStyle = 'rgba(40,48,64,.6)'; x.fillRect(U(-13.4) + 12, A(.262) - 5, 26, 10); x.fillStyle = 'rgba(150,158,172,.9)'; x.fillRect(U(-13.4) - 4, A(.19) - 5, 96, 10);
+    // years of weather: faint streaks along the airflow
+    for (let k = 0; k < 46; k++) { const r1 = Math.sin(k * 91.7 + s) * .5 + .5, r2 = Math.sin(k * 37.3 + s * 2) * .5 + .5; x.fillStyle = `rgba(70,66,58,${.012 + r2 * .022})`; x.fillRect(U(-16 + r1 * 30), A(.17 + r2 * .2), 160 + r2 * 420, 3 + r1 * 7); }
     // the name. On the right side the nose is at the reader's right, so the letters run from tail to nose
     x.save(); x.translate(U(s > 0 ? -3.4 : -11.4), A(.352)); x.textAlign = 'left'; x.scale(-s, s);
     x.fillStyle = NAVY; x.font = '500 138px "Bodoni Moda", serif'; x.textBaseline = 'middle'; x.scale(1, .82 * W / LEN / (H / 12.7) * 0 + 1.45); x.fillText('Deskliner', 0, 0); x.restore();
   }
-  const map = new THREE.CanvasTexture(c), em = new THREE.CanvasTexture(e); map.colorSpace = em.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16; em.anisotropy = 8; return { map, em };
+  const map = new THREE.CanvasTexture(c), em = new THREE.CanvasTexture(e); map.colorSpace = em.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16; em.anisotropy = 8; const rm = new THREE.CanvasTexture(rc); rm.anisotropy = 8; return { map, em, rm };
 }
 function finTexture() { const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'); x.fillStyle = NAVY; x.fillRect(0, 0, 1024, 1024); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 
 export function buildPlane() {
-  const G = new THREE.Group(), { map, em } = livery();
+  const G = new THREE.Group(), { map, em, rm } = livery();
   const paint = o => new THREE.MeshPhysicalMaterial({ roughness: .34, metalness: 0, clearcoat: .7, clearcoatRoughness: .12, ...o });
-  const M = { body: paint({ map, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0 }), white: paint({ color: '#dfe4ea' }), wing: paint({ color: '#aeb7c4', roughness: .42, clearcoat: .3 }), navy: paint({ color: NAVY }), gold: paint({ color: GOLD, roughness: .3 }),
+  const M = { body: paint({ map, roughness: 1, roughnessMap: rm, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0 }), white: paint({ color: '#dfe4ea' }), wing: paint({ color: '#aeb7c4', roughness: .42, clearcoat: .3 }), navy: paint({ color: NAVY }), gold: paint({ color: GOLD, roughness: .3 }),
     lip: new THREE.MeshStandardMaterial({ color: '#d5dbe4', metalness: 1, roughness: .16 }), dark: new THREE.MeshStandardMaterial({ color: '#10141c', metalness: .5, roughness: .5 }), fan: new THREE.MeshStandardMaterial({ color: '#59616e', metalness: .9, roughness: .32, side: THREE.DoubleSide }), tyre: new THREE.MeshStandardMaterial({ color: '#0c0d10', roughness: .9 }) };
   const add = (g, m, p = G) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
   add(fuselage(), M.body);
 
+  // probes, vanes, wipers and antennas: small, but without them a nose looks like a toy
+  const onHull = (z, a, off = 0) => { const A = a * Math.PI * 2; return new THREE.Vector3(Math.sin(A) * (curve(z, 1) + off), -Math.cos(A) * (curve(z, 2) + off) + curve(z, 3), z); };
+  const rod = (p, q, r, m) => { const d = q.clone().sub(p), g = new THREE.CylinderGeometry(r, r, d.length(), 10); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())); g.translate(...p.clone().add(q).multiplyScalar(.5).toArray()); return add(g, m); };
+  for (const s of [1, -1]) { const S = a => s > 0 ? a : 1 - a;
+    for (const [z, a] of [[-16.75, .235], [-16.45, .205]]) { const f = onHull(z, S(a)), t = onHull(z, S(a), .13); rod(f, t, .022, M.lip); rod(t, t.clone().add(new THREE.Vector3(0, 0, -.26)), .018, M.lip); }
+    const v = onHull(-15.7, S(.225), .02); rod(v, onHull(-15.62, S(.225), .16), .02, M.dark);
+    { const zy = (A, y) => { for (let z = -18.6; z < -13; z += .02) if (-Math.cos(A * Math.PI * 2) * curve(z, 2) + curve(z, 3) >= y) return z; return -13; }, W = (A, y, o) => onHull(zy(A, y), S(A), o); rod(W(.486, .60, .02), W(.462, .735, .03), .014, M.dark); rod(W(.484, .715, .028), W(.405, .69, .028), .012, M.dark); }
+  }
+  for (const [z, up, h, l] of [[-9.5, 1, .34, .5], [3.2, 1, .3, .45], [-11.2, -1, .3, .42]]) { const g = new THREE.CylinderGeometry(.02, .05, h, 4); g.scale(.55, 1, l / .1); g.translate(0, up * (curve(z, 2) + h / 2 - .03) + curve(z, 3), z); if (up < 0) g.rotateZ(0); add(g, M.white); }
+  { const g = new THREE.SphereGeometry(1, 24, 12); g.scale(.5, .3, 1.5); g.translate(0, 2.0, 5.2); add(g, M.white); }
   // wings with a raked, curved sharklet
   const D = Math.tan(5.1 * Math.PI / 180), sec = [{ p: [0, -1.15, -5.6], c: 8.2, t: .15, w: 3 }, { p: [1.9, -1.1, -4.7], c: 7.3, t: .145, w: 3 }, { p: [6.4, -1.1 + 4.5 * D, -2.35], c: 4.15, t: .12, w: 1.5 }, { p: [16.2, -1.1 + 14.3 * D, 2.9], c: 1.75, t: .11, w: -.5 }, { p: [16.75, .3, 3.25], c: 1.55, t: .1, a: 35 }, { p: [17.05, .85, 3.6], c: 1.3, t: .09, a: 68 }, { p: [17.3, 2.5, 4.75], c: .55, t: .09, a: 80 }];
   const w = wing(sec), wl = mirrorX(w); add(w, M.wing); add(wl, M.wing);

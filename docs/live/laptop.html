@@ -168,15 +168,16 @@
 <style>html{background:#0b1220}#arrive,#intro,#bpass,.tipx,.yoke{display:none!important}
 .work{position:fixed;z-index:20;left:47%;top:15%;width:560px;height:392px;border-radius:12px;background:#f7f8fb;color:#1b2333;box-shadow:0 30px 70px rgba(6,12,28,.42),0 0 0 1px rgba(6,12,28,.12);font:400 19px/1.55 system-ui,sans-serif;overflow:hidden}
 .work .t{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#e9ecf2;font-size:15px;color:#4a5469}.work .t i{font-style:normal;letter-spacing:9px}
-.work .d{padding:26px 34px}.work h2{margin:0 0 12px;font:650 29px/1.2 system-ui,sans-serif;color:#141b2a}.work p{margin:0 0 12px;color:#4a5469}.work u{display:inline-block;width:2px;height:22px;background:#d8892a;vertical-align:-4px;animation:k 1.1s steps(1) infinite}@keyframes k{50%{opacity:0}}</style>
+.work .d{padding:26px 34px}.work h2{margin:0 0 12px;font:650 29px/1.2 system-ui,sans-serif;color:#141b2a}.work p{margin:0 0 12px;color:#4a5469}.work u{display:inline-block;width:2px;height:22px;background:#d8892a;vertical-align:-4px;animation:k 1.1s steps(1) infinite}@keyframes k{50%{opacity:0}}.spd{position:fixed;z-index:21;right:34px;top:26px;display:flex;align-items:center;gap:12px;height:46px;padding:0 20px;border-radius:99px;background:rgba(8,14,30,.78);color:#eef2f8;font:500 19px/1 system-ui,sans-serif;opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .4s}.spd.on{opacity:1;transform:none}.spd b{font-weight:650;color:#f3a93a;font-variant-numeric:tabular-nums}.spd svg{width:20px;height:16px;fill:#f3a93a}</style>
+<div class="spd" id="spd"><svg viewBox="0 0 20 16"><path d="M0 1l9 7-9 7zM10 1l9 7-9 7z"/></svg><span>Test flight, sped up <b id="spx">60x</b></span></div>
 <div class="work"><div class="t"><span id="wt">Document</span><i>&#8211;&#9633;&#215;</i></div><div class="d"><h2 id="wh">Finish chapter 4</h2><p id="wp">Your work goes here. Deskliner stays behind it.</p><p><u></u></p></div></div>
 <script>
 /* the laptop in the 3D flight: the real Deskliner scene. Start flies the demo circuit, sped up. Nothing is saved, nothing is sent. */
 (function(){var S={'deskliner-intro':'1','deskliner-panel':'0','deskliner-clock':'1','deskliner-tod':'3','deskliner-wx':'clear','deskliner-xmas':'0','deskliner-ultra':'0','deskliner-sound':'0','deskliner-cabin':'0','deskliner-pa':'0'};
  var no=function(){};window.hostApp={debug:1,info:{tb:0,ver:'web',lic:{ok:true,key:''},host:{}},store:S,set:function(k,v){S[k]=v},hit:no,panel:no,host:no,manual:no,notify:no,onCmd:no,license:function(){return{ok:true}}};
- var fly=false;window.takeoff=function(t){if(t)document.getElementById('wh').textContent=t;document.getElementById('wp').textContent='Your work goes here. The flight keeps the time.';fly=true;var b=document.getElementById('s-demo');if(b&&!b.disabled)b.click()};
+ var fly=false;window.takeoff=function(t){if(t)document.getElementById('wh').textContent=t;document.getElementById('wp').textContent='Your work goes here. The flight keeps the time.';fly=true;document.getElementById('spd').classList.add('on');var b=document.getElementById('s-demo');if(b&&!b.disabled)b.click()};
  addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#bar-go')){e.stopPropagation();e.preventDefault();window.takeoff()}},true);
- setInterval(function(){var sp=document.getElementById('b-speed'),d=window.__dl;if(!fly||!sp||!d||!d.a)return;var ph=d.a.ph;sp.value=ph==='PARKED'?'60':(ph==='PUSH'||ph==='TAXI'||ph==='LINEUP'||ph==='TAXIIN')?'60':ph==='ROLL'?'4':'4'},200)})();
+ setInterval(function(){var sp=document.getElementById('b-speed'),d=window.__dl;if(!fly||!sp||!d||!d.a)return;var ph=d.a.ph;sp.value=ph==='PARKED'?'60':(ph==='PUSH'||ph==='TAXI'||ph==='LINEUP'||ph==='TAXIIN')?'60':ph==='ROLL'?'4':'4';document.getElementById('spx').textContent=sp.value+'x'},200)})();
 </script>
 <script src="deskliner.js"></script>
 </body>

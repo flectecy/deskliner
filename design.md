@@ -73,3 +73,7 @@ One fixed three.js world, driven by scroll. Source in `site3d/src`, build with `
 - Clicks: tail = paint wave to the next app livery (`repaint`, `LIV`), sky = lightning (`lightning`, `makeBolt`), gold mark after landing = fireworks (`uBurst`), engine = engine show. No real airline liveries.
 - Reduced motion or no WebGL2: none of this runs.
 - Clicks, second set: hull in the air = barrel roll with two vapour ribbons (`barrel`, `makeRibbon`; `rollAt` and the shader's `A()` must stay equal), hull on the ground = wave through the cabin lights (`cabinWave`), runway = ring of light over the wet surface and the runway lights (`runwayWave`, `uWv`). The hull tooltip shows until it has been used once. A roll finishes five times faster when the visitor scrolls into the cabin or near the ground.
+- Engine: opens and stays open (`en.hold`) with a name on each part (`#engparts`, `engineLabels`). Click, Escape, Enter or space closes it (`release`) and the bang follows; scrolling away closes it fast.
+- Weather (`weather`, `weatherDraw`, `makeWeather`): clear, rain, snow, from the header button and photo mode. It only exists below the clouds, except in photo mode. Snow settles on the ground (`uSnow`), rain makes rings in the puddles (`uRain`). Phones have it in photo mode only.
+- Finds: seven click effects, kept in `localStorage.dsk3d`. All seven unlock the gold livery (`GOLD`, `LIV[3]`). The counter on the flight plan stays hidden until the first find.
+- Sunset (`DAY` .68 to .80): gold and orange under blue. No pink or purple.

@@ -22,7 +22,7 @@ function grid(nu, nv, f) { // f(u,v) -> [x,y,z]
   const p = [], uv = [], ix = [];
   for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { p.push(...f(i / nu, j / nv)); uv.push(i / nu, j / nv); }
   for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); return g;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); g.userData = { nu, nv }; return g;
 }
 /* close the seam of a tube: the first and last column share their normals */
 function seam(g, nu, nv) { const n = g.attributes.normal; for (let i = 0; i <= nu; i++) { const a = i * (nv + 1), b = a + nv, v = [0, 1, 2].map(k => n.array[a * 3 + k] + n.array[b * 3 + k]), l = Math.hypot(...v) || 1; for (const q of [a, b]) for (let k = 0; k < 3; k++) n.array[q * 3 + k] = v[k] / l; } return g; }
@@ -92,13 +92,26 @@ function livery() {
 }
 function finTexture() { const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'); x.fillStyle = NAVY; x.fillRect(0, 0, 1024, 1024); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 
+/* cut a surface into loose panels: every panel knows its own middle and which way is out */
+function panels(g, pu, pv) {
+  const { nv } = g.userData, P = g.attributes.position, N = g.attributes.normal, T = g.attributes.uv, src = g.index.array, map = new Map(), out = { p: [], n: [], t: [], id: [] }, ix = [], sum = [];
+  for (let t = 0; t < src.length; t += 3) { const c = Math.floor(t / 6), i = Math.floor(c / nv), j = c % nv, pi = Math.floor(i / pu), pj = Math.floor((j + (pi % 2 ? pv >> 1 : 0)) / pv), k = pi * 1000 + pj; sum[k] ??= [0, 0, 0, 0, 0, 0, 0]; for (let q = 0; q < 3; q++) { const v = src[t + q], key = k * 1e6 + v; let w = map.get(key); if (w === undefined) { w = out.id.length; map.set(key, w); out.id.push(k); const S = sum[k]; for (let a = 0; a < 3; a++) { const x = P.array[v * 3 + a], y = N.array[v * 3 + a]; out.p.push(x); out.n.push(y); S[a] += x; S[a + 3] += y; } S[6]++; out.t.push(T.array[v * 2], T.array[v * 2 + 1]); } ix.push(w); } }
+  const c4 = [], n3 = []; for (const k of out.id) { const S = sum[k], l = Math.hypot(S[3], S[4], S[5]) || 1; c4.push(S[0] / S[6], S[1] / S[6], S[2] / S[6], 2); n3.push(S[3] / l, S[4] / l, S[5] / l); }
+  const o = new THREE.BufferGeometry(), F = (a, n) => new THREE.Float32BufferAttribute(a, n); o.setAttribute('position', F(out.p, 3)); o.setAttribute('normal', F(out.n, 3)); o.setAttribute('uv', F(out.t, 2)); o.setAttribute('aC', F(c4, 4)); o.setAttribute('aN', F(n3, 3)); o.setIndex(ix); return o;
+}
+
 export function buildPlane() {
   const G = new THREE.Group(), { map, em, rm } = livery();
   const paint = o => new THREE.MeshPhysicalMaterial({ roughness: .34, metalness: 0, clearcoat: .7, clearcoatRoughness: .12, ...o });
   const M = { body: paint({ map, roughness: 1, roughnessMap: rm, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0 }), white: paint({ color: '#dfe4ea' }), wing: paint({ color: '#aeb7c4', roughness: .42, clearcoat: .3 }), navy: paint({ color: NAVY }), gold: paint({ color: GOLD, roughness: .3 }),
     lip: new THREE.MeshStandardMaterial({ color: '#d5dbe4', metalness: 1, roughness: .16 }), dark: new THREE.MeshStandardMaterial({ color: '#10141c', metalness: .5, roughness: .5 }), fan: new THREE.MeshStandardMaterial({ color: '#59616e', metalness: .9, roughness: .32, side: THREE.DoubleSide }), tyre: new THREE.MeshStandardMaterial({ color: '#0c0d10', roughness: .9 }) };
   const add = (g, m, p = G) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
-  add(fuselage(), M.body);
+  // skin: the outside in panels, the frame that shows when they lift, and a plain copy to feel for the pointer
+  const touchable = [], frames = []; const frameM = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: { uHits: { value: null }, uGlow: { value: 1 } },
+    vertexShader: `out vec3 q; void main(){ q=position-normal*.10; gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.); }`,
+    fragmentShader: `in vec3 q; out vec4 o; uniform vec4 uHits[8]; uniform float uGlow; float ln(float x,float w){ float f=abs(fract(x)-.5), e=fwidth(x)*1.2; return smoothstep(.5-w-e,.5-w+e,f); } void main(){ float a=0.; for(int i=0;i<8;i++) a=max(a,uHits[i].w*smoothstep(4.6,.2,distance(q,uHits[i].xyz))); float an=atan(q.x,q.y); float r=length(q.xy)<2.4&&abs(q.x)<2.3?max(ln(q.z*1.9,.10),ln(an*4.8,.05)):max(ln(q.x*1.25,.09),ln(q.z*1.1-q.x*.4,.05)); r=max(r,ln(q.z*.475,.05)*.0); vec3 c=vec3(.012,.016,.03)+vec3(1.,.60,.18)*(r*2.6+.10)*a*a*uGlow; o=vec4(c,1.); }` });
+  const skin = (g, m, pu, pv) => { const o = add(panels(g, pu, pv), m); o.frustumCulled = false; const f = new THREE.Mesh(g, frameM); f.visible = false; G.add(f); frames.push(f); const t = new THREE.Mesh(g, frameM); t.visible = false; G.add(t); touchable.push(t); return o; };
+  skin(fuselage(), M.body, 5, 6);
 
   // probes, vanes, wipers and antennas: small, but without them a nose looks like a toy
   const onHull = (z, a, off = 0) => { const A = a * Math.PI * 2; return new THREE.Vector3(Math.sin(A) * (curve(z, 1) + off), -Math.cos(A) * (curve(z, 2) + off) + curve(z, 3), z); };
@@ -112,7 +125,7 @@ export function buildPlane() {
   { const g = new THREE.SphereGeometry(1, 24, 12); g.scale(.5, .3, 1.5); g.translate(0, 2.0, 5.2); add(g, M.white); }
   // wings with a raked, curved sharklet
   const D = Math.tan(5.1 * Math.PI / 180), sec = [{ p: [0, -1.15, -5.6], c: 8.2, t: .15, w: 3 }, { p: [1.9, -1.1, -4.7], c: 7.3, t: .145, w: 3 }, { p: [6.4, -1.1 + 4.5 * D, -2.35], c: 4.15, t: .12, w: 1.5 }, { p: [16.2, -1.1 + 14.3 * D, 2.9], c: 1.75, t: .11, w: -.5 }, { p: [16.75, .3, 3.25], c: 1.55, t: .1, a: 35 }, { p: [17.05, .85, 3.6], c: 1.3, t: .09, a: 68 }, { p: [17.3, 2.5, 4.75], c: .55, t: .09, a: 80 }];
-  const w = wing(sec), wl = mirrorX(w); add(w, M.wing); add(wl, M.wing);
+  const w = wing(sec), wl = mirrorX(w); skin(w, M.wing, 7, 6); skin(wl, M.wing, 7, 6);
   // gold tips on the sharklets
   const tip = wing(sec.slice(4).map(s => ({ ...s, t: s.t * 1.08 }))); add(tip, M.navy); add(mirrorX(tip), M.navy);
   // wing box fairing
@@ -120,9 +133,9 @@ export function buildPlane() {
   // flap track fairings
   for (const s of [1, -1]) for (const [x, y, z, l] of [[4.4, -1.18, 1.6, 1.7], [8, -.86, 2.1, 1.35], [11.3, -.56, 3.1, 1.05]]) { const g = new THREE.SphereGeometry(1, 14, 10); g.scale(.15, .2, l); g.translate(x * s, y, z); add(g, M.wing); }
   // tailplane
-  const st = wing([{ p: [.3, 1.35, 13.4], c: 3.5, t: .1 }, { p: [6.2, 1.95, 17.0], c: 1.35, t: .09 }]); add(st, M.wing); add(mirrorX(st), M.wing);
+  const st = wing([{ p: [.3, 1.35, 13.4], c: 3.5, t: .1 }, { p: [6.2, 1.95, 17.0], c: 1.35, t: .09 }]); skin(st, M.wing, 5, 6); skin(mirrorX(st), M.wing, 5, 6);
   // fin
-  const fin = [{ p: [0, 1.5, 9.4], c: 7.6, t: .085, a: 90 }, { p: [0, 2.3, 11.2], c: 6, t: .09, a: 90 }, { p: [0, 8.1, 15.75], c: 2.25, t: .085, a: 90 }]; add(wing(fin), M.navy);
+  const fin = [{ p: [0, 1.5, 9.4], c: 7.6, t: .085, a: 90 }, { p: [0, 2.3, 11.2], c: 6, t: .09, a: 90 }, { p: [0, 8.1, 15.75], c: 2.25, t: .085, a: 90 }]; skin(wing(fin), M.navy, 6, 6);
   // the mark on the fin
   const mk = document.createElement('canvas'); mk.width = mk.height = 512; const mx = mk.getContext('2d'); mx.scale(512 / 24, 512 / 24); mx.fillStyle = GOLD; mx.fill(new Path2D(MARK)); const mt = new THREE.CanvasTexture(mk); mt.colorSpace = THREE.SRGBColorSpace; mt.anisotropy = 8;
   for (const s of [1, -1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 3.3), new THREE.MeshPhysicalMaterial({ map: mt, transparent: true, depthWrite: false, envMapIntensity: .6, roughness: .3, clearcoat: .7, polygonOffset: true, polygonOffsetFactor: -2, emissive: GOLD, emissiveMap: mt, emissiveIntensity: .06 })); if (s < 0) { const uv = m.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); } m.position.set(.235 * s, 4.75, 15.35); m.rotation.y = s * Math.PI / 2; m.rotation.order = 'YXZ'; if (s < 0) m.scale.x = 1; m.rotation.x = 0; m.rotation.z = 0; if (s < 0) m.scale.x = 1; G.add(m); m.userData.mark = s; }
@@ -149,5 +162,5 @@ export function buildPlane() {
 
   // lights: position (x,y,z), colour, kind
   const LT = [[17.1, .6, 3.5, 0x36ff7a, 0], [-17.1, .6, 3.5, 0xff3b30, 0], [17.35, 2.5, 5.2, 0xffffff, 1], [-17.35, 2.5, 5.2, 0xffffff, 1], [0, 1.45, 18.95, 0xffffff, 0], [0, 2.15, -1, 0xff3322, 2], [0, -2.5, -.5, 0xff3322, 2], [2.2, -1.25, -5.2, 0xfff2d8, 3], [-2.2, -1.25, -5.2, 0xfff2d8, 3], [0, -2.35, -12.3, 0xfff2d8, 3]];
-  return { G, M, fans, gear, legs, LT };
+  return { G, M, fans, gear, legs, LT, touchable, frames, frameM };
 }

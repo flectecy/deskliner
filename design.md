@@ -59,3 +59,4 @@ One fixed three.js world, driven by scroll. Source in `site3d/src`, build with `
 - The page after the landing is copied from `docs/index.html` by `site3d/after.py`; its styles are `style.css` scoped to `.after`.
 - Around the cabin the camera never jumps: the flight eases to a stop (`EASE`), the cabin hangs behind the camera, and the big move to the sunset side happens while you sit (offset on `CAM`). Lamps are dimmed, not removed, and every material is built behind the loader.
 - `makeAirport`, `makeSkyline`, `makeTrails` in `world.js`; mountains and moon are drawn in the sky shader. Trails are drawn after the clouds, with their own depth test.
+- Pointer: hull, wings and tail are cut into panels (`panels()` in `plane.js`); up to eight touches (`uHits`) lift them over a gold frame. On the wet runway the pointer leaves rings (`uRip`). Both live in `feel()` in `main.js`, work on touch as a tap, and stop in the cabin.

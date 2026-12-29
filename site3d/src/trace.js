@@ -26,6 +26,10 @@ export function traced(m, U, f0) {
   m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD).replace('#include <opaque_fragment>', `
     if(uRT>.5){ mat3 Vt=transpose(mat3(viewMatrix)); vec3 Nw=normalize(Vt*normal),Pw=cameraPosition-Vt*vViewPosition,Vw=normalize(cameraPosition-Pw); float nv=max(dot(Nw,Vw),0.); vec3 Rw=reflect(-Vw,Nw); float f0v=${f0 > .5 ? f0.toFixed(3) : `mix(.13,${f0.toFixed(3)},smoothstep(.06,.2,roughnessFactor))`}; float F=f0v+(1.-f0v)*pow(1.-nv,5.)*.92; vec3 tr=traceW(Pw,Rw,Nw); float sp=max(dot(Rw,uSun),0.); tr+=uSunC*min(uSunI,3.)*(pow(sp,900.)*5.+pow(sp,90.)*.25); outgoingLight=mix(outgoingLight,tr${f0 > .5 ? '*vec3(.93,.95,1.)' : ''},F); }
     #include <opaque_fragment>`); };
-  const obc = m.onBeforeCompile; m.onBeforeCompile = s => { obc(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uFlex;').replace('#include <begin_vertex>', '#include <begin_vertex>\n{ float fx=max(abs(position.x)-2.,0.)/15.; if(position.z<9.) transformed.y+=uFlex*fx*fx; }'); };
+  const obc = m.onBeforeCompile; m.onBeforeCompile = s => { obc(s); s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
+uniform float uFlex; uniform vec4 uHits[8]; attribute vec4 aC; attribute vec3 aN; float gA=0.,gR=0.; vec3 gX=vec3(0.,1.,0.);
+vec3 turn(vec3 v){ float a=gA*(gR-.5)*1.5, c=cos(a), s=sin(a); return v*c+cross(gX,v)*s+gX*dot(gX,v)*(1.-c); }`).replace('#include <beginnormal_vertex>', `if(aC.w>1.5){ for(int i=0;i<8;i++) gA=max(gA,uHits[i].w*smoothstep(3.3,.25,distance(aC.xyz,uHits[i].xyz))); gR=fract(sin(dot(aC.xyz,vec3(12.9,78.2,37.7)))*4375.85); gX=normalize(cross(aN,vec3(.31,.27,.91))+1e-4); }
+#include <beginnormal_vertex>
+objectNormal=turn(objectNormal);`).replace('#include <begin_vertex>', '#include <begin_vertex>\nif(gA>0.){ transformed=aC.xyz+turn(position-aC.xyz)*(1.-.14*gA)+aN*gA*(.35+gR*.95); }\n{ float fx=max(abs(position.x)-2.,0.)/15.; if(position.z<9.) transformed.y+=uFlex*fx*fx; }'); };
   m.customProgramCacheKey = () => 'traced' + f0; return m;
 }

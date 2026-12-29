@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 
 export const MARK = 'M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z';
-const NAVY = '#0e1a33', GOLD = '#f3a93a', WHITE = '#eef1f5';
+const NAVY = '#143a6b', NAVY2 = '#2468b4', GOLD = '#f3a93a', WHITE = '#eef1f5';
 
 /* stations along the fuselage: z, half width, half height, centre height */
 const ST = [[-18.9, 0.001, 0.001, -0.56], [-18.86, 0.21, 0.195, -0.555], [-18.74, 0.42, 0.375, -0.545], [-18.45, 0.72, 0.625, -0.535], [-17.95, 1.05, 0.885, -0.515], [-17.45, 1.3, 1.08, -0.48], [-17.15, 1.42, 1.215, -0.425], [-16.7, 1.56, 1.42, -0.32], [-16.2, 1.69, 1.615, -0.215], [-15.6, 1.8, 1.79, -0.12], [-14.8, 1.89, 1.945, -0.045], [-13.8, 1.955, 2.04, -0.01], [-12.5, 1.975, 2.07, 0.0], [-10, 1.975, 2.07, 0], [7, 1.975, 2.07, 0], [9, 1.94, 1.98, .08], [11.5, 1.72, 1.7, .33], [14, 1.35, 1.32, .67], [16.2, .92, .92, 1.0], [17.8, .55, .57, 1.24], [18.6, .3, .32, 1.36], [18.9, .08, .1, 1.4]];
@@ -90,7 +90,7 @@ function livery() {
   }
   const map = new THREE.CanvasTexture(c), em = new THREE.CanvasTexture(e); map.colorSpace = em.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16; em.anisotropy = 8; const rm = new THREE.CanvasTexture(rc); rm.anisotropy = 8; return { map, em, rm };
 }
-function finTexture() { const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'); x.fillStyle = NAVY; x.fillRect(0, 0, 1024, 1024); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function finTexture() { const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'); x.fillStyle = NAVY; x.fillRect(0, 0, 1024, 1024); /* the lighter sweep of the app's own aircraft: along the trailing edge, wider towards the tip. x runs up the fin, y goes round it, the trailing edge is at both ends */ for (const k of [0, 1]) { x.save(); if (k) { x.translate(0, 1024); x.scale(1, -1); } const g = x.createLinearGradient(0, 0, 0, 330); g.addColorStop(0, NAVY2); g.addColorStop(.75, NAVY2); g.addColorStop(1, '#1b4f8e'); x.fillStyle = g; x.beginPath(); x.moveTo(330, 0); x.bezierCurveTo(560, 90, 800, 190, 1024, 330); x.lineTo(1024, 0); x.closePath(); x.fill(); x.restore(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 
 /* cut a surface into loose panels: every panel knows its own middle and which way is out */
 function panels(g, pu, pv) {
@@ -135,7 +135,7 @@ export function buildPlane() {
   // tailplane
   const st = wing([{ p: [.3, 1.35, 13.4], c: 3.5, t: .1 }, { p: [6.2, 1.95, 17.0], c: 1.35, t: .09 }]); skin(st, M.wing, 5, 6); skin(mirrorX(st), M.wing, 5, 6);
   // fin
-  const fin = [{ p: [0, 1.5, 9.4], c: 7.6, t: .085, a: 90 }, { p: [0, 2.3, 11.2], c: 6, t: .09, a: 90 }, { p: [0, 8.1, 15.75], c: 2.25, t: .085, a: 90 }]; skin(wing(fin), M.navy, 6, 6);
+  const fin = [{ p: [0, 1.5, 9.4], c: 7.6, t: .085, a: 90 }, { p: [0, 2.3, 11.2], c: 6, t: .09, a: 90 }, { p: [0, 8.1, 15.75], c: 2.25, t: .085, a: 90 }]; M.fin = paint({ map: finTexture() }); skin(wing(fin), M.fin, 6, 6);
   // the mark on the fin
   const mk = document.createElement('canvas'); mk.width = mk.height = 512; const mx = mk.getContext('2d'); mx.scale(512 / 24, 512 / 24); mx.fillStyle = GOLD; mx.fill(new Path2D(MARK)); const mt = new THREE.CanvasTexture(mk); mt.colorSpace = THREE.SRGBColorSpace; mt.anisotropy = 8;
   for (const s of [1, -1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 3.3), new THREE.MeshPhysicalMaterial({ map: mt, transparent: true, depthWrite: false, envMapIntensity: .6, roughness: .3, clearcoat: .7, polygonOffset: true, polygonOffsetFactor: -2, emissive: GOLD, emissiveMap: mt, emissiveIntensity: .06 })); if (s < 0) { const uv = m.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); } m.position.set(.235 * s, 4.75, 15.35); m.rotation.y = s * Math.PI / 2; m.rotation.order = 'YXZ'; if (s < 0) m.scale.x = 1; m.rotation.x = 0; m.rotation.z = 0; if (s < 0) m.scale.x = 1; G.add(m); m.userData.mark = s; }

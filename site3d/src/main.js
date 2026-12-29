@@ -50,7 +50,7 @@ async function start() {
   const P = buildPlane(), ship = new THREE.Group(); ship.add(P.G); scene.add(ship); step();
   const RT = { uBand: U.uBand, uZen: U.uZen, uMid: U.uMid, uHor: U.uHor, uSunC: U.uSunC, uSun: U.uSun, uStars: U.uStars, uSunI: U.uSunI, uAmbT: U.uAmb, uShipI: { value: M4() }, uRT: { value: 1 }, uB: { value: 330 }, uT: { value: 760 }, uCov: { value: .5 }, uSig: { value: .02 }, uFrame: { value: 0 }, uLowG: { value: 1 }, uOff: { value: new THREE.Vector2() }, uN: { value: N3.t } };
   { const seen = new Set(); P.G.traverse(o => { const m = o.material; if (!m || seen.has(m) || !m.isMeshStandardMaterial || m.transparent) return; seen.add(m); if (m.metalness > .95) traced(m, RT, .72); else if (m.isMeshPhysicalMaterial) traced(m, RT, .06); }); }
-  const cab = makeCabin(desk); scene.add(cab.G);
+  const cab = makeCabin(desk); scene.add(cab.G, cab.lamps);
   const sun = new THREE.DirectionalLight(0xffffff, 1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 120 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; scene.add(sun, sun.target);
   const rim = new THREE.DirectionalLight(0x8fb0ff, 0); scene.add(rim, rim.target);
 
@@ -109,8 +109,8 @@ async function start() {
     ptr.sx += (ptr.x * ptr.on - ptr.sx) * (1 - Math.exp(-dt * 3)); ptr.sy += (ptr.y * ptr.on - ptr.sy) * (1 - Math.exp(-dt * 3)); const far = 1 + tall * .75; const shake = ss(.13, .18, p) * (1 - ss(.2, .23, p)) + ss(.945, .953, p) * (1 - ss(.955, .975, p));
     e.set(C[0] * far, C[1], C[2] * far); e.applyAxisAngle(tmp.set(0, 1, 0), -ptr.sx * .07 + Math.sin(now * .13) * .012); e.y += ptr.sy * -1.1 * (e.y > 0 ? 1 : .25) ; const gy = Math.max(1.05, F[1] + e.y); cam.position.set(e.x + Math.sin(now * 31) * .035 * shake, gy + Math.sin(now * 37) * .05 * shake, e.z);
     tmp.set(C[3], F[1] + C[4] + tall * (C[4] > 5 ? -2 : 0), C[5]); cam.up.set(0, 1, 0); cam.lookAt(tmp); cam.fov = C[6] + tall * 8; const sh = mix(C[7], 0, tall), sv = mix(C[8], C[8] * .5 + .13, tall); cam.setViewOffset(T.w, T.h, -sh * T.w, sv * T.h, T.w, T.h); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
-    const inC = c > 0 && c < 1; cab.G.visible = inC; if (inC) { // step back through the window, sit down, and later lean out again
-      cq.copy(cam.quaternion); ce.setFromQuaternion(cq, 'YXZ'); cy.setFromEuler(ce2.set(0, ce.y, 0)); cab.G.position.copy(cam.position); cab.G.quaternion.copy(cy);
+    const inC = c > 0 && c < 1; cab.G.visible = inC; cab.light(inC); if (inC) { // step back through the window, sit down, and later lean out again
+      cq.copy(cam.quaternion); ce.setFromQuaternion(cq, 'YXZ'); cy.setFromEuler(ce2.set(0, ce.y, 0)); cab.G.position.copy(cam.position); cab.G.quaternion.copy(cy); cab.lamps.position.copy(cab.G.position); cab.lamps.quaternion.copy(cy);
       const k = ss(0, .40, c) * (1 - ss(.74, 1, c)), S = seatView(40, cam.aspect), kr = ss(.3, 1, k), z = mix(-7.6, -2.4, ss(.05, .5, k)), kv = ss(0, .07, k), q0 = cy.clone().invert().multiply(cq).slerp(S.q, kr); cv.set(0, 0, z).lerp(S.pos, ss(.32, 1, k));
       cam.position.add(cv.applyQuaternion(cy)); cam.quaternion.copy(cy).multiply(q0); cam.fov = mix(cam.fov, 40, k); const sx = mix(sh * (1 - kv), tall > .5 ? 0 : .145, ss(.35, 1, k)), sy = mix(sv * (1 - kv), tall > .5 ? .13 : .02, ss(.35, 1, k)); cam.setViewOffset(T.w, T.h, -sx * T.w, sy * T.h, T.w, T.h); cam.updateProjectionMatrix(); cab.win.color.setRGB(...D.h).lerp(white, .35); }
     if (photo) { const o = photo; o.yaw += (o.ty - o.yaw) * (1 - Math.exp(-dt * 9)); o.pit += (o.tp - o.pit) * (1 - Math.exp(-dt * 9)); o.dist += (o.td - o.dist) * (1 - Math.exp(-dt * 7)); cam.clearViewOffset(); cam.fov = 38; const d = o.dist * (1 + clamp((1.2 - cam.aspect) / .7) * .9); cam.position.set(Math.sin(o.yaw) * Math.cos(o.pit) * d, Math.max(.9, F[1] + Math.sin(o.pit) * d), -Math.cos(o.yaw) * Math.cos(o.pit) * d); cam.lookAt(0, F[1] + .4, -1); cam.updateProjectionMatrix(); }
@@ -161,7 +161,8 @@ async function start() {
     const ft = Math.round(clamp((FLY(p)[1] - GEAR) / 1036, 0, 1) * 3400) * 10; alt.textContent = ft < 30 ? 'On the ground' : ft.toLocaleString('en-US') + ' ft'; trackEl.style.transform = `scaleX(${sp.toFixed(4)})`; let k = 0; stops.forEach((b, i) => { if (sp >= stopS(b) - .035) k = i; }); lapUI(); stops.forEach((b, i) => { if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   }
 
-  R.compile(scene, cam); step();
+  // build every material behind the loading screen, also those of rooms you have not reached yet
+  draw(.016, sp); { const hid = []; scene.traverse(o => { if (!o.visible) { hid.push(o); } }); cam.traverse(o => { if (!o.visible && !hid.includes(o)) hid.push(o); }); const cull = []; hid.forEach(o => { o.visible = true; }); scene.traverse(o => { if (o.frustumCulled) { cull.push(o); o.frustumCulled = false; } }); await R.compileAsync(scene, cam); R.setRenderTarget(T.s); R.render(scene, cam); hid.forEach(o => { o.visible = false; }); cull.forEach(o => { o.frustumCulled = true; }); T.fresh = true; intro = 0; } step();
   if (q.has('test')) { window.__w = { async at(t, n = 3) { p = t < 0 ? HOLD : t; pv = 0; sp = t < 0 ? S0 - (S1 - S0) * t : p2s(t); intro = 1; T.fresh = true; { const g = sp; for (let i = 0; i < n; i++) draw(i ? .016 : .001, g); } ui(); gl.finish(); return R.info.render.triangles; }, set lv(v) { lv = v; size(); }, photo(o) { photo = o && { p: .45, sky: .45, yaw: 0, pit: .1, dist: 42, ...o, ty: o.yaw ?? 0, tp: o.pit ?? .1, td: o.dist ?? 42 }; }, setT(v) { now = v; }, get p() { return p; }, W, ptr }; load.classList.add('gone'); lenis.start(); return; }
 
   /* ---- photo mode: walk around the aircraft, choose the sky, keep the picture ---- */

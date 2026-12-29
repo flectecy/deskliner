@@ -77,3 +77,5 @@ One fixed three.js world, driven by scroll. Source in `site3d/src`, build with `
 - Weather (`weather`, `weatherDraw`, `makeWeather`): clear, rain, snow, from the header button and photo mode. It only exists below the clouds, except in photo mode. Snow settles on the ground (`uSnow`), rain makes rings in the puddles (`uRain`). Phones have it in photo mode only.
 - Finds: seven click effects, kept in `localStorage.dsk3d`. All seven unlock the gold livery (`GOLD`, `LIV[3]`). The counter on the flight plan stays hidden until the first find.
 - Sunset (`DAY` .68 to .80): gold and orange under blue. No pink or purple.
+- Gold livery: the whole aircraft becomes polished gold (`uGA`, `uGB`, `lvG`, `lvC` in `trace.js`), with the name in dark bronze. Without ray tracing it mirrors the sky only.
+- Landing gear: the piston (`pis`) belongs to the leg, never to the wheel group, because that group spins.

@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Deskliner: fly through your to-do list"><meta name="twitter:description" content="A living desktop where an airliner flies your focus sessions. For Windows."><meta name="twitter:image" content="https://flectecy.github.io/deskliner/og.jpg?v=3">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="3d/noise.webp" as="image">
-<link rel="stylesheet" href="tokens.css?v=21"><link rel="stylesheet" href="base.css?v=21"><link rel="stylesheet" href="vendor/lenis.css"><link rel="stylesheet" href="3d/after.css?v=1"><link rel="stylesheet" href="3d/flight.css?v=10">
+<link rel="stylesheet" href="tokens.css?v=21"><link rel="stylesheet" href="base.css?v=21"><link rel="stylesheet" href="vendor/lenis.css"><link rel="stylesheet" href="3d/after.css?v=1"><link rel="stylesheet" href="3d/flight.css?v=11">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Deskliner","operatingSystem":"Windows 10, Windows 11","applicationCategory":"ProductivityApplication","description":"A living desktop background where an airliner flies your focus sessions.","url":"https://flectecy.github.io/deskliner/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ruben Martins Fijen"}}</script>
 </head>
@@ -26,7 +26,7 @@
   <div class="tools"><button type="button" class="photo-open">Photo mode</button><button type="button" id="wx">Weather: clear</button><button type="button" id="sound" aria-pressed="false">Sound off</button><a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download free</a></div>
 </header>
 <main>
-  <section data-at="0,.1" class="hero"><div><h1>Fly through<br>your <span class="nb">to-do</span> list.</h1><p class="lead">Deskliner is a focus timer for Windows. Every session is a flight that happens behind your windows.</p><p class="row"><button type="button" class="btn" id="takeoff">Take off</button></p></div></section>
+  <section data-at="0,.1" class="hero"><div><h1>Fly through<br>your <span class="nb">to-do</span> list.</h1><p class="lead">Deskliner is a focus timer for Windows. Every session is a flight that happens behind your windows.</p><p class="small" id="forline" hidden></p><p class="row"><button type="button" class="btn" id="takeoff">Take off</button></p></div></section>
   <section data-at=".125,.205" class="high"><div><h2>Pick one task. Press Start.</h2></div></section>
   <section data-at=".255,.35"><div><h2>Leave the noise below.</h2></div></section>
   <section data-at=".41,.468"><div><h2>It flies behind your windows.</h2><p class="lead">Your work stays on top. The time you have left is there when you look.</p><p class="tip">Wipe the frost off the glass.</p></div></section>
@@ -35,7 +35,7 @@
   <section data-at=".725,.79"><div><h2>Five minutes or three hours.</h2><p class="lead">The route takes exactly as long as you choose.</p></div></section>
   <section data-at=".825,.89"><div><h2>Almost there.</h2></div></section>
   <section data-cabin data-at=".36,.78" class="cabin"><div><h2>Try it from your seat.</h2><p class="lead">This is the real app. Type a task and take off.</p><form id="startform"><label class="visually-hidden" for="task">Your task</label><input id="task" type="text" maxlength="34" placeholder="Finish chapter 4" autocomplete="off" enterkeyhint="go"><button class="btn" type="submit">Start</button></form><p class="small" id="startnote" role="status">The test flight is sped up. In the app it takes exactly as long as your focus time.</p></div></section>
-  <section data-at=".978,1" class="end"><div><h2>You&rsquo;ve landed.</h2><p class="lead">That is one task done. Free for everyone who installs it now.</p><p class="row"><a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download for Windows</a><button type="button" class="quiet photo-open">Take a photo</button></p><p class="small"><span id="dlmeta">For Windows 10 and 11</span>. No tracking, no ads.</p></div></section>
+  <section data-at=".978,1" class="end"><div><h2>You&rsquo;ve landed.</h2><p class="lead">That is one task done. Free for everyone who installs it now.</p><p class="row"><a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download for Windows</a><button type="button" class="quiet" id="nameopen">Put your name on it</button><button type="button" class="quiet photo-open">Take a photo</button></p><p class="small"><span id="dlmeta">For Windows 10 and 11</span>. No tracking, no ads.</p></div></section>
 </main>
 <div id="enginetip" aria-hidden="true"><span>Click to open the engine</span></div>
 <div id="engparts" aria-hidden="true"><p id="enghint"></p></div>
@@ -137,9 +137,10 @@
 <div class="pbar3"><div class="places" role="group" aria-label="Place"><button type="button" data-place="runway">Runway</button><button type="button" data-place="climb">Climb</button><button type="button" data-place="clouds">Above the clouds</button><button type="button" data-place="city">Over the city</button></div>
 <div class="places" role="group" aria-label="Weather"><button type="button" data-wx="0" aria-pressed="true">Clear</button><button type="button" data-wx="1" aria-pressed="false">Rain</button><button type="button" data-wx="2" aria-pressed="false">Snow</button></div>
 <label for="sky3">Sky<input type="range" id="sky3" min="0" max="100" step=".5" value="73.5"></label>
+<div class="hullbox"><label for="hullname">Name on the hull</label><input id="hullname" type="text" maxlength="16" placeholder="Deskliner" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button" class="quiet" id="namelink">Share it</button></div>
 <div class="shots"><button type="button" class="btn" id="shotwide">Save wallpaper</button><button type="button" class="quiet" id="shottall">Save for phone</button></div><p id="photonote" role="status">Drag to look around, scroll to come closer.</p></div></div>
 <script>window.DSKROOT=''</script><script src="site.js?v=22" defer></script>
-<script type="module" src="3d/app.js?v=19"></script>
+<script type="module" src="3d/app.js?v=20"></script>
 
 </body>
 </html>

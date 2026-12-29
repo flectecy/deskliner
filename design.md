@@ -79,3 +79,6 @@ One fixed three.js world, driven by scroll. Source in `site3d/src`, build with `
 - Sunset (`DAY` .68 to .80): gold and orange under blue. No pink or purple.
 - Gold livery: the whole aircraft becomes polished gold (`uGA`, `uGB`, `lvG`, `lvC` in `trace.js`), with the name in dark bronze. Without ray tracing it mirrors the sky only.
 - Landing gear: the piston (`pis`) belongs to the leg, never to the wheel group, because that group spins.
+- Name on the hull (`P.write`, `nameIt`): 16 characters, typed in photo mode or from "Put your name on it" after the landing, kept in `dsk3d.n`. `?for=Name` carries it in a link and shows one line in the hero. The text only ever goes through `textContent` and canvas.
+- Northern lights (`uAur`, `uAst` steps in `makeSky`): only with full night, gone under bad weather. Green to teal, never purple.
+- Loading: every shader starts compiling at the same time before the first frame. Add new full-screen passes to that list.

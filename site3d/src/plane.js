@@ -84,11 +84,15 @@ function livery() {
     x.fillStyle = '#0a101c'; x.beginPath(); x.roundRect(U(-13.4) + 34, A(.31) - 24, 20, 48, 9); x.fill(); x.fillStyle = 'rgba(40,48,64,.6)'; x.fillRect(U(-13.4) + 12, A(.262) - 5, 26, 10); x.fillStyle = 'rgba(150,158,172,.9)'; x.fillRect(U(-13.4) - 4, A(.19) - 5, 96, 10);
     // years of weather: faint streaks along the airflow
     for (let k = 0; k < 46; k++) { const r1 = Math.sin(k * 91.7 + s) * .5 + .5, r2 = Math.sin(k * 37.3 + s * 2) * .5 + .5; x.fillStyle = `rgba(70,66,58,${.012 + r2 * .022})`; x.fillRect(U(-16 + r1 * 30), A(.17 + r2 * .2), 160 + r2 * 420, 3 + r1 * 7); }
-    // the name. On the right side the nose is at the reader's right, so the letters run from tail to nose
-    x.save(); x.translate(U(s > 0 ? -3.4 : -11.4), A(.352)); x.textAlign = 'left'; x.scale(-s, s);
-    x.fillStyle = NAVY; x.font = '500 138px "Bodoni Moda", serif'; x.textBaseline = 'middle'; x.scale(1, .82 * W / LEN / (H / 12.7) * 0 + 1.45); x.fillText('Deskliner', 0, 0); x.restore();
+    // the name goes on last, see write()
   }
-  const map = new THREE.CanvasTexture(c), em = new THREE.CanvasTexture(e); map.colorSpace = em.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16; em.anisotropy = 8; const rm = new THREE.CanvasTexture(rc); rm.anisotropy = 8; return { map, em, rm };
+  const map = new THREE.CanvasTexture(c), em = new THREE.CanvasTexture(e); map.colorSpace = em.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16; em.anisotropy = 8; const rm = new THREE.CanvasTexture(rc); rm.anisotropy = 8;
+  // the name on both sides. The clean paint below it is kept, so it can be written again
+  const u1 = W / LEN, bx = U(-12.2) | 0, bw = Math.ceil(10.4 * u1), rows = [1, -1].map(s => V(s > 0 ? .352 : 1 - .352) - 118 | 0), bare = rows.map(y => { const k = document.createElement('canvas'); k.width = bw; k.height = 236; k.getContext('2d').drawImage(c, bx, y, bw, 236, 0, 0, bw, 236); return k; });
+  const write = t => { [1, -1].forEach((s, i) => { x.drawImage(bare[i], bx, rows[i]); x.save(); let f = 138; const font = () => { x.font = `500 ${f}px "Bodoni Moda", "Segoe UI", serif`; return x.measureText(t).width; }; let w = font(); if (w > 9.2 * u1) { f *= 9.2 * u1 / w; w = font(); }
+    // the letters always start at the nose side of the first door on the left, and end there on the right
+    x.translate(s > 0 ? U(-11.4) + w : U(-11.4), rows[i] + 118); x.scale(-s, s * 1.45); x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = NAVY; x.fillText(t, 0, 0); x.restore(); }); map.needsUpdate = true; };
+  write('Deskliner'); return { map, em, rm, write };
 }
 function finTexture() { const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'); x.fillStyle = NAVY; x.fillRect(0, 0, 1024, 1024); /* the lighter sweep of the app's own aircraft: along the trailing edge, wider towards the tip. x runs up the fin, y goes round it, the trailing edge is at both ends */ for (const k of [0, 1]) { x.save(); if (k) { x.translate(0, 1024); x.scale(1, -1); } const g = x.createLinearGradient(0, 0, 0, 330); g.addColorStop(0, NAVY2); g.addColorStop(.75, NAVY2); g.addColorStop(1, '#1b4f8e'); x.fillStyle = g; x.beginPath(); x.moveTo(330, 0); x.bezierCurveTo(560, 90, 800, 190, 1024, 330); x.lineTo(1024, 0); x.closePath(); x.fill(); x.restore(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 
@@ -101,7 +105,7 @@ function panels(g, pu, pv) {
 }
 
 export function buildPlane() {
-  const G = new THREE.Group(), { map, em, rm } = livery();
+  const G = new THREE.Group(), { map, em, rm, write } = livery();
   const paint = o => new THREE.MeshPhysicalMaterial({ roughness: .34, metalness: 0, clearcoat: .7, clearcoatRoughness: .12, ...o });
   const M = { body: paint({ map, roughness: 1, roughnessMap: rm, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0 }), white: paint({ color: '#dfe4ea' }), wing: paint({ color: '#aeb7c4', roughness: .42, clearcoat: .3 }), navy: paint({ color: NAVY }), gold: paint({ color: GOLD, roughness: .3 }),
     lip: new THREE.MeshStandardMaterial({ color: '#d5dbe4', metalness: 1, roughness: .16 }), dark: new THREE.MeshStandardMaterial({ color: '#10141c', metalness: .5, roughness: .5 }), fan: new THREE.MeshStandardMaterial({ color: '#59616e', metalness: .9, roughness: .32, side: THREE.DoubleSide }), tyre: new THREE.MeshStandardMaterial({ color: '#0c0d10', roughness: .9 }) };
@@ -179,5 +183,5 @@ export function buildPlane() {
 
   // lights: position (x,y,z), colour, kind
   const LT = [[17.1, .6, 3.5, 0x36ff7a, 0], [-17.1, .6, 3.5, 0xff3b30, 0], [17.35, 2.5, 5.2, 0xffffff, 1], [-17.35, 2.5, 5.2, 0xffffff, 1], [0, 1.45, 18.95, 0xffffff, 0], [0, 2.15, -1, 0xff3322, 2], [0, -2.5, -.5, 0xff3322, 2], [2.2, -1.25, -5.2, 0xfff2d8, 3], [-2.2, -1.25, -5.2, 0xfff2d8, 3], [0, -2.35, -12.3, 0xfff2d8, 3]];
-  return { G, M, fans, gear, legs, LT, touchable, frames, frameM, engines, marks, flaps, spoilers, doors };
+  return { G, M, write, fans, gear, legs, LT, touchable, frames, frameM, engines, marks, flaps, spoilers, doors };
 }

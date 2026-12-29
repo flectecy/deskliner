@@ -8,7 +8,9 @@ const rnd = (() => { let s = 91; return () => (s = (s * 16807) % 2147483647) / 2
 export function makeSky(U) {
   const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: U, side: THREE.BackSide, depthWrite: false, depthTest: false,
     vertexShader: `out vec3 d; void main(){ d=position; gl_Position=(projectionMatrix*vec4(mat3(viewMatrix)*position*100.,1.)).xyww; }`,
-    fragmentShader: `in vec3 d; out vec4 o; uniform float uFull; uniform vec3 uBelow; ${SKY} void main(){ vec3 n=normalize(d); vec3 c=skyc(n,uFull); if(uFull<.5) c=mix(c,uBelow,smoothstep(.02,-.25,n.y)); o=vec4(c,1.); }` });
+    fragmentShader: `in vec3 d; out vec4 o; uniform float uFull,uTime; uniform vec3 uBelow; uniform sampler2D uNz; ${SKY} void main(){ vec3 n=normalize(d); vec3 c=skyc(n,uFull);
+      if(uFull>.5&&n.y>.015){ vec2 u=n.xz/(n.y+.09); float a=texture(uNz,u*vec2(.055,.016)+uTime*.00025).r, b=texture(uNz,u*vec2(.21,.045)-uTime*.0002).r, f=texture(uNz,u*vec2(.9,.13)).r; float ci=smoothstep(.44,.95,a*.62+b*.34+f*.12); float s=max(dot(n,uSun),0.); vec3 lit=mix(uBand,uHor,.55)*1.05+uSunC*min(uSunI,3.)*(.05+.42*pow(s,6.)); c=mix(c,lit,ci*.62*smoothstep(.015,.16,n.y)*(1.-.75*uStars)); }
+      if(uFull<.5) c=mix(c,uBelow,smoothstep(.02,-.25,n.y)); o=vec4(c,1.); }` });
   const s = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 5), m); s.frustumCulled = false; s.renderOrder = -10; return s;
 }
 

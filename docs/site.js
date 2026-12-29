@@ -22,7 +22,7 @@ fetch('https://api.github.com/repos/flectecy/deskliner/releases/latest').then(r=
 (function(){const box=document.getElementById('gameBox');if(!box)return;let q='tod=4',fr=null,vis=false;
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function load(){if(calm||!vis)return;if(fr)fr.remove();fr=document.createElement('iframe');fr.title='Land Deskliner yourself, a small game';fr.loading='lazy';
-    fr.src='live/land.html?v=2&'+q;fr.onload=()=>setTimeout(()=>fr&&fr.classList.add('on'),250);box.append(fr)}
+    fr.src=(window.DSKROOT||'')+'live/land.html?v=2&'+q;fr.onload=()=>setTimeout(()=>fr&&fr.classList.add('on'),250);box.append(fr)}
   function stop(){if(fr){fr.remove();fr=null}}
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;vis?(!fr&&load()):stop()}),{threshold:.15}).observe(box);
   document.querySelectorAll('.skies button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.skies button').forEach(x=>x.setAttribute('aria-pressed',x===b));q=b.dataset.q;load()});

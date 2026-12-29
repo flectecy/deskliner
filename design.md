@@ -53,3 +53,7 @@ One fixed three.js world, driven by scroll. Source in `site3d/src`, build with `
 - `main.js`: flight plan (FLY), camera (CAM), windows (SLOTS), render passes, scroll, sound. `sky.js`: colours per moment. `plane.js`: the airliner, modelled in code. `clouds.js`: volumetric clouds. `world.js`: ground, runways, city, frosted windows.
 - Detail steps down by itself when frames take longer than 24 ms (`?q=0` best to `?q=4` lightest). No WebGL2 or reduced motion: the same words on a still page.
 - Text is always real HTML. Left (phone: bottom) is darkened by day so it stays readable.
+- Scroll has three clocks: `s` (scroll), `p` (flight) and `c` (the visit to the cabin, where the flight pauses). `cabin.js` is the seat and the laptop; the screen is `docs/live/laptop.html`, the real app in a frame laid exactly over it.
+- `trace.js`: per-pixel ray traced reflections on paint and metal (hull, engines, wings, clouds, runway, sky). Off from detail level 3.
+- Photo mode: orbit, four places, a sky slider, saves 2560x1440 and 1170x2532 with the mark.
+- The page after the landing is copied from `docs/index.html` by `site3d/after.py`; its styles are `style.css` scoped to `.after`.

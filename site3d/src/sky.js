@@ -2,29 +2,30 @@
 import * as THREE from 'three';
 const L = s => { const c = new THREE.Color(s); return [c.r, c.g, c.b]; };
 /* p, zenith, middle, horizon, sun colour, sun strength, sun elevation, sun azimuth (0 = ahead of the nose, + = right), stars, ambient, exposure */
-export const DAY = [
-  [0, '#0a1530', '#16264c', '#5a4a58', '#ff9a4a', 1.1, 1.2, 200, .55, .55, 1.2],
-  [.12, '#0c1a3a', '#20345f', '#80605c', '#ff9a4a', 1.5, 2.2, 198, .35, .6, 1.12],
-  [.24, '#163059', '#3b5688', '#b98768', '#ffa35c', 2.2, 5, 190, .05, .8, 1.05],
-  [.33, '#1c4583', '#5580b8', '#eebf92', '#ffc58a', 3.4, 11, 38, 0, 1, 1],
-  [.45, '#1f58a6', '#5d95d0', '#cfe0ee', '#fff0d8', 4.2, 32, 30, 0, 1.15, .94],
-  [.58, '#1f4f98', '#5f8cc4', '#e8d3b8', '#ffe0b0', 3.9, 21, 44, 0, 1.05, .96],
-  [.68, '#23407e', '#6d74a4', '#f3a873', '#ffb066', 3.3, 8, 40, 0, .85, 1],
-  [.75, '#141f4a', '#46406f', '#e2784f', '#ff8a45', 2.2, 2.6, 36, .22, .6, 1.12],
-  [.777, '#0d1738', '#30305e', '#a65c4c', '#ff8048', .75, 1.2, 35, .5, .6, 1.2],
-  [.80, '#070d24', '#18214a', '#6a4052', '#ff7a40', .28, .4, 34, .7, .55, 1.3],
-  [.86, '#050a1e', '#0c1638', '#222a4e', '#9fb4e6', .34, 34, -40, 1, .34, 1.4],
-  [1, '#040815', '#0a122c', '#1d2444', '#9fb4e6', .3, 36, -44, 1, .32, 1.45],
-].map(r => ({ p: r[0], z: L(r[1]), m: L(r[2]), h: L(r[3]), s: L(r[4]), i: r[5], e: r[6], a: r[7], st: r[8], am: r[9], x: r[10] }));
+export const DAY = [ // p, zenith, middle, band, horizon, sun colour, sun strength, elevation, azimuth, stars, ambient, exposure
+  [0, '#0a1a40', '#22366f', '#8a4a80', '#e08050', '#ff9a4a', 1.15, 1.2, 200, .5, .56, 1.2],
+  [.12, '#0e2150', '#2f4a88', '#a85a88', '#ee8e60', '#ff9a4a', 1.6, 2.2, 198, .3, .62, 1.12],
+  [.24, '#1a3f7e', '#4a70b0', '#d08aa2', '#ffb27c', '#ffa35c', 2.4, 5, 190, .04, .82, 1.04],
+  [.33, '#1d50a0', '#5a90d2', '#e6bab4', '#ffd29e', '#ffc58a', 3.5, 11, 38, 0, 1, 1],
+  [.45, '#1459b8', '#4c96e0', '#a6d0f2', '#dfeef8', '#fff0d8', 4.2, 32, 30, 0, 1.15, .94],
+  [.58, '#1c55aa', '#5a94d8', '#c6d0e8', '#f6dcba', '#ffe0b0', 3.9, 21, 44, 0, 1.05, .96],
+  [.68, '#274896', '#7a7abe', '#e6909e', '#ffb67c', '#ffb066', 3.3, 8, 40, 0, .86, 1],
+  [.75, '#1b2668', '#5a4490', '#d45c82', '#ff8c4e', '#ff8a45', 2.2, 2.6, 36, .2, .62, 1.12],
+  [.777, '#121c50', '#3a357a', '#a04878', '#de6e50', '#ff8048', .8, 1.2, 35, .5, .6, 1.2],
+  [.80, '#0a1336', '#1f275e', '#503468', '#824a62', '#ff7a40', .28, .4, 34, .7, .55, 1.3],
+  [.86, '#060d28', '#0e1b48', '#1b2756', '#2c3764', '#9fb4e6', .34, 34, -40, 1, .34, 1.4],
+  [1, '#050a1e', '#0c1740', '#18234e', '#28325c', '#9fb4e6', .3, 36, -44, 1, .33, 1.45],
+].map(r => ({ p: r[0], z: L(r[1]), m: L(r[2]), b: L(r[3]), h: L(r[4]), s: L(r[5]), i: r[6], e: r[7], a: r[8], st: r[9], am: r[10], x: r[11] }));
 const mix = (a, b, t) => Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * t) : a + (b - a) * t;
 export function dayAt(p) { let i = 0; while (i < DAY.length - 2 && p > DAY[i + 1].p) i++; const a = DAY[i], b = DAY[i + 1]; let t = Math.min(1, Math.max(0, (p - a.p) / (b.p - a.p))); t = t * t * (3 - 2 * t); const o = {}; for (const k in a) o[k] = mix(a[k], b[k], t); return o; }
 export const SKY = /* glsl */`
-uniform vec3 uZen,uMid,uHor,uSunC,uSun; uniform float uStars,uSunI;
+uniform vec3 uZen,uMid,uBand,uHor,uSunC,uSun; uniform float uStars,uSunI;
 float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
 vec3 skyc(vec3 d,float full){
   float h=d.y,s=max(dot(d,uSun),0.),az=dot(normalize(d.xz+1e-5),normalize(uSun.xz+1e-5))*.5+.5;
-  vec3 hor=mix(mix(uHor,uMid,.55),uHor,smoothstep(.15,1.,az));
-  vec3 c=mix(hor,uMid,smoothstep(-.01,.2,h)); c=mix(c,uZen,smoothstep(.1,.72,h));
+  // towards the sun the horizon glows; on the other side the shadow of the earth lifts a cool pink band
+  vec3 hor=mix(mix(uBand,uMid,.45),uHor,smoothstep(.1,1.,az)), band=mix(mix(uMid,uBand,.72),uBand,smoothstep(0.,.9,az));
+  vec3 c=mix(hor,band,smoothstep(-.005,.085,h)); c=mix(c,uMid,smoothstep(.05,.27,h)); c=mix(c,uZen,smoothstep(.16,.8,h));
   c=mix(c,hor*.55+uMid*.12,smoothstep(0.,-.25,h));
   float low=exp(-abs(h)*5.);
   c+=uSunC*min(uSunI,3.)*(pow(s,5.)*.10*low+pow(s,48.)*.16+pow(s,420.)*.5);

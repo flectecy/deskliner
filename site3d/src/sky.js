@@ -3,10 +3,10 @@ import * as THREE from 'three';
 const L = s => { const c = new THREE.Color(s); return [c.r, c.g, c.b]; };
 /* p, zenith, middle, horizon, sun colour, sun strength, sun elevation, sun azimuth (0 = ahead of the nose, + = right), stars, ambient, exposure */
 export const DAY = [ // p, zenith, middle, band, horizon, sun colour, sun strength, elevation, azimuth, stars, ambient, exposure
-  [0, '#0a1a40', '#22366f', '#8a4a80', '#e08050', '#ff9a4a', 1.15, 1.2, 200, .5, .56, 1.2],
-  [.12, '#0e2150', '#2f4a88', '#a85a88', '#ee8e60', '#ff9a4a', 1.6, 2.2, 198, .3, .62, 1.12],
-  [.24, '#1a3f7e', '#4a70b0', '#d08aa2', '#ffb27c', '#ffa35c', 2.4, 5, 190, .04, .82, 1.04],
-  [.33, '#1d50a0', '#5a90d2', '#e6bab4', '#ffd29e', '#ffc58a', 3.5, 11, 38, 0, 1, 1],
+  [0, '#10203c', '#33486a', '#7d7f90', '#d9a27c', '#ffb98a', 1.0, 1.6, 200, .32, .62, 1.16],
+  [.12, '#14294b', '#3d5679', '#8f8f9c', '#e2ae86', '#ffbd8e', 1.35, 2.6, 198, .16, .7, 1.1],
+  [.24, '#1d4478', '#5578a4', '#b3b0b6', '#f0c49c', '#ffc79a', 2.2, 6, 190, .02, .86, 1.03],
+  [.33, '#1d4f98', '#5b8cc4', '#cdc6c6', '#f8d8b0', '#ffd2a4', 3.4, 12, 38, 0, 1, 1],
   [.45, '#1459b8', '#4c96e0', '#a6d0f2', '#dfeef8', '#fff0d8', 4.2, 32, 30, 0, 1.15, .94],
   [.58, '#1c55aa', '#5a94d8', '#c6d0e8', '#f6dcba', '#ffe0b0', 3.9, 21, 44, 0, 1.05, .96],
   [.68, '#274896', '#7a7abe', '#e6909e', '#ffb67c', '#ffb066', 3.3, 8, 40, 0, .86, 1],

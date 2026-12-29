@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { MARK } from './plane.js';
 const rr = (w, h, r, P = THREE.Shape, x0 = 0, y0 = 0) => { const s = new P(), x = w / 2, y = h / 2; s.moveTo(x0 - x + r, y0 - y); s.lineTo(x0 + x - r, y0 - y); s.absarc(x0 + x - r, y0 - y + r, r, -Math.PI / 2, 0); s.lineTo(x0 + x, y0 + y - r); s.absarc(x0 + x - r, y0 + y - r, r, 0, Math.PI / 2); s.lineTo(x0 - x + r, y0 + y); s.absarc(x0 - x + r, y0 + y - r, r, Math.PI / 2, Math.PI); s.lineTo(x0 - x, y0 - y + r); s.absarc(x0 - x + r, y0 - y + r, r, Math.PI, Math.PI * 1.5); return s; };
 /* a slab with corner radius r and edge radius e; it spans z -d/2 .. d/2 */
-const slab = (w, h, d, r, e, m, seg = 5) => { const g = new THREE.ExtrudeGeometry(rr(w - e * 2, h - e * 2, Math.max(.001, r - e)), { depth: Math.max(.001, d - e * 2), bevelEnabled: true, bevelSize: e, bevelThickness: e, bevelSegments: seg, curveSegments: 18 }); g.translate(0, 0, -Math.max(.001, d - e * 2) / 2); return new THREE.Mesh(g, m); };
+const slabs = new Map(); /* seats and keys repeat: one shape, many meshes */
+const slab = (w, h, d, r, e, m, seg = 5) => { const key = [w, h, d, r, e, seg].join(); if (slabs.has(key)) return new THREE.Mesh(slabs.get(key), m); const g = new THREE.ExtrudeGeometry(rr(w - e * 2, h - e * 2, Math.max(.001, r - e)), { depth: Math.max(.001, d - e * 2), bevelEnabled: true, bevelSize: e, bevelThickness: e, bevelSegments: seg, curveSegments: 12 }); g.translate(0, 0, -Math.max(.001, d - e * 2) / 2); slabs.set(key, g); return new THREE.Mesh(g, m); };
 export const LAP = { c: new THREE.Vector3(4.1, -1.72, -.6), yaw: -.34, tilt: -.12, w: 5.6, h: 3.5 };
 const paint = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 

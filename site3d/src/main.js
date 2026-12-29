@@ -66,7 +66,7 @@ async function start() {
   const mM = pass(COMBINE, { ...U, uScene: { value: null }, uDepth: { value: null }, uCloud: { value: null }, uCRes: { value: new THREE.Vector2() }, uFog: { value: .0001 } });
   const mD = pass(DOWN, { uT0: { value: null }, uE: { value: new THREE.Vector2() }, uFirst: { value: 0 } }), mUp = pass(UP, { uT0: { value: null }, uT1: { value: null }, uE: { value: new THREE.Vector2() }, uMix: { value: .85 } }), mF = pass(FINAL, { uT0: { value: null }, uBloom: { value: null }, uExp: { value: 1 }, uTime: { value: 0 }, uRush: { value: 0 }, uIn: { value: 0 }, uShade: { value: V3() }, uRes: { value: new THREE.Vector2() } });
 
-  const LV = [[1.75, .5, 72, 4], [1.35, .42, 64, 4], [1, .36, 54, 4], [.85, .3, 44, 2], [.7, .25, 34, 0]]; let lv = q.has('q') ? +q.get('q') : touch ? 2 : 1, T = null, vw = 0, vh = 0, dpr = 1;
+  const LV = [[1.75, .5, 72, 4], [1.35, .42, 64, 4], [1, .36, 54, 4], [.85, .3, 44, 2], [.7, .25, 34, 0]]; let lv = q.has('q') ? +q.get('q') : touch ? 2 : (navigator.hardwareConcurrency || 4) >= 8 ? 0 : 1, T = null, vw = 0, vh = 0, dpr = 1;
   function size() {
     const [md, cs, st, ms] = LV[lv]; vw = canvas.clientWidth; vh = canvas.clientHeight; dpr = Math.min(devicePixelRatio || 1, md) * (vw * vh > 2.6e6 && lv ? .85 : 1); const w = Math.round(vw * dpr), h = Math.round(vh * dpr); R.setPixelRatio(1); R.setSize(w, h, false);
     if (T) { for (const k of [T.s, T.c, T.h0, T.h1, T.m, T.rf, ...T.d, ...T.u]) k.dispose(); T.s.depthTexture?.dispose(); }
@@ -80,7 +80,7 @@ async function start() {
   const lenis = new Lenis({ autoRaf: false, lerp: .085, wheelMultiplier: .9 }); lenis.stop(); const limit = () => Math.max(1, document.body.scrollHeight - innerHeight), prog = () => clamp(scrollY / limit());
   const goto = (p, d) => { lenis.start(); lenis.scrollTo(p * limit(), { duration: d ?? clamp(Math.abs(p - prog()) * 16, 1.6, 7), easing: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 }); };
   const parts = [...document.querySelectorAll('main > section')].map(el => { const [a, b] = el.dataset.at.split(',').map(Number); return { el, a, b, on: null }; });
-  const stops = [...document.querySelectorAll('#plan button')]; stops.forEach(b => b.addEventListener('click', () => goto(+b.dataset.p))); $('#takeoff').addEventListener('click', () => goto(.425, 11));
+  const stops = [...document.querySelectorAll('#plan button')]; stops.forEach(b => b.addEventListener('click', () => goto(+b.dataset.p))); $('#takeoff').addEventListener('click', () => goto(.44, 11));
   const alt = $('#alt'), trackEl = $('#planfill');
 
   /* ---- pointer ---- */
@@ -114,7 +114,7 @@ async function start() {
     let act = -1; const vfov = Math.tan(cam.fov * Math.PI / 360), hw = vfov * cam.aspect; W.forEach((w, i) => { const [a, b] = SLOTS[i], t = (p - a) / (b - a); const vis = t > 0 && t < 1; w.G.visible = vis; if (!vis) return; act = i;
       const inn = 1 - Math.pow(1 - clamp(t / .36), 3), out = Math.pow(clamp((t - .68) / .32), 2.6), hold = (t - .36) * .5; const portrait = i === 2, fit = tall > .5 ? (portrait ? 4.5 : 6.2) / (hw * 2 * .92) : Math.max((portrait ? 5.6 : 4.1) / (vfov * 2 * .8), (portrait ? 3.4 : 5.9) / (hw * 2 * .5)); const dist = fit; const z = -(dist + (1 - inn) * 150 - out * (dist + 2) - hold * .5);
       const X = tall > .5 ? 0 : hw * dist * (portrait ? .42 : .405), Y = tall > .5 ? vfov * dist * (portrait ? .30 : .34) : 0; w.G.position.set((X + out * 4.6 + (1 - inn) * 16) - sh * 2 * hw * -z, (Y - (1 - inn) * 9 + Math.sin(now * .8 + i) * .035) - sv * 2 * vfov * -z, z); w.G.rotation.set(-ptr.sy * .10 + Math.sin(now * .5 + i) * .012, (tall > .5 ? 0 : -.24) - (1 - inn) * .7 + ptr.sx * .16 + Math.sin(now * .43 + i * 2) * .016 - out * .5, (1 - inn) * .22);
-      w.u.uClear.value = ss(.26, .6, t) * (touch ? 1.3 : [.98, .98, 1.12][i]); const n = cam.matrixWorldInverse; w.u.uSunV.value.copy(U.uSun.value).transformDirection(n); w.u.uSunCol.value.set(...D.s).multiplyScalar(D.i * .4); w.u.uSkyC.value.set(...D.m).multiplyScalar(.5).addScaledVector(tmp2.set(...D.h), .55).multiplyScalar(D.am); w.u.uGainW.value = 1.06 / D.x; if (i === 1) { const k = clamp((t - .30) / .42) * 2.999, j = Math.floor(k); w.u.uA.value = seq[j]; w.u.uA2.value = seq[j + 1]; w.u.uX.value = ss(.25, .75, k - j); } });
+      w.u.uClear.value = ss(.2, .5, t) * (touch ? 1.3 : [.98, .98, 1.12][i]); const n = cam.matrixWorldInverse; w.u.uSunV.value.copy(U.uSun.value).transformDirection(n); w.u.uSunCol.value.set(...D.s).multiplyScalar(D.i * .4); w.u.uSkyC.value.set(...D.m).multiplyScalar(.5).addScaledVector(tmp2.set(...D.h), .55).multiplyScalar(D.am); w.u.uGainW.value = 1.06 / D.x; if (i === 1) { const k = clamp((t - .30) / .42) * 2.999, j = Math.floor(k); w.u.uA.value = seq[j]; w.u.uA2.value = seq[j + 1]; w.u.uX.value = ss(.25, .75, k - j); } });
     if (act !== live) { live = act; const v = vtex.image; if (act === 0) v.play().catch(() => {}); else v.pause(); } if (act === 0 && vid && vid.readyState > 2 && !vid.paused) W[0].u.uA.value = vtex;
     if (act >= 0 && ptr.on && !touch) { ray.setFromCamera(tmp2.set(ptr.x, ptr.y, .5), cam); const h = ray.intersectObject(W[act].pane)[0]; if (h) W[act].wipeAt(h.uv); else W[act].lift(); } if ((regrowT += dt) > .12) { regrowT = 0; if (act >= 0) W[act].regrow(); }
 
@@ -140,8 +140,8 @@ async function start() {
 
   canvas.addEventListener('webglcontextlost', ev => { ev.preventDefault(); R.setAnimationLoop(null); root.classList.remove('gl'); root.classList.add('flat'); });
   /* ---- go ---- */
-  draw(.016, p); ui(); await new Promise(r => setTimeout(r, 60)); load.classList.add('gone'); lenis.start(); let last = performance.now(), acc = 0, cnt = 0, warm = 0, good = 0; vtex.image.load();
+  draw(.016, p); ui(); await new Promise(r => setTimeout(r, 60)); load.classList.add('gone'); lenis.start(); let last = performance.now(), acc = 0, cnt = 0, warm = 0, was = 0, from = lv, locked = false; vtex.image.load();
   R.setAnimationLoop(t => { const raw = t - last; last = t; const dt = clamp(raw / 1000, .001, .05); lenis.raf(t); draw(dt, prog()); ui(); if (au?.on) { const x = au.a.currentTime, th = ss(.07, .16, p) * (1 - ss(.93, 1, p) * .7); au.eng.F.frequency.setTargetAtTime(110 + th * 260 + Math.abs(pv) * 700, x, .3); au.eng.G.gain.setTargetAtTime(.25 + th * .5, x, .3); au.wind.G.gain.setTargetAtTime(ss(.16, .3, p) * .22 + Math.min(.3, Math.abs(pv) * 2), x, .3); }
     // keep it smooth: step the detail down when frames take too long
-    if (warm++ > 50 && raw < 250 && !document.hidden) { acc += raw; if (++cnt === 45) { const m = acc / 45; acc = cnt = 0; if (m > 24 && lv < LV.length - 1 && !q.has('q')) { lv++; size(); warm = 0; root.dataset.level = lv; } } } });
+    if (warm++ > 50 && raw < 250 && !document.hidden) { acc += raw; if (++cnt === 45) { const m = acc / 45; acc = cnt = 0; if (q.has('q') || locked) return; if (was && m > was * .88) { lv = from; size(); locked = true; } else if (m > 22 && lv < LV.length - 1) { if (!was) from = lv; was = m; lv++; size(); warm = 0; } else was = 0; root.dataset.level = lv + (locked ? ' kept' : ''); } } });
 }

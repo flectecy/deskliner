@@ -52,7 +52,7 @@ async function start() {
   const P = buildPlane(), ship = new THREE.Group(); ship.add(P.G); scene.add(ship); step();
   const RT = { uBand: U.uBand, uZen: U.uZen, uMid: U.uMid, uHor: U.uHor, uSunC: U.uSunC, uSun: U.uSun, uStars: U.uStars, uSunI: U.uSunI, uAmbT: U.uAmb, uShipI: { value: M4() }, uRT: { value: 1 }, uB: { value: 330 }, uT: { value: 760 }, uCov: { value: .5 }, uSig: { value: .02 }, uFrame: { value: 0 }, uLowG: { value: 1 }, uFlex: { value: 0 }, uHits: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, 0, 0)) }, uOff: { value: new THREE.Vector2() }, uN: { value: N3.t } };
   { const seen = new Set(); P.G.traverse(o => { const m = o.material; if (!m || seen.has(m) || !m.isMeshStandardMaterial || m.transparent) return; seen.add(m); if (m.metalness > .95) traced(m, RT, .72); else if (m.isMeshPhysicalMaterial) traced(m, RT, .045); }); }
-  P.frameM.uniforms.uHits.value = RT.uHits.value; P.touchable.forEach(t => { t.material = new THREE.MeshBasicMaterial(); });
+  P.frameM.uniforms.uHits.value = RT.uHits.value; P.touchable.forEach(t => { t.material = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }); });
   const cab = makeCabin(desk); scene.add(cab.G, cab.lamps);
   const sun = new THREE.DirectionalLight(0xffffff, 1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 120 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; scene.add(sun, sun.target);
   const rim = new THREE.DirectionalLight(0x8fb0ff, 0); scene.add(rim, rim.target);

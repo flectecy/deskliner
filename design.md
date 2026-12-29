@@ -47,3 +47,9 @@ Project rules:
 
 ## Exports
 `tokens.css` in this project. Tailwind, DTCG or shadcn blocks are added here on request, per `export-formats.md`.
+
+## The 3D flight (test page, docs/3d/)
+One fixed three.js world, driven by scroll. Source in `site3d/src`, build with `npm i && npm run build` in `site3d/` (writes `docs/3d/app.js`, bump `?v=`).
+- `main.js`: flight plan (FLY), camera (CAM), windows (SLOTS), render passes, scroll, sound. `sky.js`: colours per moment. `plane.js`: the airliner, modelled in code. `clouds.js`: volumetric clouds. `world.js`: ground, runways, city, frosted windows.
+- Detail steps down by itself when frames take longer than 24 ms (`?q=0` best to `?q=4` lightest). No WebGL2 or reduced motion: the same words on a still page.
+- Text is always real HTML. Left (phone: bottom) is darkened by day so it stays readable.

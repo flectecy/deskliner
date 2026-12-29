@@ -7,6 +7,8 @@ import { makeCabin, seatView, LAP } from './cabin.js';
 import { VS, CLOUD, RESOLVE, COMBINE, DOWN, UP, FINAL } from './clouds.js';
 import { CC, makeSky, makeGround, lightMat, points, runwayLights, makeCity, makeWindow, makeSpray, makeAirport, makeSkyline, makeTrails, RB } from './world.js';
 
+/* files are found next to this script, so the page can live anywhere */
+const at = u => new URL(u, import.meta.url).href;
 const $ = s => document.querySelector(s), root = document.documentElement, q = new URLSearchParams(location.search);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 /* smooth curve through [p, ...values] rows, no overshoot */
@@ -33,9 +35,9 @@ if (!okGL || still) { root.classList.add('flat'); } else start().catch(e => { co
 async function start() {
   root.classList.add('gl');
   const load = $('#load'), bar = $('#loadbar'); let done = 0; const step = () => { bar.style.transform = `scaleX(${++done / 10})`; };
-  const TL = new THREE.TextureLoader(), tex = (u, srgb) => TL.loadAsync(u).then(t => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; step(); return t; });
+  const TL = new THREE.TextureLoader(), tex = (u, srgb) => TL.loadAsync(at(u)).then(t => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; step(); return t; });
   const fonts = Promise.race([Promise.all([document.fonts.load('500 40px "Bodoni Moda"'), document.fonts.load('400 40px "Bodoni Moda"')]), new Promise(r => setTimeout(r, 2500))]);
-  const [noise, frost, cruise, dawn, day, gold, dusk, log, desk] = await Promise.all([new Promise((r, j) => { const i = new Image(); i.onload = () => { step(); r(i); }; i.onerror = j; i.src = 'noise.webp'; }), tex('frost.webp'), tex('../cruise.webp', 1), tex('../hero-dawn.webp', 1), tex('../hero-day.webp', 1), tex('../hero-dusk.webp', 1), tex('../hero-night.webp', 1), tex('../log-panel.webp', 1), tex('laptop.webp', 1), fonts]);
+  const [noise, frost, cruise, dawn, day, gold, dusk, log, desk] = await Promise.all([new Promise((r, j) => { const i = new Image(); i.onload = () => { step(); r(i); }; i.onerror = j; i.src = at('noise.webp'); }), tex('frost.webp'), tex('../cruise.webp', 1), tex('../hero-dawn.webp', 1), tex('../hero-day.webp', 1), tex('../hero-dusk.webp', 1), tex('../hero-night.webp', 1), tex('../log-panel.webp', 1), tex('laptop.webp', 1), fonts]);
   frost.wrapS = frost.wrapT = THREE.RepeatWrapping;
 
   const R = new THREE.WebGLRenderer({ canvas, context: gl, antialias: false }); R.autoClear = false; R.info.autoReset = false; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -63,7 +65,7 @@ async function start() {
   const CU = { uMorph: { value: 0 }, uMS: { value: 40 }, uMP: { value: V3() }, uPtr: { value: V3() } }, city = makeCity(touch ? 18000 : 34000, CU); scene.add(city);
 
   // windows ride with the camera
-  let vid = null; const vtex = (() => { const v = document.createElement('video'); v.src = '../cruise.mp4'; v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; v.addEventListener('canplay', () => { vid = v; }, { once: true }); return t; })();
+  let vid = null; const vtex = (() => { const v = document.createElement('video'); v.src = at('../cruise.mp4'); v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; v.addEventListener('canplay', () => { vid = v; }, { once: true }); return t; })();
   const W = [makeWindow({ w: 5, h: 2.8125, r: .62, tex: cruise, frost }), makeWindow({ w: 5, h: 2.6, r: .62, tex: dawn, tex2: day, frost }), makeWindow({ w: 2.55, h: 3.9, r: .95, tex: log, frost, crop: [.0, .145, 1, .855] })]; const seq = [dawn, day, gold, dusk];
   W.forEach(w => { cam.add(w.G); w.G.visible = false; });
 
@@ -164,7 +166,7 @@ async function start() {
   /* ---- the laptop: the real app, laid exactly over the screen ---- */
   const lap = $('#laptop'), quad = [[-1, 1], [1, -1]].map(k => new THREE.Vector3(k[0] * LAP.w / 2, k[1] * LAP.h / 2, 0)); let lf = null, ready = false;
   function lapUI() {
-    if (!lf && c > .02 && c < 1 && !q.has('test')) { lf = document.createElement('iframe'); lf.title = 'Deskliner, the real app'; lf.src = '../live/laptop.html?v=2'; lf.addEventListener('load', () => { setTimeout(() => { ready = true; }, 900); lf.contentWindow.addEventListener('wheel', e => { e.preventDefault(); canvas.dispatchEvent(new WheelEvent('wheel', { deltaY: e.deltaY, deltaMode: e.deltaMode, cancelable: true, bubbles: true })); }, { passive: false }); }); lap.prepend(lf); }
+    if (!lf && c > .02 && c < 1 && !q.has('test')) { lf = document.createElement('iframe'); lf.title = 'Deskliner, the real app'; lf.src = at('../live/laptop.html?v=2'); lf.addEventListener('load', () => { setTimeout(() => { ready = true; }, 900); lf.contentWindow.addEventListener('wheel', e => { e.preventDefault(); canvas.dispatchEvent(new WheelEvent('wheel', { deltaY: e.deltaY, deltaMode: e.deltaMode, cancelable: true, bubbles: true })); }, { passive: false }); }); lap.prepend(lf); }
     if (lf && Math.abs(sp - .6) > .16) { lf.remove(); lf = null; ready = false; }
     lap.classList.toggle('on', ready && c > .425 && c < .695 && !photo); if (c > .3 && c < .85) { const [a, b] = quad.map(v => v.clone().applyMatrix4(cab.scr.matrixWorld).project(cam)), W0 = canvas.clientWidth, H0 = canvas.clientHeight; lap.style.transform = `translate(${((a.x * .5 + .5) * W0).toFixed(1)}px,${((.5 - a.y * .5) * H0).toFixed(1)}px) scale(${((b.x - a.x) * .5 * W0 / 1280).toFixed(5)})`; } }
   $('#startform').addEventListener('submit', e => { e.preventDefault(); const t = $('#task').value.trim() || 'Finish chapter 4'; $('#task').blur(); lf?.contentWindow.takeoff?.(t); $('#startnote').textContent = 'You are off, sped up for this test. In the app it takes exactly your focus time.'; });

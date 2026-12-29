@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deskliner: fly through your to-do list</title>
+<meta name="description" content="A living desktop for Windows where an airliner flies your focus sessions. Pick your minutes, take off, and land when the work is done. Free for early pilots.">
+<meta name="theme-color" content="#050912"><meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex"><link rel="canonical" href="https://flectecy.github.io/deskliner/">
+<meta property="og:site_name" content="Deskliner"><meta property="og:type" content="website"><meta property="og:url" content="https://flectecy.github.io/deskliner/">
+<meta property="og:title" content="Deskliner: fly through your to-do list">
+<meta property="og:description" content="A living desktop where an airliner flies your focus sessions. For Windows.">
+<meta property="og:image" content="https://flectecy.github.io/deskliner/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Deskliner: fly through your to-do list"><meta name="twitter:description" content="A living desktop where an airliner flies your focus sessions. For Windows."><meta name="twitter:image" content="https://flectecy.github.io/deskliner/og.jpg?v=2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="cruise.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="tokens.css?v=21"><link rel="stylesheet" href="base.css?v=21"><link rel="stylesheet" href="vendor/lenis.css"><link rel="stylesheet" href="style.css?v=21">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Deskliner","operatingSystem":"Windows 10, Windows 11","applicationCategory":"ProductivityApplication","description":"A living desktop background where an airliner flies your focus sessions.","url":"https://flectecy.github.io/deskliner/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ruben Martins Fijen"}}</script>
+</head>
+<body>
+<a class="skip" href="#start">Skip to the page</a>
+<header class="top">
+  <div class="container bar">
+    <a class="brand" href="#start" id="brand" aria-label="Deskliner, back to the top"><span class="bico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.6 12 6.4 10.7h4.3L7.9 3.4h2.3l5.5 7.3h4.1c1.6 0 2.7.6 2.7 1.3s-1.1 1.3-2.7 1.3h-4.1l-5.5 7.3H7.9l2.8-7.3H6.6l-2 2.5H3.2l.9-3.8z"/></svg></span><span class="wm">Deskliner</span></a>
+    <nav aria-label="Main"><a href="#departures">Departures</a><a href="#how">How it works</a><a href="#logbook">Logbook</a><a href="#land">Try it</a><a href="#questions">Questions</a>
+      <button type="button" class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z" fill="currentColor"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="w2" d="M17.8 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Cabin sound</span></button>
+      <a class="btn dl" href="https://github.com/flectecy/deskliner/releases/latest">Download</a></nav>
+  </div>
+  <span class="trk" aria-hidden="true"><b></b></span>
+</header>
+
+<main>
+  <section class="hero" id="start" aria-label="Deskliner">
+    <div class="container">
+      <div class="hero-text">
+        <h1><span class="w"><span>Fly</span></span> <span class="w"><span>through</span></span><br><span class="w"><span>your</span></span> <span class="w"><span>to-do</span></span> <span class="w"><span>list.</span></span></h1>
+        <div class="side">
+          <p class="lead">Can&rsquo;t get started? Pick a task and press Start. An airliner flies it across your Windows desktop, and lands when you are done.</p>
+          <div class="acts">
+            <div class="acts-row"><a class="btn btn--primary dl" href="https://github.com/flectecy/deskliner/releases/latest">Download free</a><button type="button" class="btn film-open" id="filmOpen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Watch the film</button></div>
+            <p class="small"><span id="dlmeta">For Windows 10 and 11</span>. No account, no ads.<span id="onboard" hidden></span></p>
+          </div>
+        </div>
+      </div>
+      <figure class="shot"><img src="cruise.webp" width="1600" height="900" alt="A Windows desktop running Deskliner: an airliner cruising above the clouds, 12 minutes of focus left, on the way from Amsterdam to Brussels" fetchpriority="high" decoding="async"><video id="heroVid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></figure>
+      <div class="flapboard" aria-hidden="true"><span class="fbp"></span><div class="fbh">Departures <span>Schiphol, EHAM</span></div><div class="fr"></div><div class="fr sel"></div></div>
+    </div>
+  </section>
+
+  <section id="departures">
+    <div class="container dep">
+      <div class="pin">
+        <div class="head"><h2>Where will your focus take you?</h2>
+        <p class="lead">Every session is a real route from Amsterdam. Pick your minutes.</p></div>
+        <div class="focuspick" role="group" aria-label="Focus time"><span>I want to focus for</span>
+          <button type="button" class="chip" data-i="0" aria-pressed="false">25 min</button><button type="button" class="chip" data-i="1" aria-pressed="true">45 min</button><button type="button" class="chip" data-i="2" aria-pressed="false">1 hour</button><button type="button" class="chip" data-i="3" aria-pressed="false">1.5 hours</button><button type="button" class="chip" data-i="4" aria-pressed="false">2 hours</button></div>
+      </div>
+      <div>
+        <div class="board">
+          <div class="bh">Departures <span>Schiphol, EHAM</span></div>
+          <div class="brow head"><span>Time</span><span>Flight</span><span>Destination</span><span>Focus</span><span>Status</span></div>
+          <div id="rows"></div>
+        </div>
+        <div class="route">
+          <div class="nd"><svg id="ndsvg" viewBox="-180 -180 360 360" role="img" aria-label="Navigation display showing the route from Amsterdam"></svg></div>
+          <div class="rinfo" aria-live="polite"><h3 id="rtitle">KS 381 to Paris</h3><p id="rtext"></p><a class="btn" id="boardBtn" href="#boarding">Get your boarding pass</a></div>
+          <dl class="facts" aria-live="off"><div><dt>Distance</dt><dd><b id="fnm">215</b> nm</dd></div><div><dt>Track</dt><dd><b id="ftrk">204</b>&deg;</dd></div><div><dt>Focus</dt><dd><b id="ffoc">42</b></dd></div></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="container head"><h2>One focus session, one&nbsp;flight.</h2><p class="lead">Deskliner lives behind your windows, where your wallpaper is.<span class="flyhint"> Scroll to fly.</span></p></div>
+    <div class="flight" id="flight">
+      <div class="stage">
+        <div class="screen"><video muted playsinline preload="none" poster="flight.webp" aria-label="Deskliner flying one session: pushback, takeoff, climb, landing and back to the gate"></video>
+          <div class="docwin" aria-hidden="true"><div class="dbar"><i></i><i></i><i></i><span>Biology, chapter 4</span></div><div class="dpage"><b>How plants drink</b><p></p><p></p><p></p><p></p><p></p><p></p><p></p></div></div>
+        </div>
+        <ol class="legs">
+          <li><h3>Pick your minutes</h3><p>From 5 minutes to 3 hours, on a route that takes just as long.</p></li>
+          <li><h3>Press Start</h3><p>Or press <button type="button" class="kbd" id="tryKeys">Ctrl+Alt+S</button> in any app. Try it here.</p></li>
+          <li><h3>Do your work</h3><p>Your windows stay on top. The countdown is there when you look.</p></li>
+          <li><h3>Touch down</h3><p>A grade for your landing, a line in your logbook, then a break.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="sky">
+    <div class="daysky" aria-hidden="true"><img data-k="dawn" src="hero-dawn.webp" alt="" loading="lazy" decoding="async"><img data-k="day" src="hero-day.webp" alt="" loading="lazy" decoding="async"><img data-k="gold" src="hero.webp" alt="" loading="lazy" decoding="async"><img data-k="dusk" src="hero-dusk.webp" alt="" loading="lazy" decoding="async"><img data-k="night" src="hero-night.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="container">
+      <div class="head"><h2>The sky keeps your&nbsp;time.</h2><p class="lead">Sunrise when you start early, stars when you work late. Drag through a day.</p></div>
+      <div class="hourbox"><output id="dayclock" for="hour">12:00</output><span id="dayname">Broad daylight</span>
+        <input type="range" id="hour" min="0" max="24" step="0.05" value="12" aria-label="Time of day"><div class="ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
+    </div>
+  </section>
+
+  <section id="logbook">
+    <div class="container logs">
+      <div class="career">
+        <h2>Captain by <span id="capdate">February</span>.</h2>
+        <p class="lead">Every finished session adds hours to your logbook, and hours make rank. Set your pace.</p>
+        <div class="pace"><label for="perday">I focus <output id="perdayout" for="perday">1 hour</output> a day</label><input type="range" id="perday" min="15" max="180" step="15" value="60"></div>
+        <ol class="ranks" id="ranks">
+          <li data-h="0"><span class="epau" aria-hidden="true"><b></b></span><b>Cadet</b><span>Start</span><time></time></li>
+          <li data-h="2"><span class="epau" aria-hidden="true"><b></b><b></b></span><b>Second Officer</b><span>2 hours</span><time></time></li>
+          <li data-h="8"><span class="epau" aria-hidden="true"><b></b><b></b><b></b></span><b>First Officer</b><span>8 hours</span><time></time></li>
+          <li data-h="20"><span class="epau" aria-hidden="true"><b></b><b></b><b></b><i></i></span><b>Senior First Officer</b><span>20 hours</span><time></time></li>
+          <li data-h="40" class=cap><span class="epau" aria-hidden="true"><b></b><b></b><b></b><b></b></span><b>Captain</b><span>40 hours</span><time></time></li>
+          <li data-h="80"><span class="epau" aria-hidden="true"><b></b><b></b><b></b><b></b><i></i></span><b>Senior Captain</b><span>80 hours</span><time></time></li>
+        </ol>
+      </div>
+      <figure class="panel"><img src="log-panel.webp" width="864" height="1540" loading="lazy" decoding="async" alt="The logbook in Deskliner, filled with example flights: rank Captain with 49 hours, an 18 day streak, 46 flights and a chart of focus minutes per day"></figure>
+    </div>
+    <div class="container pass">
+      <div class="head split"><h2>Land there once, keep the stamp.</h2><p class="lead">22 airports, from Groningen to New York. Your first landing at each one goes in your passport. <span id="stampnote">Tap an airport to try it.</span></p></div>
+      <ul class="passport" id="passport" aria-label="Passport stamps"><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Amsterdam"><b>EHAM</b><span>Amsterdam</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Brussels"><b>EBBR</b><span>Brussels</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Dusseldorf"><b>EDDL</b><span>Dusseldorf</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Maastricht"><b>EHBK</b><span>Maastricht</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp London"><b>EGLL</b><span>London</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Frankfurt"><b>EDDF</b><span>Frankfurt</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Paris"><b>LFPG</b><span>Paris</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Hamburg"><b>EDDH</b><span>Hamburg</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Manchester"><b>EGCC</b><span>Manchester</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Copenhagen"><b>EKCH</b><span>Copenhagen</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Zurich"><b>LSZH</b><span>Zurich</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Edinburgh"><b>EGPH</b><span>Edinburgh</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Vienna"><b>LOWW</b><span>Vienna</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Barcelona"><b>LEBL</b><span>Barcelona</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Rome"><b>LIRF</b><span>Rome</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Madrid"><b>LEMD</b><span>Madrid</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Porto"><b>LPPR</b><span>Porto</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Lisbon"><b>LPPT</b><span>Lisbon</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp New York"><b>KJFK</b><span>New York</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Eindhoven"><b>EHEH</b><span>Eindhoven</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Antwerp"><b>EBAW</b><span>Antwerp</span><time></time></button></li><li><button type="button" class="stamp" aria-pressed="false" aria-label="Stamp Groningen"><b>EHGG</b><span>Groningen</span><time></time></button></li></ul>
+    </div>
+    <div class="container extras">
+      <figure><div class="crop"><picture><source srcset="music.webp" type="image/webp"><img src="music.jpg" width="1200" height="500" loading="lazy" decoding="async" alt="The Deskliner sound bar playing a song, with album cover, skip and pause buttons, a timeline and a search button"></picture></div><figcaption><h3>Your music on board</h3><p>Control Spotify and most Windows players from your desktop.</p></figcaption></figure>
+      <figure><div class="crop"><picture><source srcset="landing.webp" type="image/webp"><img src="landing.jpg" width="800" height="420" loading="lazy" decoding="async" alt="Flight completed card: Madrid to Amsterdam, 25 minutes of focus, butter landing at minus 90 feet per minute"></picture></div><figcaption><h3>Every landing gets a grade</h3><p>Fly it by hand, or switch on Simmer mode and let it land.</p></figcaption></figure>
+      <p class="also">Also on board: your own airline and livery, cabin sound, captain&rsquo;s announcements, twelve badges, a daily goal and a checklist for each flight.</p>
+    </div>
+  </section>
+
+  <section id="land">
+    <div class="container">
+      <div class="head split"><h2>Now you land it.</h2><p class="lead">This is the real app, running in your browser. Take the controls on final approach and go for butter.</p></div>
+      <div class="game" id="gameBox"><span class="tag" role="status">Live, the real app</span></div>
+      <div class="skies" role="group" aria-label="Choose the sky to land in">
+        <button type="button" class="chip" data-q="tod=1" aria-pressed="false">Dawn</button><button type="button" class="chip" data-q="tod=2" aria-pressed="false">Day</button><button type="button" class="chip" data-q="tod=3" aria-pressed="false">Golden hour</button><button type="button" class="chip" data-q="tod=4" aria-pressed="true">Dusk</button><button type="button" class="chip" data-q="tod=5" aria-pressed="false">Night</button><button type="button" class="chip" data-q="tod=2&amp;wx=rain" aria-pressed="false">Rain</button><button type="button" class="chip" data-q="tod=2&amp;snow=1" aria-pressed="false">Snow</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="boarding">
+    <div class="container">
+      <h2 class="visually-hidden">Make your boarding pass</h2>
+      <form id="bpform" autocomplete="off" onsubmit="return false">
+        <p class="say"><label for="bpname">I am</label> <input id="bpname" maxlength="22" placeholder="your name" autocomplete="given-name" size="10">, <br><label for="bptask">today I will</label> <input id="bptask" maxlength="32" placeholder="finish my essay" size="14"> <br><label for="bpfocus">and I leave for</label> <select id="bpfocus"><option value="0">Brussels, 25 min</option><option value="1" selected>Paris, 45 min</option><option value="2">Copenhagen, 1 hour</option><option value="3">Vienna, 1.5 hours</option><option value="4">Madrid, 2 hours</option></select></p>
+        <div class="bpbtns"><button type="button" class="btn" id="bpsave">Save boarding pass</button><button type="button" class="btn" id="bpshare" hidden>Share</button></div>
+      </form>
+      <canvas id="bp" width="1200" height="520" role="img" aria-label="Your boarding pass"></canvas>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="container qa">
+      <h2>Questions before boarding.</h2>
+      <div class="faq">
+        <details><summary>Which computers does it run on?</summary><p>Windows 10 and 11. It works on one or more screens, and steps aside when you play a game or watch a video in full screen.</p></details>
+      <details><summary>Windows says it protected my PC. Is that safe?</summary><p>Windows shows this for new apps from small makers. Click More info, then Run anyway. The setup comes straight from the official Deskliner release page.</p></details>
+      <details><summary>Does it slow my PC down?</summary><p>It is built to stay light, and it steps aside for full-screen games and videos. Ultra graphics asks more from your graphics card, so it is off until you turn it on.</p></details>
+      <details><summary>How do I update?</summary><p>You don&rsquo;t have to look for updates. When a new version is out, Deskliner shows an Update now button, and updates itself in a few seconds. Your logbook stays.</p></details>
+      <details><summary>What does Deskliner send over the internet?</summary><p>Only what it needs. An anonymous code for your PC, so your license stays on that PC. If something breaks, a short technical report without names or files. And feedback, only when you send it yourself. No tracking and no ads.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes, for everyone who installs it now. Later, new users may pay a small one-time price. If you already have it, you keep it free.</p></details>
+      <details><summary>How do I close it?</summary><p>Open the menu with Ctrl+Alt+D or the Menu button, and press Quit Deskliner at the bottom.</p></details>
+      <details><summary>I have an idea, or something does not work.</summary><p>Open the menu, go to Help and press Send feedback. Every message is read.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="depart">
+    <div class="container depart">
+      <h2>Ready for departure?</h2>
+      <div class="copy">
+        <p class="lead">Free right now. Install it during this early period and it stays free on that PC, with every update.</p>
+        <div class="depact"><a class="btn btn--primary dl" href="https://github.com/flectecy/deskliner/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Windows</a>
+          <button type="button" class="sign" id="sign" aria-pressed="false"><span class="lamp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.4" fill="currentColor"/><path d="M8 22v-6.5a4 4 0 0 1 8 0V22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.5 16.5h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="10" y="14.8" width="4" height="3.4" rx="1" fill="currentColor"/></svg></span>Fasten seat belt</button></div>
+        <p class="dlnote">Version <span id="dlver">1.7.7, 110&nbsp;MB</span>, for Windows 10 and 11. Windows may say it protected your PC, because Deskliner is new. Click More info, then Run anyway.</p>
+      </div>
+    </div>
+    <div class="cabin"><div class="windows" id="windows"><div class="win"><div class="pane" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Window shade 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="97"><div class="vista"><div class="clouds"></div><svg class="wing" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e9aad"/></linearGradient></defs><path d="M250 196 L1000 214 L1000 300 L760 300 Z" fill="url(#wg)"/><path d="M250 196 L1000 246" stroke="#7d899c" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M250 197 L236 128 L252 126 L276 197 Z" fill="#f4ab3c"/></svg><i class="strobe"></i></div><div class="shade"></div></div></div><div class="win"><div class="pane" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Window shade 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="97"><div class="vista"><div class="clouds"></div><svg class="wing" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e9aad"/></linearGradient></defs><path d="M250 196 L1000 214 L1000 300 L760 300 Z" fill="url(#wg1)"/><path d="M250 196 L1000 246" stroke="#7d899c" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M250 197 L236 128 L252 126 L276 197 Z" fill="#f4ab3c"/></svg><i class="strobe"></i></div><div class="shade"></div></div></div><div class="win"><div class="pane" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Window shade 3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="97"><div class="vista"><div class="clouds"></div><svg class="wing" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e9aad"/></linearGradient></defs><path d="M250 196 L1000 214 L1000 300 L760 300 Z" fill="url(#wg2)"/><path d="M250 196 L1000 246" stroke="#7d899c" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M250 197 L236 128 L252 126 L276 197 Z" fill="#f4ab3c"/></svg><i class="strobe"></i></div><div class="shade"></div></div></div><div class="win"><div class="pane" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Window shade 4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="97"><div class="vista"><div class="clouds"></div><svg class="wing" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e9aad"/></linearGradient></defs><path d="M250 196 L1000 214 L1000 300 L760 300 Z" fill="url(#wg3)"/><path d="M250 196 L1000 246" stroke="#7d899c" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M250 197 L236 128 L252 126 L276 197 Z" fill="#f4ab3c"/></svg><i class="strobe"></i></div><div class="shade"></div></div></div><div class="win"><div class="pane" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Window shade 5" aria-valuemin="0" aria-valuemax="100" aria-valuenow="97"><div class="vista"><div class="clouds"></div><svg class="wing" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e9aad"/></linearGradient></defs><path d="M250 196 L1000 214 L1000 300 L760 300 Z" fill="url(#wg4)"/><path d="M250 196 L1000 246" stroke="#7d899c" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M250 197 L236 128 L252 126 L276 197 Z" fill="#f4ab3c"/></svg><i class="strobe"></i></div><div class="shade"></div></div></div><div class="win"><div class="pane" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Window shade 6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="97"><div class="vista"><div class="clouds"></div><svg class="wing" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e9aad"/></linearGradient></defs><path d="M250 196 L1000 214 L1000 300 L760 300 Z" fill="url(#wg5)"/><path d="M250 196 L1000 246" stroke="#7d899c" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M250 197 L236 128 L252 126 L276 197 Z" fill="#f4ab3c"/></svg><i class="strobe"></i></div><div class="shade"></div></div></div></div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p><b>Have a good flight.</b> Deskliner is made by Ruben Martins Fijen. All airlines are fictional. Ideas or questions? In the app, open Menu, Help and press Send feedback. Every message is read.</p>
+    <ul aria-label="Links"><li><a href="https://github.com/flectecy/deskliner">GitHub</a></li><li><a href="https://github.com/flectecy/deskliner/blob/main/LICENSE">License</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+  </div>
+</footer>
+
+<dialog class="film" id="film" aria-label="Deskliner, the film"><button type="button" class="film-x" id="filmX" aria-label="Close the film"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><video id="filmVid" controls playsinline preload="none" poster="film.jpg?v=10"><source src="film.mp4?v=10" type="video/mp4"></video></dialog>
+
+<script src="site.js?v=21" defer></script>
+<script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script>
+<script src="motion.js?v=20" defer></script>
+</body>
+</html>

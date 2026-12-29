@@ -1,6 +1,6 @@
 import re
 R='/home/claude/flectecy/deskliner/docs/'
-ix=open(R+'index.html').read()
+ix=open(R+'classic.html').read()
 def sec(id):
     i=ix.index('<section id="%s"'%id); j=ix.index('</section>',i)+10; return ix[i:j]
 foot=ix[ix.index('<footer'):ix.index('</footer>')+9]

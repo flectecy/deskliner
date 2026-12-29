@@ -21,7 +21,7 @@ export function makeGround(U) {
   const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: U,
     vertexShader: `out vec3 w; void main(){ vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }`,
     fragmentShader: `precision highp float; in vec3 w; out vec4 o; uniform float uGo,uRB,uAmb,uReflA,uLand,uTime; uniform float uCityG,uCityZ; uniform vec3 uCC[15]; uniform sampler2D uRefl,uNoise2; uniform mat4 uReflM; uniform vec3 uCam; ${SKY}
-    uniform float uRoll,uHigh,uTime2; uniform vec3 uRip[6]; float n2(vec2 p){ return texture(uNoise2,p).r; }
+    uniform float uRoll,uHigh,uTime2; uniform vec3 uRip[6]; uniform vec4 uWv; float n2(vec2 p){ return texture(uNoise2,p).r; }
     float box(float x,float a,float b,float e){ return smoothstep(a-e,a+e,x)*(1.-smoothstep(b-e,b+e,x)); }
     void main(){
       vec2 g0=vec2(w.x,w.z-uGo), g=g0-vec2(0.,uRoll); float dist=length(w-uCam), e=.02+dist*.0016; vec3 V=normalize(uCam-w);
@@ -56,6 +56,7 @@ export function makeGround(U) {
       float lowK=exp(-uHigh*.09), tk=exp(-uHigh*2.2), sh=0.; vec2 b=w.xz; sh+=.55*exp(-pow(b.x/2.7,2.)-pow(b.y/17.,4.)); float wx=abs(b.x); sh=max(sh,.42*(1.-smoothstep(13.,17.5,wx))*exp(-pow((b.y+1.6-wx*.42)/mix(4.4,1.5,min(wx/16.,1.)),2.)));
       float tc=0.; for(int i=0;i<3;i++){ vec2 q2=(b-(i==0?vec2(3.79,.9):i==1?vec2(-3.79,.9):vec2(0.,-12.1)))/(i==2?vec2(.62,.5):vec2(.95,.72)); tc=max(tc,exp(-dot(q2,q2)*1.1)); }
       c*=(1.-sh*lowK)*(1.-.9*tc*tk);
+      if(uWv.w>.001){ float d=length(w.xz-uWv.xy), f=d-uWv.z, wob=(n2(w.xz*.09)-.5)*2.2; f+=wob; float wd=.7+uWv.z*.035, b1=exp(-f*f/(wd*wd))+.5*exp(-pow((f+wd*4.)/wd,2.))+.25*exp(-pow((f+wd*8.)/wd,2.)), tr=smoothstep(-8.-uWv.z*.7,0.,f)*smoothstep(1.5,-1.,f); c+=vec3(1.,.62,.22)*uWv.w*(b1*2.6+tr*.22)*(.35+.65*n2(w.xz*vec2(.35,.07)+.3)); }
       o=vec4(c,1.); }` });
   const s = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000), m); s.rotation.x = -Math.PI / 2; return s;
 }
@@ -68,7 +69,7 @@ export function lightMat(extra = '', uniforms = {}, body = '') {
 }
 export function points(list, mat) { const g = new THREE.BufferGeometry(), p = [], c = [], f = []; const C = new THREE.Color(); for (const q of list) { p.push(q[0], q[1], q[2]); C.set(q[3]); c.push(C.r * q[5], C.g * q[5], C.b * q[5]); f.push(q[4], q[6] || 0); } g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setAttribute('info', new THREE.Float32BufferAttribute(f, 2)); const o = new THREE.Points(g, mat); o.frustumCulled = false; return o; }
 
-export const LIT = 'uniform float uFront;', LITB = 'G*=step(uFront,P.z)*(1.+5.*exp(-max(P.z-uFront,0.)*.012)); ';
+export const LIT = 'uniform float uFront; uniform vec4 uWv; uniform float uWz;', LITB = '{ float wf=length(P.xz+vec2(0.,uWz)-uWv.xy)-uWv.z; G*=1.+16.*uWv.w*smoothstep(-95.,0.,wf)*smoothstep(10.,0.,wf); S*=1.+.9*uWv.w*smoothstep(-60.,0.,wf)*smoothstep(10.,0.,wf); } G*=step(uFront,P.z)*(1.+5.*exp(-max(P.z-uFront,0.)*.012)); ';
 export function runwayLights() {
   const L = [], W = '#ffe2b0', B = '#5a86ff';
   for (const z0 of [60, RB]) {
@@ -209,4 +210,19 @@ export function makeBolt() {
   const U = { uDepth: { value: null }, uI: { value: 0 }, uP: { value: 1 } }, o = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: U, vertexShader: `in float k; out float q; void main(){ q=k; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`, fragmentShader: `in float q; out vec4 o; uniform sampler2D uDepth; uniform float uI,uP; void main(){ if(gl_FragCoord.z>texelFetch(uDepth,ivec2(gl_FragCoord.xy),0).r) discard; float b=fract(q)*1.02, y=floor(q)/100.; if(y>uP) discard; o=vec4(vec3(.72,.84,1.3)*uI*b*17.,1.); }` })); o.frustumCulled = false; o.visible = false;
   const strike = (a, b, cam) => { const P = [], K = [], up = new THREE.Vector3(), d = new THREE.Vector3(), s = new THREE.Vector3(), e = new THREE.Vector3(); const path = (A, B, n, jit, w, br, y0, y1) => { const pts = []; for (let i = 0; i <= n; i++) { const t = i / n, v = A.clone().lerp(B, t), f = Math.sin(t * Math.PI) * .7 + .3; if (i && i < n) { v.x += (Math.random() - .5) * jit * f; v.z += (Math.random() - .5) * jit * f; v.y += (Math.random() - .5) * jit * .3; } pts.push(v); } for (let i = 0; i < n; i++) { const p = pts[i], q = pts[i + 1]; d.subVectors(q, p); e.subVectors(cam, p); s.crossVectors(d, e).normalize().multiplyScalar(w * (1 - i / n * .45)); const k = Math.round(mixn(y0, y1, i / n) * 100) + br; for (const v of [p.clone().add(s), p.clone().sub(s), q.clone().add(s), p.clone().sub(s), q.clone().sub(s), q.clone().add(s)]) { P.push(v.x, v.y, v.z); K.push(k); } if (br > .9 && Math.random() < .3) { const L = A.distanceTo(B) * (.12 + Math.random() * .22), z = q.clone().add(new THREE.Vector3((Math.random() - .5) * L * 1.5, -L * (.5 + Math.random() * .5), (Math.random() - .5) * L)); path(q, z, 5, jit * .5, w * .45, .38, mixn(y0, y1, i / n), Math.min(1, mixn(y0, y1, i / n) + .25)); } } }; const mixn = (x, y, t) => x + (y - x) * t; const dist = a.distanceTo(cam); path(a, b, 16, a.distanceTo(b) * .17, dist * .0016, .98, 0, 1); const n = Math.min(N, K.length); g.attributes.position.array.set(P.slice(0, n * 3)); g.attributes.k.array.set(K.slice(0, n)); g.attributes.position.needsUpdate = g.attributes.k.needsUpdate = true; g.setDrawRange(0, n - n % 3); };
   return { o, U, strike };
+}
+
+/* the aircraft rolls: two ribbons of vapour leave the wingtips and stay behind as a double helix */
+export const ROLL = 2.7, rollAt = t => { t = Math.min(1, Math.max(0, t)); return 6.28318530718 * t * t * t * (t * (6 * t - 15) + 10) - .16 * Math.sin(3.14159265 * Math.min(1, t * 4)); };
+export function makeRibbon() {
+  const G = new THREE.Group(), U = { uT: { value: 9 }, uDir: { value: 1 }, uCol: { value: new THREE.Vector3(1, 1, 1) }, uDepth: { value: null } };
+  const g = new THREE.PlaneGeometry(1, 1, 300, 1); g.translate(.5, .5, 0);
+  for (const s of [1, -1]) {
+    const o = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide, uniforms: { ...U, uS: { value: s } },
+      vertexShader: `out vec2 v; out float al; uniform float uT,uDir,uS; float A(float t){ t=clamp(t,0.,1.); return 6.28318530718*t*t*t*(t*(6.*t-15.)+10.)-.16*sin(3.14159265*min(1.,t*4.)); }
+        vec3 at(float L){ float a=A((uT-L/62.)/${ROLL.toFixed(1)})*uDir, c=cos(a), s=sin(a); vec2 q=vec2(17.2*uS,1.6); return vec3(q.x*c-q.y*s,q.x*s+q.y*c-L*.012,4.8+L); }
+        void main(){ v=uv; float L=uv.x*230.; vec4 a=modelMatrix*vec4(at(L),1.), b=modelMatrix*vec4(at(L+.6),1.); vec3 d=normalize(b.xyz-a.xyz), e=normalize(cameraPosition-a.xyz), n=normalize(cross(d,e)); a.xyz+=n*(uv.y-.5)*(.22+uv.x*2.6); float born=uT-L/62.; al=smoothstep(.05,.35,born)*smoothstep(${ROLL.toFixed(1)}+.15,${ROLL.toFixed(1)}-.5,born)*smoothstep(1.,.35,uv.x)*smoothstep(4.6,2.6,uT)*smoothstep(3.,14.,length(cameraPosition-a.xyz)); gl_Position=projectionMatrix*viewMatrix*a; }`,
+      fragmentShader: `in vec2 v; in float al; out vec4 o; uniform vec3 uCol; uniform sampler2D uDepth; void main(){ if(gl_FragCoord.z>texelFetch(uDepth,ivec2(gl_FragCoord.xy),0).r) discard; float y=abs(v.y-.5)*2.; float a=exp(-y*y*3.2)*smoothstep(1.,.75,y); o=vec4(uCol*(1.+.5*exp(-y*y*14.)),a*al*.8); }` }));
+    o.frustumCulled = false; o.renderOrder = 7; G.add(o);
+  } return { G, U };
 }

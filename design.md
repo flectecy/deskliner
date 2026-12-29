@@ -72,3 +72,4 @@ One fixed three.js world, driven by scroll. Source in `site3d/src`, build with `
 - Headlines (h1, h2 in the flight only) turn like a departures board (`flap`). The `aria-label` holds the real text.
 - Clicks: tail = paint wave to the next app livery (`repaint`, `LIV`), sky = lightning (`lightning`, `makeBolt`), gold mark after landing = fireworks (`uBurst`), engine = engine show. No real airline liveries.
 - Reduced motion or no WebGL2: none of this runs.
+- Clicks, second set: hull in the air = barrel roll with two vapour ribbons (`barrel`, `makeRibbon`; `rollAt` and the shader's `A()` must stay equal), hull on the ground = wave through the cabin lights (`cabinWave`), runway = ring of light over the wet surface and the runway lights (`runwayWave`, `uWv`). The hull tooltip shows until it has been used once. A roll finishes five times faster when the visitor scrolls into the cabin or near the ground.

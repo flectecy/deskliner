@@ -141,17 +141,26 @@ export function buildPlane() {
   for (const s of [1, -1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 3.3), new THREE.MeshPhysicalMaterial({ map: mt, transparent: true, depthWrite: false, envMapIntensity: .6, roughness: .3, clearcoat: .7, polygonOffset: true, polygonOffsetFactor: -2, emissive: GOLD, emissiveMap: mt, emissiveIntensity: .06 })); if (s < 0) { const uv = m.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); } m.position.set(.235 * s, 4.75, 15.35); m.rotation.y = s * Math.PI / 2; m.rotation.order = 'YXZ'; if (s < 0) m.scale.x = 1; m.rotation.x = 0; m.rotation.z = 0; if (s < 0) m.scale.x = 1; G.add(m); m.userData.mark = s; }
 
   // engines
-  const fans = []; for (const s of [1, -1]) {
+  const fans = [], engines = []; for (const s of [1, -1]) {
     const E = new THREE.Group(); E.position.set(5.75 * s, -2.28, -5.1); G.add(E);
-    const L = (pts, m, n = 56) => { const g = new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[1], p[0])), n); g.rotateX(Math.PI / 2); const d = m.clone(); d.side = THREE.DoubleSide; return add(g, d, E); };
-    L([[-.02, 1.0], [-.1, 1.06], [-.07, 1.13], [.1, 1.19], [.3, 1.235]], M.lip);
-    L([[.3, 1.235], [.8, 1.29], [1.6, 1.3], [2.5, 1.2], [3.2, 1.04], [3.3, .98]], M.navy);
-    L([[3.3, .98], [3.2, .93], [2.6, .9]], M.dark); L([[.95, .99], [.5, .985], [.15, .97], [-.02, 1.0]].reverse(), M.dark).material.side = THREE.DoubleSide;
-    L([[2.4, .84], [3.2, .72], [3.9, .56], [4.15, .5]], M.lip); L([[3.6, .34], [4.3, .26], [4.9, .02]], M.dark);
+    const L = (pts, m, n = 56, a = 0, b = Math.PI * 2) => { const g = new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[1], p[0])), n, a, b); g.rotateX(Math.PI / 2); const d = m.clone(); d.side = THREE.DoubleSide; return add(g, d, E); };
+    const lip = L([[-.02, 1.0], [-.1, 1.06], [-.07, 1.13], [.1, 1.19], [.3, 1.235]], M.lip);
+    // the cowling is two doors with their hinge at the top, as on the real thing
+    const doors = [0, 1].map(k => { const D = new THREE.Group(); D.position.y = 1.2; E.add(D); for (const [pts, m] of [[[[.3, 1.235], [.8, 1.29], [1.6, 1.3], [2.5, 1.2], [3.2, 1.04], [3.3, .98]], M.navy], [[[3.3, .98], [3.2, .95], [2.4, 1.12], [1.5, 1.2], [.6, 1.18], [.3, 1.2]], M.dark]]) { const o = L(pts, m, 34, k * Math.PI, Math.PI); E.remove(o); o.position.y = -1.2; D.add(o); } D.userData.s = k ? -1 : 1; return D; });
+    const inlet = L([[.95, .99], [.5, .985], [.15, .97], [-.02, 1.0]].reverse(), M.dark); inlet.material.side = THREE.DoubleSide;
+    const cowl = L([[2.4, .84], [3.2, .72], [3.9, .56], [4.15, .5]], M.lip), cone = L([[3.6, .34], [4.3, .26], [4.9, .02]], M.dark);
     const back = new THREE.CircleGeometry(.99, 40); back.translate(0, 0, 0); const bm = add(back, M.dark, E); bm.position.z = .98; bm.rotation.y = Math.PI; bm.material = M.dark.clone(); bm.material.side = THREE.DoubleSide;
     const F = new THREE.Group(); F.position.z = .72; E.add(F); fans.push(F);
     for (let i = 0; i < 22; i++) { const b = grid(6, 2, (u, v) => { const r = .26 + u * .7, a = (v - .5) * lerp(.2, .3, u) + u * .28, tw = lerp(.1, .34, u); return [Math.cos(a) * r, Math.sin(a) * r, (v - .5) * -tw]; }); b.rotateZ(i / 22 * Math.PI * 2); add(b, M.fan, F).castShadow = false; }
     const sp = new THREE.ConeGeometry(.29, .52, 32); sp.rotateX(-Math.PI / 2); sp.translate(0, 0, -.2); add(sp, M.dark, F); const sw = new THREE.TorusGeometry(.15, .02, 6, 20, 2.4); sw.translate(0, 0, -.22); add(sw, M.white, F);
+    // what is inside, only there while the doors are open: compressor stages, the burner, the turbine
+    const core = new THREE.Group(); core.visible = false; E.add(core); const steel = new THREE.MeshStandardMaterial({ color: '#aeb8c8', metalness: .95, roughness: .28 }), brass = new THREE.MeshStandardMaterial({ color: '#e0a24a', metalness: 1, roughness: .3 }), hot = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 1.35, .32) }); const stages = [];
+    const disc = (z, r, blades, m, len, to, spin) => { const g = new THREE.Group(); g.position.z = z; g.userData = { z, to, spin }; core.add(g); const hub = new THREE.CylinderGeometry(r * .52, r * .52, len, 36); hub.rotateX(Math.PI / 2); g.add(new THREE.Mesh(hub, steel)); const rim = new THREE.TorusGeometry(r, .022, 8, 60); g.add(new THREE.Mesh(rim, brass)); const im = new THREE.InstancedMesh(new THREE.BoxGeometry(r * .5, .022, len * .9), m, blades), X = new THREE.Matrix4(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(); for (let i = 0; i < blades; i++) { const a = i / blades * Math.PI * 2; Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), a); Q2.setFromAxisAngle(new THREE.Vector3(1, 0, 0), .55); X.compose(new THREE.Vector3(Math.cos(a) * r * .75, Math.sin(a) * r * .75, 0), Q.multiply(Q2), new THREE.Vector3(1, 1, 1)); im.setMatrixAt(i, X); } im.frustumCulled = false; g.add(im); stages.push(g); return g; };
+    disc(1.15, .84, 34, steel, .13, -.55, 1); disc(1.38, .78, 38, steel, .12, -.32, -1); disc(1.58, .72, 42, brass, .11, -.12, 1); disc(1.76, .66, 44, steel, .10, .06, -1); disc(1.92, .60, 46, brass, .09, .22, 1);
+    { const b = new THREE.Group(); b.position.z = 2.25; b.userData = { z: 2.25, to: .52, spin: 0 }; core.add(b); stages.push(b); const c = new THREE.CylinderGeometry(.44, .44, .5, 40, 1, true); c.rotateX(Math.PI / 2); b.add(new THREE.Mesh(c, hot)); for (const z of [-.26, .26]) { const t = new THREE.TorusGeometry(.6, .045, 10, 60); t.translate(0, 0, z); b.add(new THREE.Mesh(t, brass)); } for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, t = new THREE.CapsuleGeometry(.062, .36, 4, 10); t.rotateX(Math.PI / 2); t.translate(Math.cos(a) * .57, Math.sin(a) * .57, 0); b.add(new THREE.Mesh(t, i % 2 ? steel : brass)); } }
+    disc(2.62, .62, 40, brass, .11, 1.0, 1); disc(2.82, .66, 36, steel, .11, 1.24, -1); disc(3.02, .70, 32, brass, .11, 1.48, 1); { const sh = new THREE.CylinderGeometry(.13, .13, 5.4, 20); sh.rotateX(Math.PI / 2); sh.translate(0, 0, 2.3); core.add(new THREE.Mesh(sh, steel)); }
+    const feelM = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.35, 5.2, 18).rotateX(Math.PI / 2).translate(0, 0, 2.2), new THREE.MeshBasicMaterial()); feelM.visible = false; feelM.userData.engine = engines.length; E.add(feelM);
+    engines.push({ E, s, lip, inlet, doors, cowl, cone, bm, F, core, stages, hot, feel: feelM });
     // pylon
     const py = wing([{ p: [5.75 * s, -1.35, -4.4], c: 4.6, t: .07, a: 90 }, { p: [5.75 * s, -.72, -2.6], c: 3.6, t: .07, a: 90 }], 4); add(py, M.navy);
   }
@@ -162,5 +171,5 @@ export function buildPlane() {
 
   // lights: position (x,y,z), colour, kind
   const LT = [[17.1, .6, 3.5, 0x36ff7a, 0], [-17.1, .6, 3.5, 0xff3b30, 0], [17.35, 2.5, 5.2, 0xffffff, 1], [-17.35, 2.5, 5.2, 0xffffff, 1], [0, 1.45, 18.95, 0xffffff, 0], [0, 2.15, -1, 0xff3322, 2], [0, -2.5, -.5, 0xff3322, 2], [2.2, -1.25, -5.2, 0xfff2d8, 3], [-2.2, -1.25, -5.2, 0xfff2d8, 3], [0, -2.35, -12.3, 0xfff2d8, 3]];
-  return { G, M, fans, gear, legs, LT, touchable, frames, frameM };
+  return { G, M, fans, gear, legs, LT, touchable, frames, frameM, engines };
 }
